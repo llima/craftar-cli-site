@@ -508,7 +508,7 @@ Before 1.0.0: the 0.x history, release by release, is in the README's Upgrading 
 
 > An Orca plugin (repository https://github.com/llima/craftar-graph, installed as `llima.craftar-graph`) that shows your Orca agents as one live graph.
 
-At the top of the page, an illustration in the Canvas's own words and marks, on made-up acme data, plays on a loop: a coordinator that needs you leads two working agents; under the first one an Explore subagent appears on a violet line, works a small task and finishes; the header's count of working agents goes from 3 to 2. With reduced motion it shows the end.
+At the top of the page, an illustration in the Canvas's own words and marks, on made-up acme data, plays on a loop: a coordinator that needs you leads two working agents; under the first one an Explore subagent appears on a violet line, works a small task and finishes; the header's count of working agents goes from 2 to 1 (a subagent is not counted as an agent). With reduced motion it shows the end.
 
 ## At a glance (the hero of https://craftar.dev/graph/)
 
@@ -534,7 +534,7 @@ An editor tab for .cgcanvas files, opened from Orca's + menu, the command palett
 
 Image: The Canvas on made-up acme data: two projects, a coordinator leading two agents, each with their workers
 
-Drawn by Craftar Graph 1.0.0's own Canvas code on made-up acme data.
+The Canvas. Drawn on 2026-12-20 by Craftar Graph 1.0.0's own Canvas and side panel code, on made-up acme data.
 
 ### Reply from the Canvas.
 
@@ -601,7 +601,7 @@ Craftar Graph is based on Swarm Graph (https://github.com/purp1le/orca-swarm-gra
 Craftar Graph shows your Orca agents as one live graph: who started whom, who is working and who waits for you. It adds a Canvas (an editor tab for `.cgcanvas` files), a side panel with Feed, Tasks and Worktrees, and a status bar item. From a terminal agent's drawer on the Canvas you can reply to it, answer a Claude Code question, or close its terminal when it hangs. The Worktrees tab finds the worktrees agents left behind, says which hold unsaved work and which you can remove, and how much disk each takes.
 
 
-Craftar Graph is based on [Swarm Graph](https://github.com/purp1le/orca-swarm-graph) by purp1le (MIT); see Credits.
+Craftar Graph is based on Swarm Graph (https://github.com/purp1le/orca-swarm-graph) by purp1le (MIT); see Credits.
 
 **Warning:** approving this plugin gives its worker the full rights of a Node process run as you (the `trusted-worker` profile), and its Orca CLI calls reach further than its capabilities. The worker runs only the read only Orca CLI commands listed below, plus the actions that only change what Orca shows (`terminal switch` from the Open session button or a drawer's Open in Orca, `plugin open` of its own panel, and of a Canvas file from the panel's Open Canvas button), the one empty file that button creates when the workspace has no Canvas file, and what the person sends from a terminal agent's Canvas drawer, to that agent's own terminal (`terminal send`): the text they typed, or, to answer a question of Claude Code, one Esc that closes the question and then one message with the answer. From that drawer, or a chosen card's chip, Close terminal closes that agent's terminal and its tab (`terminal close`), only on a second press after it asks. It also reads that terminal's screen while its drawer shows a question, and when you answer it. A chat's drawer is read only for now. For the panel's Worktrees tab it runs git, read only, and sums each worktree's size on disk from file metadata (see Git below). Outside Orca it reads only the craftar run handles, Antigravity's token counts, each bot's `avatar.png`, and the numbers of four of Orca's own statistics files. The only network request the plugin makes is the favicon download (see Network below).
 
@@ -778,7 +778,7 @@ Not measured:
 - Other versions of Claude Code for the question form, and text Claude Code suggests at its prompt (the answer then stays in the drawer).
 - Whether a Kiro run started without a terminal tab appears in `worktree ps`.
 
-What changed in each version is on the [releases page](https://github.com/llima/craftar-graph/releases).
+What changed in each version is on the releases page (https://github.com/llima/craftar-graph/releases).
 
 ### How agents are linked
 
@@ -790,7 +790,7 @@ A `coordinator.handle` always wins, also one whose terminal is closed, that hold
 
 ### Credits
 
-Craftar Graph is based on [Swarm Graph](https://github.com/purp1le/orca-swarm-graph) by purp1le, under the MIT license; see `LICENSE`.
+Craftar Graph is based on Swarm Graph (https://github.com/purp1le/orca-swarm-graph) by purp1le, under the MIT license; see `LICENSE`.
 
 What is ported: the Orca CLI runner and its allow list, the tree model, the masking of secrets and addresses, the token counts and cost, the price formatter, the account and limit reading, the Antigravity token counts, the stuck mark (no activity, permission waiting, going in circles), the Today section and its digest (kept on disk, see Storage), the dictionary (i18n.ts, strings.ts), the Canvas, its left dock and its console lines, English only.
 
@@ -798,7 +798,7 @@ What is left out: Swarm Graph's group editor, cards inbox, bot asks, option butt
 
 #### Logos
 
-- Claude and Codex: from [LobeHub Icons](https://github.com/lobehub/lobe-icons) (MIT); see [docs/THIRD-PARTY.md](https://github.com/llima/craftar-graph/blob/main/docs/THIRD-PARTY.md).
+- Claude and Codex: from LobeHub Icons (https://github.com/lobehub/lobe-icons) (MIT); see docs/THIRD-PARTY.md (https://github.com/llima/craftar-graph/blob/main/docs/THIRD-PARTY.md).
 - Kiro and Antigravity: from images bundled with Orca, no license declared.
 - Copilot: the inline SVG from Orca's agent catalog (GitHub's mark; its upstream source not verified).
 
