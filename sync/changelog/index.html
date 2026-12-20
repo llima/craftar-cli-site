@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Craftar changelog: every release since 1.0.0</title>
-<meta name="description" content="What each Craftar release since 1.0.0 changed (new targets, generated-byte changes and what a workspace sees), with the 0.x history linked.">
-<link rel="canonical" href="https://craftar.dev/changelog/">
+<title>Craftar Sync changelog</title>
+<meta name="description" content="What each Craftar Sync release since 1.0.0 changed (new targets, generated-byte changes and what a workspace sees), with the 0.x history linked.">
+<link rel="canonical" href="https://craftar.dev/sync/changelog/">
 <meta name="theme-color" content="#0A0E13">
 
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -15,9 +15,9 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Craftar">
-<meta property="og:url" content="https://craftar.dev/changelog/">
-<meta property="og:title" content="Craftar changelog: every release since 1.0.0">
-<meta property="og:description" content="What each Craftar release since 1.0.0 changed (new targets, generated-byte changes and what a workspace sees), with the 0.x history linked.">
+<meta property="og:url" content="https://craftar.dev/sync/changelog/">
+<meta property="og:title" content="Craftar Sync changelog">
+<meta property="og:description" content="What each Craftar Sync release since 1.0.0 changed (new targets, generated-byte changes and what a workspace sees), with the 0.x history linked.">
 <meta property="og:image" content="https://craftar.dev/og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -25,11 +25,11 @@
 <meta property="og:image:alt" content="Craftar: a build system for AI-coding harnesses. Emits to .claude/, .mcp.json, .kiro/, AGENTS.md, .cursor/, .github/, .agents/, .codex/ and .opencode/.">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Craftar changelog: every release since 1.0.0">
-<meta name="twitter:description" content="What each Craftar release since 1.0.0 changed (new targets, generated-byte changes and what a workspace sees), with the 0.x history linked.">
+<meta name="twitter:title" content="Craftar Sync changelog">
+<meta name="twitter:description" content="What each Craftar Sync release since 1.0.0 changed (new targets, generated-byte changes and what a workspace sees), with the 0.x history linked.">
 <meta name="twitter:image" content="https://craftar.dev/og.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TechArticle","headline":"Craftar changelog: every release since 1.0.0","description":"What each Craftar release since 1.0.0 changed (new targets, generated-byte changes and what a workspace sees), with the 0.x history linked.","url":"https://craftar.dev/changelog/","isPartOf":{"@type":"WebSite","name":"Craftar","url":"https://craftar.dev/"}}
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Craftar Sync changelog","description":"What each Craftar Sync release since 1.0.0 changed (new targets, generated-byte changes and what a workspace sees), with the 0.x history linked.","url":"https://craftar.dev/sync/changelog/","isPartOf":{"@type":"WebSite","name":"Craftar","url":"https://craftar.dev/"}}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -60,12 +60,12 @@
       Craftar
     </a>
     <ul>
-      <li><a href="/#problem">Problems</a></li>
-      <li><a href="/#failures">Failure modes</a></li>
-      <li><a href="/#model">Model</a></li>
-      <li><a href="/#features">Capabilities</a></li>
-      <li><a href="/docs/">Docs</a></li>
-      <li><a href="/changelog/" aria-current="page">Changelog</a></li>
+      <li><a href="/sync/#problem">Problems</a></li>
+      <li><a href="/sync/#failures">Failure modes</a></li>
+      <li><a href="/sync/#model">Model</a></li>
+      <li><a href="/sync/#features">Capabilities</a></li>
+      <li><a href="/sync/docs/">Docs</a></li>
+      <li><a href="/sync/changelog/" aria-current="page">Changelog</a></li>
     </ul>
     <a class="btn" href="https://github.com/llima/craftar-cli" rel="noopener">
       <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -120,7 +120,7 @@
           <div class="id"><time datetime="2026-11-08">Nov 8, 2026</time></div>
           <h2>1.7.0: craftar setup, a Forge from scratch</h2>
           <ul class="changes">
-            <li>A new command, <code>craftar setup</code>: creates a Forge from scratch (or by importing a workspace's <code>.claude/</code>), makes it a git repository with one initial commit, and starts workspaces on it. It is the one craftar command that commits, only in the directory it creates or finds empty, and it never pushes. See <a href="/docs/#setup">Setup</a>.</li>
+            <li>A new command, <code>craftar setup</code>: creates a Forge from scratch (or by importing a workspace's <code>.claude/</code>), makes it a git repository with one initial commit, and starts workspaces on it. It is the one craftar command that commits, only in the directory it creates or finds empty, and it never pushes. See <a href="/sync/docs/#setup">Setup</a>.</li>
             <li><code>craftar</code> with no arguments, in a terminal, on a machine with no registered workspace, ends its help with <code>new here? run craftar setup</code>; the interactive <code>craftar init</code> suggests it when a Forge answer names no Forge.</li>
             <li>No other command changes; no byte changes for a workspace already in sync.</li>
           </ul>
@@ -216,7 +216,7 @@
 
   <footer>
     <span>Craftar: open-source workspace harness manager. TypeScript / Node · MIT.</span>
-    <span><a href="#changelog">Top</a> · <a href="/#model">Model</a> · <a href="https://github.com/llima/craftar-cli" rel="noopener">github</a></span>
+    <span><a href="#changelog">Top</a> · <a href="/sync/#model">Model</a> · <a href="https://github.com/llima/craftar-cli" rel="noopener">github</a></span>
   </footer>
 </div>
 </body>
