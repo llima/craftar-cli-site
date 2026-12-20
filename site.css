@@ -81,6 +81,8 @@ nav .nr { display: flex; align-items: center; gap: 28px; }
 .cmds code .p { color: var(--ember); } .cmds code .c { color: var(--faint); }
 .doc-back { font-family: var(--mono); font-size: 13px; color: var(--steel); text-decoration: none; }
 .doc-back:hover, .doc-back:focus { text-decoration: underline; }
+.changes { margin: 0 0 14px; padding-left: 20px; color: var(--muted); font-size: 15.5px; display: grid; gap: 6px; }
+.changes strong { color: var(--text); font-weight: 600; }
 
 /* ---------- colophon / stamp ---------- */
 .colophon { border-top: 1px solid var(--seam); padding-block: 56px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 40px; align-items: center; }
