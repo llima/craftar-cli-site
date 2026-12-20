@@ -98,7 +98,7 @@
   @keyframes off-sub { 0%, 55.9% { opacity: 0 } 56%, 100% { opacity: 1 } }
   @keyframes on-a1   { 0%, 71.9% { opacity: 1 } 72%, 100% { opacity: 0 } }
   @keyframes off-a1  { 0%, 71.9% { opacity: 0 } 72%, 100% { opacity: 1 } }
-  .card.a1 { animation: bd-a1 var(--loop) infinite; }
+  .card.a1 { border-color: #2c3a2f; animation: bd-a1 var(--loop) infinite; }
   @keyframes bd-a1 { 0%, 71.9% { border-color: #3a3a3a } 72%, 100% { border-color: #2c3a2f } }
   @media (max-width: 760px) {
     .tree { grid-template-columns: minmax(0, 1fr); }
@@ -162,7 +162,7 @@
 
   <section class="hero" id="top">
     <h1>Craftar Graph: see every agent at work.</h1>
-    <p class="lede">An <a href="https://onorca.dev" rel="noopener" style="color:var(--steel)">Orca</a> plugin that shows your agents as one live graph: who started whom, who is working and who waits for you. From an agent's card you can reply to it, answer its question or close a terminal that hangs; the side panel follows the Feed and Tasks and finds the worktrees agents left behind.</p>
+    <p class="lede">An <a href="https://onorca.dev" rel="noopener" style="color:var(--steel)">Orca</a> plugin that shows your agents as one live graph: who started whom, who is working and who waits for you. From a terminal agent's drawer on the Canvas you can reply to it, answer a Claude Code question or close its terminal when it hangs; the side panel holds the Feed, Tasks and Worktrees, and a status bar item opens it.</p>
 
     <div class="gx" role="img" aria-label="An illustration of the Craftar Graph Canvas on made-up acme data. In the worktree feat/checkout, a coordinator that needs you leads two working agents. A subagent, Explore, appears below AGENT 1 with a violet line, works and finishes; then AGENT 1 finishes and the working count drops from 3 to 2.">
       <div class="gx-bar">
@@ -232,7 +232,7 @@
           <li><span class="w"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#e5b93c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-width="2.6" stroke-linecap="butt" stroke-dasharray="4.4 5.02"/></svg></span>waits for its workers</li>
         </ul>
       </div>
-      <figure><img src="/graph/1-canvas.png" width="2560" height="1600" alt="The Canvas on made-up acme data: two projects, a coordinator leading two agents, each with subagents" loading="lazy"><figcaption>Drawn by Craftar Graph 1.0.0's own Canvas code on made-up acme data.</figcaption></figure>
+      <figure><img src="/graph/1-canvas.png" width="2560" height="1600" alt="The Canvas on made-up acme data: two projects, a coordinator leading two agents, each with their workers" loading="lazy"><figcaption>Drawn by Craftar Graph 1.0.0's own Canvas code on made-up acme data.</figcaption></figure>
     </div>
   </section>
 
@@ -247,7 +247,7 @@
           <li><b>Open in Orca</b> brings the terminal forward. A chat's drawer is read only for now.</li>
         </ul>
       </div>
-      <figure><img src="/graph/2-reply.png" width="2560" height="1600" alt="A terminal agent's drawer open on the Canvas, with its conversation and the reply box" loading="lazy"><figcaption>A terminal agent's drawer, on made-up acme data.</figcaption></figure>
+      <figure><img src="/graph/2-reply.png" width="2560" height="1600" alt="A terminal agent's drawer open on the Canvas, with its conversation and the reply box" loading="lazy"><figcaption>A terminal agent's drawer. Drawn on 2026-12-20 by Craftar Graph 1.0.0's own Canvas and side panel code, on made-up acme data.</figcaption></figure>
     </div>
   </section>
 
@@ -260,8 +260,9 @@
           <li><b>Tasks</b>: the agents by state, with their progress and task.</li>
           <li><b>Worktrees</b>: every worktree of your repositories, most urgent first (work at risk, ready to remove, active, idle) and how much disk each takes. It reads git only and removes nothing.</li>
         </ul>
+        <p>A status bar item opens the panel, and so does a keybinding.</p>
       </div>
-      <figure><img src="/graph/4-worktrees.png" width="2560" height="1600" alt="The side panel's Worktrees tab beside a dimmed Canvas: work at risk, ready to remove and active worktrees with their sizes" loading="lazy"><figcaption>The Worktrees tab, on made-up acme data.</figcaption></figure>
+      <figure><img src="/graph/4-worktrees.png" width="2560" height="1600" alt="The side panel's Worktrees tab beside a dimmed Canvas: work at risk, ready to remove and active worktrees with their sizes" loading="lazy"><figcaption>The Worktrees tab. Drawn on 2026-12-20 by Craftar Graph 1.0.0's own Canvas and side panel code, on made-up acme data.</figcaption></figure>
     </div>
   </section>
 
@@ -281,7 +282,7 @@
         <p>Orca asks you to approve the plugin before it runs: its worker has your rights as a Node process. It reads Orca's agents through the Orca CLI, runs git read only for the Worktrees tab, writes one file (an empty Canvas file, on your click), sends to a terminal only on your press, stores the day's Today entries alone, and makes one kind of network request, a project's favicon.</p>
         <p><a href="https://github.com/llima/craftar-graph#what-it-reads-writes-runs-and-stores" rel="noopener">Every item, in the README →</a></p>
       </div>
-      <figure><img src="/graph/3-feed.png" width="2560" height="1600" alt="The Canvas's Feed: the agents waiting for you and the day's digest" loading="lazy"><figcaption>The Feed, on made-up acme data.</figcaption></figure>
+      <figure><img src="/graph/3-feed.png" width="2560" height="1600" alt="The Canvas's Feed: the agents waiting for you and the day's digest" loading="lazy"><figcaption>The Feed. Drawn on 2026-12-20 by Craftar Graph 1.0.0's own Canvas and side panel code, on made-up acme data.</figcaption></figure>
     </div>
   </section>
 
@@ -316,8 +317,8 @@
   </div>
 
   <footer>
-    <span>Craftar: open-source workspace harness manager. TypeScript / Node · MIT.</span>
-    <span><a href="#top">Top</a> · <a href="/sync/#model">Model</a> · <a href="https://github.com/llima/craftar-cli" rel="noopener">github</a></span>
+    <span>Craftar Graph: an Orca plugin, based on Swarm Graph. TypeScript · MIT.</span>
+    <span><a href="#top">Top</a> · <a href="/graph/docs/">Docs</a> · <a href="https://github.com/llima/craftar-graph" rel="noopener">github</a></span>
   </footer>
 </div>
 </body>

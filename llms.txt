@@ -28,9 +28,9 @@ Buttons: See Craftar Sync (https://craftar.dev/sync/), Get started (https://craf
 
 See every agent at work.
 
-An Orca plugin that shows your agents as one live graph: who started whom, who is working and who waits for you. Reply to a terminal agent from its card, answer its question, and find the worktrees agents left behind.
+An Orca plugin that shows your agents as one live graph: who started whom, who is working and who waits for you. Reply to a terminal agent from its drawer on the Canvas, answer a Claude Code question, and find the worktrees agents left behind.
 
-Image: The Craftar Graph Canvas on made-up acme data: a coordinator, two agents and their subagents in one worktree
+Image: The Craftar Graph Canvas on made-up acme data: two projects, a coordinator leading two agents, each with their workers
 
 Install: `orca-ide plugin install llima.craftar-graph`
 
@@ -514,7 +514,7 @@ At the top of the page, an illustration in the Canvas's own words and marks, on 
 
 Craftar Graph: see every agent at work.
 
-An Orca (https://onorca.dev) plugin that shows your agents as one live graph: who started whom, who is working and who waits for you. From an agent's card you can reply to it, answer its question or close a terminal that hangs; the side panel follows the Feed and Tasks and finds the worktrees agents left behind.
+An Orca (https://onorca.dev) plugin that shows your agents as one live graph: who started whom, who is working and who waits for you. From a terminal agent's drawer on the Canvas you can reply to it, answer a Claude Code question or close its terminal when it hangs; the side panel holds the Feed, Tasks and Worktrees, and a status bar item opens it.
 
 Buttons: How to install (https://craftar.dev/graph/#install), GitHub (https://github.com/llima/craftar-graph); the install line `orca-ide plugin install llima.craftar-graph`.
 
@@ -532,7 +532,7 @@ An editor tab for .cgcanvas files, opened from Orca's + menu, the command palett
 - needs you
 - waits for its workers
 
-Image: The Canvas on made-up acme data: two projects, a coordinator leading two agents, each with subagents
+Image: The Canvas on made-up acme data: two projects, a coordinator leading two agents, each with their workers
 
 Drawn by Craftar Graph 1.0.0's own Canvas code on made-up acme data.
 
@@ -546,7 +546,7 @@ Click a card to open its drawer: the conversation the console already read, draw
 
 Image: A terminal agent's drawer open on the Canvas, with its conversation and the reply box
 
-A terminal agent's drawer, on made-up acme data.
+A terminal agent's drawer. Drawn on 2026-12-20 by Craftar Graph 1.0.0's own Canvas and side panel code, on made-up acme data.
 
 ### Feed, Tasks and Worktrees, in the side panel.
 
@@ -554,9 +554,11 @@ A terminal agent's drawer, on made-up acme data.
 - Tasks: the agents by state, with their progress and task.
 - Worktrees: every worktree of your repositories, most urgent first (work at risk, ready to remove, active, idle) and how much disk each takes. It reads git only and removes nothing.
 
+A status bar item opens the panel, and so does a keybinding.
+
 Image: The side panel's Worktrees tab beside a dimmed Canvas: work at risk, ready to remove and active worktrees with their sizes
 
-The Worktrees tab, on made-up acme data.
+The Worktrees tab. Drawn on 2026-12-20 by Craftar Graph 1.0.0's own Canvas and side panel code, on made-up acme data.
 
 ### The numbers.
 
@@ -580,7 +582,7 @@ Every item, in the README → (https://github.com/llima/craftar-graph#what-it-re
 
 Image: The Canvas's Feed: the agents waiting for you and the day's digest
 
-The Feed, on made-up acme data.
+The Feed. Drawn on 2026-12-20 by Craftar Graph 1.0.0's own Canvas and side panel code, on made-up acme data.
 
 ### Install.
 

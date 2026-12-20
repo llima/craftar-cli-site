@@ -112,7 +112,7 @@
 <p>Tasks shows each agent's progress when it has a <code>progress N%</code> mark in its last message. The Feed shows agents waiting for you, each with its open question when Orca gives one or else the first line of its last message, and those marked stuck, the digest from Today's memory, and the Today entries; no option buttons. Today is kept on disk (see Storage below), so an update or a restart does not empty it, and the digest counts from the start of its window, at most 24 hours back.</p>
 <h3 id="drawer">Drawer</h3>
 <p>Clicking an agent's card opens its drawer: the header, the conversation the console already read (masked, kept in memory only, tool runs folded, with the time of that read), and, for a terminal agent, a box to reply. Send (or Enter) sends the typed text once to that agent's terminal; nothing is sent on open, close or refresh. A chat's drawer, a bot's chat card included, is read only for now and says so.</p>
-<p>The drawer draws each message of the conversation as Markdown: paragraphs, <b>bold</b>, *italic*, <code>code</code>, fenced code blocks, lists, tables, headings, quotes and rules. A wide table or code block scrolls sideways inside itself. Markup in a message is never read as markup: <code>&lt;b&gt;</code> stays the text <code>&lt;b&gt;</code>. A link shows its text with its address beside it and cannot be clicked; an image shows its alt text only. What you sent from the drawer stays as you typed it.</p>
+<p>The drawer draws each message of the conversation as Markdown: paragraphs, <b>bold</b>, <i>italic</i>, <code>code</code>, fenced code blocks, lists, tables, headings, quotes and rules. A wide table or code block scrolls sideways inside itself. Markup in a message is never read as markup: <code>&lt;b&gt;</code> stays the text <code>&lt;b&gt;</code>. A link shows its text with its address beside it and cannot be clicked; an image shows its alt text only. What you sent from the drawer stays as you typed it.</p>
 <p>When a Claude Code agent in a terminal asks a question with options, its drawer shows it as a form in place of the reply box: one choice, several, or your own words. Choosing sends nothing; Send answer does, as Orca CLI commands describes below. The terminal shows the options of one question at a time, so when an agent asks several at once the form has the options of the first and a box for your own words for each of the others. When the screen is not understood whole, and for every other engine and for chats, the drawer shows the question's text only, to answer in Orca.</p>
 <p>Open in Orca focuses a terminal agent's terminal. A bot's terminal card sends the same way, with no Open in Orca; a bot listed with no session has no drawer. A terminal Orca does not see as an agent offers only Open in Orca and Close terminal (a bot's card on such a terminal offers neither, and says why). Close terminal is offered on a terminal agent's card, never a chat's or a bot's. When the card's agent moves to another session, the drawer says so, reads and sends nothing more, and is opened again from the card.</p>
 <h3 id="cards-and-states">Cards and states</h3>
@@ -216,8 +216,8 @@
   </div>
 
   <footer>
-    <span>Craftar: open-source workspace harness manager. TypeScript / Node · MIT.</span>
-    <span><a href="#docs">Top</a> · <a href="/sync/#model">Model</a> · <a href="https://github.com/llima/craftar-cli" rel="noopener">github</a></span>
+    <span>Craftar Graph: an Orca plugin, based on Swarm Graph. TypeScript · MIT.</span>
+    <span><a href="#docs">Top</a> · <a href="/graph/docs/">Docs</a> · <a href="https://github.com/llima/craftar-graph" rel="noopener">github</a></span>
   </footer>
 </div>
 </body>
