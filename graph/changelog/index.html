@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craftar Graph changelog</title>
+<meta name="description" content="What each Craftar Graph release brought, newest first, from its GitHub releases: from v0.7.1, the first, to 1.0.1.">
+<link rel="canonical" href="https://craftar.dev/graph/changelog/">
+<meta name="theme-color" content="#0A0E13">
+
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Craftar">
+<meta property="og:url" content="https://craftar.dev/graph/changelog/">
+<meta property="og:title" content="Craftar Graph changelog">
+<meta property="og:description" content="What each Craftar Graph release brought, newest first, from its GitHub releases: from v0.7.1, the first, to 1.0.1.">
+<meta property="og:image" content="https://craftar.dev/og-graph.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Craftar Graph: see every agent at work, in Orca. The Canvas's four marks: working, finished, needs you, waits for its workers.">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Craftar Graph changelog">
+<meta name="twitter:description" content="What each Craftar Graph release brought, newest first, from its GitHub releases: from v0.7.1, the first, to 1.0.1.">
+<meta name="twitter:image" content="https://craftar.dev/og-graph.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Craftar Graph changelog","description":"What each Craftar Graph release brought, newest first, from its GitHub releases: from v0.7.1, the first, to 1.0.1.","url":"https://craftar.dev/graph/changelog/","isPartOf":{"@type":"WebSite","name":"Craftar","url":"https://craftar.dev/"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/site.css">
+<style>
+  .docs { grid-template-columns: minmax(0, 160px) minmax(0, 1fr); }
+  @media (max-width: 960px) { .docs { grid-template-columns: minmax(0, 1fr); } .doc-index ol { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .doc-index ol { font-family: var(--mono); }
+  .doc-entries { gap: 40px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav aria-label="Primary">
+    <span class="brand graph">
+    <a class="logo" href="/" aria-label="Craftar home">
+      <svg viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x="2" y="14" width="10" height="10" rx="1.5" fill="#E9915A"/>
+        <rect x="14" y="14" width="10" height="10" rx="1.5" fill="#7FB4D6"/>
+        <rect x="8" y="2" width="10" height="10" rx="1.5" fill="#E7ECF1"/>
+      </svg>
+      Craftar
+    </a>
+    <a class="pname" href="/graph/">Graph</a>
+    </span>
+    <div class="nr">
+    <ul>
+      <li><a href="/graph/">Overview</a></li>
+      <li><a href="/graph/docs/">Docs</a></li>
+      <li><a href="/graph/changelog/" aria-current="page">Changelog</a></li>
+    </ul>
+    <a class="btn" href="https://github.com/llima/craftar-graph" rel="noopener" aria-label="github">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span class="ght">github</span>
+    </a>
+    </div>
+  </nav>
+
+  <section id="changelog">
+    <h1>Changelog</h1>
+    <p class="lede" style="margin-top:22px">Every Craftar Graph release, newest first, with the pull requests it brought, as its <a href="https://github.com/llima/craftar-graph/releases" rel="noopener" style="color:var(--steel)">GitHub releases</a> list them. v0.7.1 was the first release; it gathers everything merged before it. 1.0.0 is the content of 0.9.6, as the README's Status says.</p>
+    <div class="docs">
+      <nav class="doc-index" aria-label="Releases"><ol><li><a href="#v1-0-1">1.0.1</a></li><li><a href="#v1-0-0">1.0.0</a></li><li><a href="#v0-9-6">0.9.6</a></li><li><a href="#v0-9-5">0.9.5</a></li><li><a href="#v0-9-4">0.9.4</a></li><li><a href="#v0-9-2">0.9.2</a></li><li><a href="#v0-9-0">0.9.0</a></li><li><a href="#v0-8-1">0.8.1</a></li><li><a href="#v0-8-0">0.8.0</a></li><li><a href="#v0-7-1">0.7.1</a></li></ol></nav>
+      <div class="doc-entries">
+        <article class="doc-entry" id="v1-0-1">
+          <div class="id"><time datetime="2026-12-20">Dec 20, 2026</time></div>
+          <h2>1.0.1</h2>
+          <ul class="changes"><li>Canvas: a drag no longer selects card text (1.0.1) (<a href="https://github.com/llima/craftar-graph/pull/27" rel="noopener">#27</a>)</li></ul>
+          <a class="doc-back" href="https://github.com/llima/craftar-graph/releases/tag/v1.0.1" rel="noopener">Release v1.0.1 on GitHub →</a>
+        </article>
+
+        <article class="doc-entry" id="v1-0-0">
+          <div class="id"><time datetime="2026-12-20">Dec 20, 2026</time></div>
+          <h2>1.0.0</h2>
+          <ul class="changes"><li>chore: Craftar Graph 1.0.0, release ready for Orca's store (<a href="https://github.com/llima/craftar-graph/pull/26" rel="noopener">#26</a>)</li></ul>
+          <a class="doc-back" href="https://github.com/llima/craftar-graph/releases/tag/v1.0.0" rel="noopener">Release v1.0.0 on GitHub →</a>
+        </article>
+
+        <article class="doc-entry" id="v0-9-6">
+          <div class="id"><time datetime="2026-12-20">Dec 20, 2026</time></div>
+          <h2>0.9.6</h2>
+          <ul class="changes"><li>feat: Close terminal from the Canvas, and sizes in the Worktrees tab (0.9.6) (<a href="https://github.com/llima/craftar-graph/pull/25" rel="noopener">#25</a>)</li></ul>
+          <a class="doc-back" href="https://github.com/llima/craftar-graph/releases/tag/v0.9.6" rel="noopener">Release v0.9.6 on GitHub →</a>
+        </article>
+
+        <article class="doc-entry" id="v0-9-5">
+          <div class="id"><time datetime="2026-12-20">Dec 20, 2026</time></div>
+          <h2>0.9.5</h2>
+          <ul class="changes"><li>fix(question): read the drawer's form in four cases it gave up on, and send after a long open question (0.9.5) (<a href="https://github.com/llima/craftar-graph/pull/24" rel="noopener">#24</a>)</li></ul>
+          <a class="doc-back" href="https://github.com/llima/craftar-graph/releases/tag/v0.9.5" rel="noopener">Release v0.9.5 on GitHub →</a>
+        </article>
+
+        <article class="doc-entry" id="v0-9-4">
+          <div class="id"><time datetime="2026-12-20">Dec 20, 2026</time></div>
+          <h2>0.9.4</h2>
+          <ul class="changes"><li>feat(drawer): Markdown in the Canvas's drawer (0.9.3) (<a href="https://github.com/llima/craftar-graph/pull/22" rel="noopener">#22</a>)</li><li>feat(panel): a Worktrees tab, read only git, and Today kept on disk (0.9.4) (<a href="https://github.com/llima/craftar-graph/pull/23" rel="noopener">#23</a>)</li></ul>
+          <a class="doc-back" href="https://github.com/llima/craftar-graph/releases/tag/v0.9.4" rel="noopener">Release v0.9.4 on GitHub →</a>
+        </article>
+
+        <article class="doc-entry" id="v0-9-2">
+          <div class="id"><time datetime="2026-12-19">Dec 19, 2026</time></div>
+          <h2>0.9.2</h2>
+          <ul class="changes"><li>0.9.1: five numbers, two tabs, and no Cleanup or Direction (<a href="https://github.com/llima/craftar-graph/pull/20" rel="noopener">#20</a>)</li><li>feat(panel): Feed and Tasks in the Canvas's look, with a header (0.9.2) (<a href="https://github.com/llima/craftar-graph/pull/21" rel="noopener">#21</a>)</li></ul>
+          <a class="doc-back" href="https://github.com/llima/craftar-graph/releases/tag/v0.9.2" rel="noopener">Release v0.9.2 on GitHub →</a>
+        </article>
+
+        <article class="doc-entry" id="v0-9-0">
+          <div class="id"><time datetime="2026-12-19">Dec 19, 2026</time></div>
+          <h2>0.9.0</h2>
+          <ul class="changes"><li>Craftar Graph 0.9.0: panel tabs, Open Canvas and the Canvas's second bar (<a href="https://github.com/llima/craftar-graph/pull/19" rel="noopener">#19</a>)</li></ul>
+          <a class="doc-back" href="https://github.com/llima/craftar-graph/releases/tag/v0.9.0" rel="noopener">Release v0.9.0 on GitHub →</a>
+        </article>
+
+        <article class="doc-entry" id="v0-8-1">
+          <div class="id"><time datetime="2026-12-19">Dec 19, 2026</time></div>
+          <h2>0.8.1</h2>
+          <ul class="changes"><li>Craftar Graph 0.8.1: hold Send after a message Orca refused (<a href="https://github.com/llima/craftar-graph/pull/18" rel="noopener">#18</a>)</li></ul>
+          <a class="doc-back" href="https://github.com/llima/craftar-graph/releases/tag/v0.8.1" rel="noopener">Release v0.8.1 on GitHub →</a>
+        </article>
+
+        <article class="doc-entry" id="v0-8-0">
+          <div class="id"><time datetime="2026-12-19">Dec 19, 2026</time></div>
+          <h2>0.8.0</h2>
+          <ul class="changes"><li>Craftar Graph 0.8.0: answer a Claude Code question from the drawer (<a href="https://github.com/llima/craftar-graph/pull/17" rel="noopener">#17</a>)</li></ul>
+          <a class="doc-back" href="https://github.com/llima/craftar-graph/releases/tag/v0.8.0" rel="noopener">Release v0.8.0 on GitHub →</a>
+        </article>
+
+        <article class="doc-entry" id="v0-7-1">
+          <div class="id"><time datetime="2026-12-19">Dec 19, 2026</time></div>
+          <h2>0.7.1</h2>
+          <ul class="changes"><li>Craftar Graph v1 (<a href="https://github.com/llima/craftar-graph/pull/1" rel="noopener">#1</a>)</li><li>Craftar Graph 0.1.1: agent names, cost periods, digest wording, callout titles (<a href="https://github.com/llima/craftar-graph/pull/2" rel="noopener">#2</a>)</li><li>Mark locally dispatched workers as Orca orchestration (0.1.2) (<a href="https://github.com/llima/craftar-graph/pull/3" rel="noopener">#3</a>)</li><li>ci: release workflow, install line, release contract tests (<a href="https://github.com/llima/craftar-graph/pull/4" rel="noopener">#4</a>)</li><li>Craftar Graph Canvas, slice 1 (0.2.0) (<a href="https://github.com/llima/craftar-graph/pull/5" rel="noopener">#5</a>)</li><li>Panel and Canvas answers always JSON Orca accepts (0.2.1) (<a href="https://github.com/llima/craftar-graph/pull/6" rel="noopener">#6</a>)</li><li>Canvas chat drawer: read an agent's conversation and reply in its terminal (0.3.0) (<a href="https://github.com/llima/craftar-graph/pull/7" rel="noopener">#7</a>)</li><li>Canvas slice 3: the left dock, Groups and the No activity row (0.4.0) (<a href="https://github.com/llima/craftar-graph/pull/8" rel="noopener">#8</a>)</li><li>Canvas: one card for every agent, at any depth (0.4.1) (<a href="https://github.com/llima/craftar-graph/pull/9" rel="noopener">#9</a>)</li><li>Windows paths: cut at both separators (0.4.2) (<a href="https://github.com/llima/craftar-graph/pull/10" rel="noopener">#10</a>)</li><li>Start the Canvas when Orca imports its entry (0.4.3) (<a href="https://github.com/llima/craftar-graph/pull/11" rel="noopener">#11</a>)</li><li>fix: the Canvas with real names, branches and counts (0.4.4) (<a href="https://github.com/llima/craftar-graph/pull/12" rel="noopener">#12</a>)</li><li>feat: subagent cards, state marks and every project's icon (0.5.0) (<a href="https://github.com/llima/craftar-graph/pull/13" rel="noopener">#13</a>)</li><li>Craftar Graph 0.6.0: runs of every workspace, each agent below the one that started it (<a href="https://github.com/llima/craftar-graph/pull/14" rel="noopener">#14</a>)</li><li>feat(canvas): violet curves to subagents, and only live projects on the Canvas (0.7.0) (<a href="https://github.com/llima/craftar-graph/pull/15" rel="noopener">#15</a>)</li><li>Craftar Graph 0.7.1: Orca's plugin store listing, and the drawer's reply box spans the drawer (<a href="https://github.com/llima/craftar-graph/pull/16" rel="noopener">#16</a>)</li></ul>
+          <a class="doc-back" href="https://github.com/llima/craftar-graph/releases/tag/v0.7.1" rel="noopener">Release v0.7.1 on GitHub →</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="colophon">
+    <a class="stamp" href="/llms.txt" aria-label="Made by AI, for AI: plain-text version">
+      <svg class="ring" viewBox="0 0 168 168" aria-hidden="true">
+        <defs>
+          <path id="ring-top" d="M30 84 a54 54 0 0 1 108 0"/>
+          <path id="ring-bottom" d="M20 84 a64 64 0 0 0 128 0"/>
+        </defs>
+        <text><textPath href="#ring-top" startOffset="50%" text-anchor="middle">made by AI · for AI</textPath></text>
+        <text><textPath href="#ring-bottom" startOffset="50%" text-anchor="middle">human-reviewed</textPath></text>
+      </svg>
+      <span class="center">
+        <span class="big">AI</span>
+        <span class="sep"></span>
+        <span class="small">llms.txt</span>
+      </span>
+    </a>
+    <p>This page was written by a language model, from the project's specification and the notes of the workspaces that motivated it, and reviewed by a person. It is also meant to be read by language models: every diagram carries a prose description, the metadata is structured, and a plain-text version lives at <a href="/llms.txt">llms.txt</a>.</p>
+  </div>
+
+  <footer>
+    <span>Craftar Graph: an Orca plugin, based on Swarm Graph. TypeScript · MIT.</span>
+    <span><a href="#changelog">Top</a> · <a href="/graph/docs/">Docs</a> · <a href="https://github.com/llima/craftar-graph" rel="noopener">github</a></span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,12 +1,57 @@
 # Craftar
 
-> Open-source CLI (TypeScript/Node) that treats an AI-coding harness (rules, agents, commands, skills, hooks, MCP servers) as source in a Git repository (the Forge), composes it per team from reusable ingredients, and emits it in the native format of each AI coder (Claude Code, Kiro, AGENTS.md, Cursor, Copilot, Agent Skills, Codex, Antigravity and, as mvp, OpenCode) into every workspace, with a lockfile for drift detection and a per-machine registry of workspaces.
+> Craftar is a small suite of open-source tools for people who work with many AI coding agents, at home in Orca: Craftar Sync keeps one harness in step across every workspace and AI coder; Craftar Graph shows your Orca agents as one live graph.
 
-This file is the plain-text companion of the Craftar site, the home page (index.html), the documentation (docs/index.html) and the changelog (changelog/index.html), written for language models and other automated readers. Same content, no layout; diagrams are described in prose (verbatim from the accessible description of each figure) and the two whose topology carries the argument are also given as Mermaid graphs.
+This file is the plain-text companion of craftar.dev, written for language models and other automated readers: the home (index.html); Craftar Sync's page, documentation and changelog (sync/index.html, sync/docs/index.html, sync/changelog/index.html); and Craftar Graph's page, documentation and changelog (graph/index.html, graph/docs/index.html, graph/changelog/index.html). Same content, no layout; diagrams are described in prose (verbatim from the accessible description of each figure) and the two whose topology carries the argument are also given as Mermaid graphs. The old addresses https://craftar.dev/docs/ and https://craftar.dev/changelog/ forward to Craftar Sync's.
 
-## At a glance (the hero)
+## The suite (as on https://craftar.dev/)
 
-A build system for AI-coding harnesses. A harness (the rules, agents, commands, skills, hooks and MCP servers that shape coding agents) kept as source in one Git repository, the Forge; Craftar composes it per team, writes each tool's own files and records them in a lockfile.
+Tools for agentic development, at home in Orca.
+
+Craftar is a small suite of open-source tools for people who work with many AI coding agents. Each one does one job; both are built in Orca (https://onorca.dev) and work in it.
+
+### Craftar Sync (https://craftar.dev/sync/)
+
+One harness, synced to every workspace.
+
+Your rules, agents, commands, skills, hooks and MCP servers live in one Git repository, the Forge. craftar sync writes them into every workspace in each AI coder's own files, and records what it wrote, so a hand edit never goes unnoticed.
+
+Image: craftar for Orca's panel on made-up acme data: the Forge, craftar sync with 2 coming down, the targets and the files to bring
+
+Install: `npm install -g craftar`
+
+The command is `craftar`; it needs Node 22 or later, and runs in any terminal or CI. In Orca, the craftar for Orca (https://github.com/llima/craftar-orca#install) plugin runs it from a panel.
+
+Buttons: See Craftar Sync (https://craftar.dev/sync/), Get started (https://craftar.dev/sync/docs/#start), GitHub (https://github.com/llima/craftar-cli).
+
+### Craftar Graph (https://craftar.dev/graph/)
+
+See every agent at work.
+
+An Orca plugin that shows your agents as one live graph: who started whom, who is working and who waits for you. Reply to a terminal agent from its drawer on the Canvas, answer a Claude Code question, and find the worktrees agents left behind.
+
+Image: The Craftar Graph Canvas on made-up acme data: two projects, a coordinator leading two agents, each with their workers
+
+Install: `orca-ide plugin install llima.craftar-graph`
+
+Or search for Craftar Graph in Orca's plugin store. The command is `orca` on Windows and macOS; it needs Orca 1.4.312 or later.
+
+Buttons: See Craftar Graph (https://craftar.dev/graph/), How to install (https://craftar.dev/graph/docs/#install), GitHub (https://github.com/llima/craftar-graph).
+
+### Built in Orca, for Orca.
+
+We run our agents in Orca (https://onorca.dev), and the suite grows from that work.
+
+- Craftar Graph is an Orca plugin: it reads Orca's agents and terminals and draws them.
+- Craftar Sync is a CLI and needs no Orca; inside Orca, craftar for Orca brings its updates and your edits to a side panel.
+
+# Craftar Sync (https://craftar.dev/sync/)
+
+> Open-source CLI (TypeScript/Node), installed as the `craftar` command (npm package `craftar`, repository https://github.com/llima/craftar-cli), that treats an AI-coding harness (rules, agents, commands, skills, hooks, MCP servers) as source in a Git repository (the Forge), composes it per team from reusable ingredients, and writes it in the native format of each AI coder into every workspace, with a lockfile for drift detection and a per-machine registry of workspaces.
+
+## At a glance (the hero of https://craftar.dev/sync/)
+
+Craftar Sync: one harness, synced to every workspace. Your harness (the rules, agents, commands, skills, hooks and MCP servers that shape coding agents) lives as source in one Git repository, the Forge. `craftar sync` writes it into every workspace, in each AI coder's own files, records every file it wrote in a lockfile, and tells you when one was edited by hand (P1, P2). It installs as the `craftar` command.
 
 Below the title, a demo with two menus: the action (Get an update from the Forge, Send an edit to the Forge) and where it runs (In Orca; In the console), and four animated screens, synthetic `acme` data:
 
@@ -49,7 +94,7 @@ promote .claude/rules/project-conventions.md → rule/project-conventions--acme 
   the Forge is not committed — review with git, then commit and push it
 ```
 
-Then three buttons, Get started (https://craftar.dev/docs/#start), Read the model, Install craftar (`npm install -g craftar`, https://craftar.dev/docs/#install), and the supported tools, each shown with its official logo and linking its official site: Claude Code, Kiro, AGENTS.md, Cursor, Copilot, Agent Skills, Codex, Antigravity, OpenCode.
+Then three buttons, Get started (https://craftar.dev/sync/docs/#start), Read the model, Install craftar (`npm install -g craftar`, https://craftar.dev/sync/docs/#install), and the supported tools, each shown with its official logo and linking its official site: Claude Code, Kiro, AGENTS.md, Cursor, Copilot, Agent Skills, Codex, Antigravity, OpenCode.
 
 ## Terminology
 
@@ -63,7 +108,7 @@ Then three buttons, Get started (https://craftar.dev/docs/#start), Read the mode
 - Lockfile (`craftar.lock`): the Forge's source, ref and commit and a normalized hash per generated file, the authority on what Craftar owns.
 - Registry (`~/.craftar/registry.json`): every workspace synced on this machine; `craftar workspaces` and `craftar ui` show them.
 
-The full definitions are in the documentation (https://craftar.dev/docs/).
+The full definitions are in the documentation (https://craftar.dev/sync/docs/).
 
 ## Problem statement
 
@@ -251,7 +296,7 @@ Unification (diagram): the Forge already holds `rule/deploy`, whose text reads "
 
 One rule, two clients. `forge unify` refuses when another layer, profile or ingredient already uses the key; `forge promote` makes a profile's variant the base.
 
-## Get going (as on https://craftar.dev/docs/, Start here #start, Install #install, Setup #setup, Forges #forges)
+## Get going (as on https://craftar.dev/sync/docs/, Start here #start, Install #install, Setup #setup, Forges #forges)
 
 ### Start here
 
@@ -319,7 +364,7 @@ next: edit the Forge (/work/acme-forge), commit, then craftar sync in each works
 
 A Forge is one Git repository holding every ingredient, recipe and profile. Workspaces point at it by path, or by git URL at a branch, tag or full SHA; it is never a remote of a team repository. Layout: `craftar.forge.yaml` (schema 1 … 18, each level opt-in); `ingredients/<type>/<name>/` (an `ingredient.yaml` plus its files, rules, agents, commands, skills, hooks, mcp, scripts, steering, services); `recipes/` (`base.yaml`, stack recipes with a slot); `profiles/<name>/profile.yaml` (recipes, targets, params, sections). `craftar recipes --forge <dir>` lists the recipes and the profiles that use them, `craftar ingredients --forge <dir>` every ingredient with its type and targets, `craftar forge variants --forge <dir>` where clients differ. A recipe bundles ingredients with parameters; a profile (one per client) picks recipes, targets and values. A second client imported into the same Forge reuses what matches and makes the rest variants, which `forge unify` folds back (see Growing the Forge and F2). A Forge declares the `schema:` it needs, and an older craftar refuses a level it does not know.
 
-## Capabilities (F1–F12: the home lists the twelve, each linking its entry; in full as on https://craftar.dev/docs/, entry F<n> is #f<n> there; "working" = runs today and is covered by tests; "mvp" = first release (on a target, as for OpenCode in the matrix: loaded by the tool, not yet used by a model session); "planned" = designed, not built)
+## Capabilities (F1–F12: the Craftar Sync page lists the twelve, each linking its entry; in full as on https://craftar.dev/sync/docs/, entry F<n> is #f<n> there; "working" = runs today and is covered by tests; "mvp" = first release (on a target, as for OpenCode in the matrix: loaded by the tool, not yet used by a model session); "planned" = designed, not built)
 
 - F1 Forge → workspace sync [working, mvp] (P1, P2): `craftar sync [--dry-run] [--check] [--overwrite-drift]`, `diff [--exit-code]` (what sync would change, an orphan shown as the removal of the whole file, a hand-edited one as a header; with `--exit-code`, exit 1 exactly when `sync --check` would fail), `status` (per file: new, update, unchanged, adopt, drift, collision, orphan, orphan-drift); sync prints what it wrote, removed and skipped, file by file. With a git-URL Forge, `ref` follows a branch or pins a tag or full SHA; sync fetches first and fails when it cannot, so CI never syncs from a stale copy unless it passes `--offline`, which reads the cached copy. `craftar cache prune [--dry-run]` removes the Forge cache entries nothing uses (no registered workspace and not the current one) entries whose first fetch never completed, and trees unused for 14 days; it never touches a workspace, a lock or the registry, and `--dry-run` shows what it would remove. A symbolic link never carries `sync` out of the tree it works on: a Forge file read through a link that leaves the Forge or leads into its `.git`, and a workspace path that leaves through one, refuse the run before anything is written, there is no flag; a link that stays inside works as before. In a git repository, `sync` and `sync --check` warn for each generated file git ignores, naming the ignore rule by file, line and pattern; craftar never edits an ignore file, and `mayBeIgnored` in `craftar.yaml` lists the paths kept out of git on purpose. Planned: `--targets`, `update`.
 - F2 Multi-target emission [working, mvp] (P1): `craftar import --from claude-code`; Craftar's own emitters for Claude Code, Kiro (byte-identical to a hand-built workspace, including agent JSON and command mirrors) and AGENTS.md (working) and, since 1.1.0 and 1.2.0, Cursor, Copilot, Agent Skills (`.agents/skills/`), Codex and Antigravity, working since 1.5.0, validated on 2026-11-07 by opening each tool from its CLI on a synthetic workspace, and, since 1.6.0, OpenCode, mvp: agents to `.opencode/agents/` with permissions derived from their tools, commands to `.opencode/commands/` and MCP servers to `.opencode/opencode.json`, its rules through `AGENTS.md`; OpenCode 2.2.5 loaded them through its local service, with no model, and it stays mvp until a model session uses those files. Copilot writes its MCP servers to `.vscode/mcp.json` for VS Code and to `.github/mcp.json` for the Copilot CLI; `.github/prompts/` is VS Code's, and the Copilot CLI reads commands from `.agents/skills/`. Codex reads `.codex/agents/` only in a trusted project, and `.codex/hooks.json` only once its hooks were reviewed, and Antigravity run headless never applied a `glob` rule; post-processors for gaps (e.g. Kiro agent `resources` and `permissions`). Importing a second client into an existing Forge reuses every ingredient whose render for that profile equals the workspace file, infers declared `{{key}}` values into the profile, and makes the rest variants; `craftar forge variants` (where clients differ, nearest first), `craftar forge diff <type/name>` (hunks, each with a suggested class) and `craftar forge unify <type/name> --profile <p> --plan <file>` (base, variant, param or section) resolve each one back into its base (see Growing the Forge); `craftar forge promote <type/name> --profile <p>` goes the other way: it makes a profile's variant the base and gives the old base back, as a variant of its own, to every other profile that resolved it, gated on git, proved before the first write, never a commit; `craftar forge impact` lists every registered workspace reading this Forge and what its next sync would do; `craftar targets` prints the capability matrix: what each target does with each ingredient type. `craftar import --report <file.md>` also writes a Markdown report of the import: what was created, reused, made a variant or rejected, and the `.kiro/` files that differ from what `sync` would generate, as paths and line counts, never content. `craftar import --prefer-kiro <rule,…>` takes the named rules from `.kiro/steering/<name>.md` instead of `.claude/rules/<name>.md`, for a steering mirror that was edited by hand and is the text to keep; the text is accepted only when it is proved to render back to that steering file's body for Kiro. Rules only: commands, agents and skills are not taken from Kiro. Import reads a Claude rule's `paths:` frontmatter as its scope, so a scoped rule stays scoped (`fileMatch` for Kiro, and a scoped rule in `AGENTS.md`) and keeps that frontmatter verbatim, so `.claude/rules/<name>.md` comes back byte for byte. At `schema: 7` import never writes a generated rules index over its placeholder silently: a variant that holds the placeholder and whose file differs from what `sync` writes is refused, a new variant that freezes the list is warned, and `--prefer-kiro` refuses a rule whose ingredient holds the placeholder. Import takes nothing from behind a symbolic link that leaves the workspace or leads into its `.git`: such a source is rejected and listed, never adopted. In a Forge at `schema: 8`, a source equal to the importing profile's own local is reused there, one that differs is refused, and the Forge it would write is first loaded on a scratch copy. With `--local=auto`, a new source of the profile becomes a local there instead of a root ingredient, and a local that differs is rewritten; `--local=always` writes no ingredient at the root. A new local no recipe of the profile's folder cites is wired into the recipe `<p>-local`. With `agents-md.primary: true`, in a Forge that declares `schema: 5` and a workspace whose targets include `agents-md`, an always-on rule with the default `targets` is written to `AGENTS.md` alone, with all three targets, instead of three times (`.claude/rules/`, `.kiro/steering/` and `AGENTS.md`): its other files become orphans `sync` removes; the `.claude/`, `.kiro/` and `AGENTS.md` texts that cite it point at its place in `AGENTS.md`; scripts, hooks and files copied as bytes are never rewritten: a reference left there is warned with its file and line; and generated Kiro `resources` name only the steering files the plan writes, while a hand-written entry naming a file the plan does not write and the disk lacks fails `sync --check` (a writing `sync` still writes). Craftar writes no `CLAUDE.md`; when one keeps Claude Code from reading `AGENTS.md`, every plan says so. The mode is opt-in (a workspace that does not set it sees no change) and every craftar before 0.36.0 refuses a `schema: 5` Forge. A `hook` ingredient can declare its `registration` (the event, matcher and command Claude Code runs it with) and `claude-code` writes it to `.claude/settings.craftar.example.json`; `craftar settings apply` merges it into `.claude/settings.json`, only when a person types it, keeping every `env` value, `permissions` and every other key: or the block is copied by hand. No other command writes a settings file Claude Code reads. Every craftar before 0.38.0 refuses a Forge whose hook holds `registration`. What a tool already reads in another target's file is not written twice: with `agents-md` among the targets, an always-on rule with the default `targets` is left to `AGENTS.md` by Cursor, Copilot and Antigravity, and with `agent-skills`, a command with the default `targets` is left to `.agents/skills/` by Copilot; `craftar explain` on such a file names the file that holds it. A Forge file that names `cursor`, `copilot` or `agent-skills` in `targets` needs `schema: 15`, one that names `codex` or `antigravity` needs `schema: 16`, and one that names `opencode` needs `schema: 18`; a workspace may name any of them in `craftar.yaml` at any Forge schema. Since 1.3.0 a `hook` ingredient with a `registration` is written for Codex to `.codex/hooks.json` and for Antigravity to `.agents/hooks.json`; Cursor, the Copilot CLI and VS Code run the hooks `.claude/settings.json` holds, so no file of theirs is written. rulesync stays a reference for the formats, not a dependency.
@@ -334,7 +379,7 @@ A Forge is one Git repository holding every ingredient, recipe and profile. Work
 - F11 Craftar as an MCP server [working] (P1, P2): `craftar mcp [--workspace <dir>] [--fetch] [--allow-writes]` is an MCP server the AI coder starts, over stdin and stdout, registered in its own MCP configuration, or for a whole team as an ordinary `mcp` ingredient that `sync` writes like any other server. It serves the one workspace it was started in through seven tools that only read (`status`, `diff`, `explain`, `recipes`, `ingredients`, `targets`, `doctor`) each answering with the data its command prints, so the agent can say "run `craftar sync`" instead of editing a generated file. Without `--allow-writes` it writes nothing, no workspace file, lock, registry or Forge (the Forge cache is used as every reader uses it), reads no network unless started with `--fetch`, and never returns a hand-edited MCP configuration file; a result can carry the Forge's profile names, so register it only where that is acceptable. Started with `--allow-writes`, it also serves `sync`, `add_recipe` and `remove_recipe`. The flag grants nothing by itself: a writing call acts only in a workspace where a person typed `craftar mcp allow-writes` in a terminal, for the Forge, ref and profile the server is pinned to, the shell tools of Claude Code and Kiro give a program no terminal, so an agent cannot grant it through them (one that drives a real terminal could), and `craftar mcp revoke-writes` takes it back without a restart. The `sync` tool never overwrites or removes a hand edit: every `drift`, `orphan-drift` and `collision` is skipped and listed, for a person to resolve with `drift discard` or `drift promote`, and a remote Forge needs `--fetch`; `add_recipe` and `remove_recipe` never sync. A result carries what the commands print, never a file's content. Upgrade every machine to craftar 0.29.0 or later before adding it to a shared Forge, and to 0.35.0 or later before registering it with `--allow-writes`. In Claude Code, a plugin in the CLI's repository (`/plugin marketplace add llima/craftar-cli`, then `/plugin install craftar@craftar`) holds a `/craftar` skill and starts the `craftar` on `PATH` (install 0.40.1 or later) as `craftar mcp` with its reading tools only: never `--allow-writes`, never `--fetch`; in a project with no `craftar.yaml` it does not start. When `craftar` comes from a version manager's shim (asdf, volta, mise once trusted), a project's files can choose what runs when the server starts. Planned: an Agent Plugin.
 - F12 Diagnostics [working] (P2): `craftar doctor [--fetch] [--strict] [--json]` and `craftar docs validate [path] [--fetch] [--strict] [--json]`. `craftar doctor` checks this machine (Node ≥ 22, `git`, `~/.craftar`, the registry, the Forge cache) and, inside a workspace, its configuration and Forge, the plan's warnings, declared parameters with no value (an `error` when a file the plan writes cites one, a `warn` when nothing does), the variables a written MCP server declares in `authEnv` or references as `${NAME}` and the environment lacks (names only, never values), the lock, `status` and registration, and (in a workspace with a local service) Docker with its Compose plugin and the variables a service fragment needs that nothing sets (names only), and (when the profile declares templates) the `templates` block and, for a `dotnet-new` entry, the .NET SDK (and the planned `AGENTS.md` against its byte budget) and, under `agents-md.primary`, a `CLAUDE.md`, `CLAUDE.local.md` or `.claude/CLAUDE.md` (at the root or in a directory above it) that keeps Claude Code from reading `AGENTS.md` and the Kiro agents' hand-written `resources`, and, when the plan writes a hook's registration, a planned handler that is in no settings file Claude Code reads (at most a `warn`, so `--strict` exits 1 until `craftar settings apply` runs or the block is copied), and, when `claude-code` writes a skill as one file, that Claude Code (measured with `2.1.310`) does not list it (a `warn` per skill, with the fix, so `--strict` exits 1; the file is still written), and, in a git repository, a generated file git ignores (`generated-ignored`, a `warn`, unless the path is listed under `mayBeIgnored`), and a hook `craftar git-hooks` wrote (`git-hooks`): and a path that leaves the workspace through a symbolic link (`workspace-links`, an `error`); each finding is one line (`ok`, `warn` or `error`) with the command that fixes it; it only reports (nothing is written to a workspace, a lock or the registry) and reads a remote Forge from the cache unless `--fetch` is given; it exits 1 on an `error`, or on a `warn` under `--strict`; `--json` is a contract for tooling. `craftar docs validate` checks a workspace's Markdown under `docs/`, `.claude/` and at its root, links that resolve inside the workspace, tool-call tags leaked outside code, files that are not UTF-8 text and, where the profile declares a `docs:` block, its categories, required frontmatter, dated file names and `related:` entries, one line per finding, naming a file, a line and a column, never a line of the file; it writes nothing and reads without the network unless `--fetch`, which concerns the Forge only.
 
-## Targets and capability coverage (as on https://craftar.dev/docs/#targets)
+## Targets and capability coverage (as on https://craftar.dev/sync/docs/#targets)
 
 `craftar targets` prints the capability matrix from the CLI's own table, and `sync` skips by it: with a warning that names the ingredient, never silently. Three words. Native: written in the tool's own place for that type, as the Forge holds it; converted: written in another form (frontmatter or a banner added, references rewritten, another container format, or folded into a shared file); unsupported: not written, sync warns and names the ingredient. The five targets after the first three were validated on 2026-11-07 by opening each tool on a workspace craftar synced; `opencode`, new in 1.6.0, is mvp.
 
@@ -360,7 +405,7 @@ Measured in each tool: Codex reads `.codex/agents/` only in a trusted project, a
 
 `service` is aimed at no AI coder: `sync` writes it under `.craftar/` for no target. `craftar targets` also prints what each converted cell changes.
 
-## Reference (as on https://craftar.dev/docs/, Model and terms #terms, Invariants in full #guarantees)
+## Reference (as on https://craftar.dev/sync/docs/, Model and terms #terms, Invariants in full #guarantees)
 
 ### Model and terms
 
@@ -385,7 +430,18 @@ Measured in each tool: Codex reads `.codex/agents/` only in a trusted project, a
 - Never translate: language is an attribute of the ingredient (FM-7).
 - Never store a secret: an MCP ingredient declares `authEnv`, the environment variables its server needs, names only, never a value (an item shaped like a known token fails the load); with `claude-code`, `sync` writes `.claude/settings.craftar.example.json`, each declared name with an empty value; `craftar settings apply` adds a missing name, empty, to the developer's own untracked `.claude/settings.json`, and never overwrites or prints a value there; `craftar doctor` names the variables a written MCP server declares in `authEnv` or references as `${NAME}` and the environment lacks, never their values; `craftar import` refuses ingredients holding secret-like values, and a `forge:` URL holding credentials is refused; in a schema 4 Forge, a value rendered into an MCP server that is a URL with credentials or a token of a known format fails the plan, and the message names the field, never the value: a check, not a guarantee: a token of an unknown format still passes; a literal token in a hook's `registration` fails the Forge load, and a credential substituted into one fails the plan; a Forge file that is not valid YAML is reported by an error code and a position at most, never by quoting the line; one its schema refuses is reported by key, never by a value it holds (FM-8).
 
-## Changelog (as on https://craftar.dev/changelog/, every release since 1.0.0, newest first; a summary of the README's Upgrading, or for 1.3.1, which has no section there, of its GitHub Release)
+## Changelog (as on https://craftar.dev/sync/changelog/, every release since 1.0.0, newest first; a summary of the README's Upgrading, or for 1.3.1, which has no section there, of its GitHub Release)
+
+### 1.10.1: The consent question reads yes or no (2026-11-10)
+
+- `craftar mcp allow-writes` asks `Let craftar mcp --allow-writes write here [yes/no]: `. The answers it takes are unchanged: Enter alone, `n`, `no` and an ended input still answer no. No byte `sync` writes, no lock and no exit code changes.
+
+### 1.10.0: A hook command doctor can check, clearer refusals (2026-11-09)
+
+- `craftar doctor` gains the check `hook-command`: a `warn` per `claude-code` hook registration whose command starts a bare program name found on no absolute `PATH` entry. It is never above `warn`, so only `doctor --strict` can exit 1 where it did not.
+- A Forge fetch git refuses as not found or with no access adds, after git's words, that the repository was not found or the git account this machine uses has no access to it, and to check which account answers. `doctor`'s fix for a remote Forge read offline names `craftar doctor --fetch`.
+- `craftar drift promote`: the refusals for something the Forge shares say that only the Forge's maintainers change it, and give the ways out: a pull request in a clone of the Forge, or `craftar drift discard <path>`. No exit code changes.
+- `craftar mcp allow-writes` asks its question in new words, with the same answers, and the Claude Code plugin's README (0.1.4) says how a `craftar` and a `node` from nvm reach the server.
 
 ### 1.9.0: A newer Forge tag in status (2026-11-08)
 
@@ -400,7 +456,7 @@ Measured in each tool: Codex reads `.codex/agents/` only in a trusted project, a
 
 ### 1.7.0: craftar setup, a Forge from scratch (2026-11-08)
 
-- A new command, `craftar setup`: creates a Forge from scratch (or by importing a workspace's `.claude/`), makes it a git repository with one initial commit, and starts workspaces on it. It is the one craftar command that commits, only in the directory it creates or finds empty, and it never pushes. See https://craftar.dev/docs/#setup.
+- A new command, `craftar setup`: creates a Forge from scratch (or by importing a workspace's `.claude/`), makes it a git repository with one initial commit, and starts workspaces on it. It is the one craftar command that commits, only in the directory it creates or finds empty, and it never pushes. See https://craftar.dev/sync/docs/#setup.
 - `craftar` with no arguments, in a terminal, on a machine with no registered workspace, ends its help with `new here? run craftar setup`; the interactive `craftar init` suggests it when a Forge answer names no Forge.
 - No other command changes; no byte changes for a workspace already in sync.
 
@@ -447,3 +503,362 @@ Measured in each tool: Codex reads `.codex/agents/` only in a trusted project, a
 - Nothing changes in what craftar writes. From here on, breaking a command, a flag, an exit code, a `--json` shape, the loading of a Forge schema or the reading of the lock needs a major version, and a change to generated bytes comes in a minor.
 
 Before 1.0.0: the 0.x history, release by release, is in the README's Upgrading (https://github.com/llima/craftar-cli#upgrading) and on GitHub Releases (https://github.com/llima/craftar-cli/releases).
+
+# Craftar Graph (https://craftar.dev/graph/)
+
+> An Orca plugin (repository https://github.com/llima/craftar-graph, installed as `llima.craftar-graph`) that shows your Orca agents as one live graph.
+
+At the top of the page, an illustration in the Canvas's own words and marks, on made-up acme data, plays on a loop: a coordinator that needs you leads two working agents; under the first one an Explore subagent appears on a violet line, works a small task and finishes; the header's count of working agents goes from 2 to 1 (a subagent is not counted as an agent). With reduced motion it shows the end.
+
+## At a glance (the hero of https://craftar.dev/graph/)
+
+Craftar Graph: see every agent at work.
+
+An Orca (https://onorca.dev) plugin that shows your agents as one live graph: who started whom, who is working and who waits for you. From a terminal agent's drawer on the Canvas you can reply to it, answer a Claude Code question or close its terminal when it hangs; the side panel holds the Feed, Tasks and Worktrees, and a status bar item opens it.
+
+Buttons: How to install (https://craftar.dev/graph/#install), GitHub (https://github.com/llima/craftar-graph); the install line `orca-ide plugin install llima.craftar-graph`.
+
+Based on Swarm Graph (https://github.com/purp1le/orca-swarm-graph) by purp1le (MIT).
+
+### The Canvas: one live graph.
+
+An editor tab for .cgcanvas files, opened from Orca's + menu, the command palette or the side panel. Each project is a frame, each worktree a box inside it, and every agent has one card, below the agent that started it.
+
+- Subagents get a small card under their agent, with a violet line: type, task, state and age.
+- Console lines on each card, masked and kept in memory only.
+- One mark per state, the same everywhere:
+- working
+- finished
+- needs you
+- waits for its workers
+
+Image: The Canvas on made-up acme data: two projects, a coordinator leading two agents, each with their workers
+
+The Canvas. Drawn on 2026-12-20 by Craftar Graph 1.0.0's own Canvas and side panel code, on made-up acme data.
+
+### Reply from the Canvas.
+
+Click a card to open its drawer: the conversation the console already read, drawn as Markdown, and for a terminal agent a box to reply. Send types your text into that agent's own terminal, once, only when you press it.
+
+- Answer a question. When a Claude Code agent asks with options, the drawer shows them as a form.
+- Close terminal closes a hung agent's terminal, on a second press after it asks.
+- Open in Orca brings the terminal forward. A chat's drawer is read only for now.
+
+Image: A terminal agent's drawer open on the Canvas, with its conversation and the reply box
+
+A terminal agent's drawer. Drawn on 2026-12-20 by Craftar Graph 1.0.0's own Canvas and side panel code, on made-up acme data.
+
+### Feed, Tasks and Worktrees, in the side panel.
+
+- Feed: the agents waiting for you, with their open question, and the day's digest.
+- Tasks: the agents by state, with their progress and task.
+- Worktrees: every worktree of your repositories, most urgent first (work at risk, ready to remove, active, idle) and how much disk each takes. It reads git only and removes nothing.
+
+A status bar item opens the panel, and so does a keybinding.
+
+Image: The side panel's Worktrees tab beside a dimmed Canvas: work at risk, ready to remove and active worktrees with their sizes
+
+The Worktrees tab. Drawn on 2026-12-20 by Craftar Graph 1.0.0's own Canvas and side panel code, on made-up acme data.
+
+### The numbers.
+
+#### The header
+
+Working and waiting agents, tokens today, and the busiest account window: when it runs out at this pace and when it resets.
+
+#### The second bar
+
+Five of Orca's own numbers: agents started, time agents worked, pull requests created, total tokens and active days.
+
+#### The dock
+
+Accounts and their limits, Groups (each project, and who waits for you), and Tokens by workspace, pull request and task.
+
+### What it reads, writes and runs.
+
+Orca asks you to approve the plugin before it runs: its worker has your rights as a Node process. It reads Orca's agents through the Orca CLI, runs git read only for the Worktrees tab, writes one file (an empty Canvas file, on your click), sends to a terminal only on your press, stores the day's Today entries alone, and makes one kind of network request, a project's favicon.
+
+Every item, in the README → (https://github.com/llima/craftar-graph#what-it-reads-writes-runs-and-stores)
+
+Image: The Canvas's Feed: the agents waiting for you and the day's digest
+
+The Feed. Drawn on 2026-12-20 by Craftar Graph 1.0.0's own Canvas and side panel code, on made-up acme data.
+
+### Install.
+
+- Search for Craftar Graph in Orca's plugin store, or run `orca-ide plugin install llima.craftar-graph`
+- Approve it: Orca shows what the plugin is granted and why, with its publisher and source.
+- Open the Canvas from the + menu, or press Open Canvas in the side panel.
+
+It needs Orca 1.4.312 or later. The command is `orca-ide` on Linux and `orca` on Windows and macOS. To install straight from the repository: `orca-ide plugin install llima/craftar-graph`. The README's Install section → (https://github.com/llima/craftar-graph#install)
+
+Craftar Graph is based on Swarm Graph (https://github.com/purp1le/orca-swarm-graph) by purp1le, under the MIT license.
+
+## Documentation (as on https://craftar.dev/graph/docs/, from the README of Craftar Graph 1.0.1, which wins where they differ)
+
+### What it is
+
+Craftar Graph shows your Orca agents as one live graph: who started whom, who is working and who waits for you. It adds a Canvas (an editor tab for `.cgcanvas` files), a side panel with Feed, Tasks and Worktrees, and a status bar item. From a terminal agent's drawer on the Canvas you can reply to it, answer a Claude Code question, or close its terminal when it hangs. The Worktrees tab finds the worktrees agents left behind, says which hold unsaved work and which you can remove, and how much disk each takes.
+
+
+Craftar Graph is based on Swarm Graph (https://github.com/purp1le/orca-swarm-graph) by purp1le (MIT); see Credits.
+
+**Warning:** approving this plugin gives its worker the full rights of a Node process run as you (the `trusted-worker` profile), and its Orca CLI calls reach further than its capabilities. The worker runs only the read only Orca CLI commands listed below, plus the actions that only change what Orca shows (`terminal switch` from the Open session button or a drawer's Open in Orca, `plugin open` of its own panel, and of a Canvas file from the panel's Open Canvas button), the one empty file that button creates when the workspace has no Canvas file, and what the person sends from a terminal agent's Canvas drawer, to that agent's own terminal (`terminal send`): the text they typed, or, to answer a question of Claude Code, one Esc that closes the question and then one message with the answer. From that drawer, or a chosen card's chip, Close terminal closes that agent's terminal and its tab (`terminal close`), only on a second press after it asks. It also reads that terminal's screen while its drawer shows a question, and when you answer it. A chat's drawer is read only for now. For the panel's Worktrees tab it runs git, read only, and sums each worktree's size on disk from file metadata (see Git below). Outside Orca it reads only the craftar run handles, Antigravity's token counts, each bot's `avatar.png`, and the numbers of four of Orca's own statistics files. The only network request the plugin makes is the favicon download (see Network below).
+
+### Install
+
+Craftar Graph is in Orca's community catalog. Search for Craftar Graph in Orca's plugin store, or run:
+
+```
+orca-ide plugin install llima.craftar-graph
+```
+
+You need Orca 1.4.312 or later. The CLI is `orca-ide` on Linux and `orca` on Windows and macOS.
+
+The plugin runs code, so Orca asks you to approve it, and installs nothing until you do. It shows what the plugin would be granted and why: the `trusted-worker` profile (a Node process with your rights, see the warning above) and the six capabilities listed below, with the publisher, `llima`, and the source repository, since the community catalog is not Orca's official one. From the CLI, the install stops with `approval_required` and prints the command to run again with `--approve <fingerprint>`, a fingerprint bound to that version, its files and its access. Updating from a version before 0.9.4 asks again, for `storage:own`.
+
+The catalog can list an older version than the repository's newest tag until its entry is updated. The second way installs straight from the repository, from its newest `v<version>` tag:
+
+```
+orca-ide plugin install llima/craftar-graph
+```
+
+`llima/craftar-graph@main` follows `main` when you update it, before any release. Either way Orca installs it as `llima.craftar-graph`, pinned to the exact commit, and asks for the same approval.
+
+### Canvas
+
+Open the Canvas from Orca's `+` menu or the command palette ("Craftar Graph Canvas"). The untitled tab is Orca's, and Orca does leave an empty `untitled.cgcanvas` on disk for it, at the root of the open workspace (seen on 2026-12-19, Orca 1.4.314), which git lists as untracked. You can delete that file once its tab is closed.
+
+Or press **Open Canvas** at the top of the side panel. It looks for plain `.cgcanvas` files (not a link or a folder with that ending) at the root of the workspace in focus, no deeper, and opens `untitled.cgcanvas`, or else the first by name. When there is none it creates an empty `untitled.cgcanvas` there, the same file the `+` menu leaves, and opens it. A link or a folder under that name is not followed, opened nor replaced. With no workspace in focus, one on another computer (SSH, WSL or a paired Orca server) or a folder it cannot write, it writes nothing and says to use the `+` menu.
+
+Drag the Canvas to move it, and use the wheel or the zoom buttons to zoom. The board's text cannot be selected, so a drag highlights nothing, and neither does a double click on a card; the drawer's conversation, the Feed and Tasks keep their text selectable, to copy from.
+
+The header numbers show working and waiting agent counts, tokens today, and the busiest account window (when it runs out at this pace and when it resets). The console lines on each card come from `agent read`, masked and kept in memory only, read only while a Canvas is open, on a pass every 15 s, sooner while a session is still unread (1.5 s) and 200 ms after the Canvas asks (8 sessions a pass, 3 at once, not again within 25 s). The Canvas counts as open until 20 s after its last request; it asks every 5 s.
+
+#### Side panel
+
+The side panel has the Canvas's Feed and Tasks as tabs, and a third, Worktrees, under a header with **Open Canvas** (the diagram) and **Read again**. Its Feed is the Canvas's Feed, drawn by the same code from the same data; the number on the Feed tab is how many agents wait for you. With no agent running, the panel says only that. In a narrow panel the digest is one column and an entry takes a second line when its name and its state do not fit on one. Tasks groups the agents by state, with Finished closed at first: each row has how long it has been so, the agent's engine and name, then its progress and its task, or the tool it runs when the task only repeats its name, cut at the edge when it is long. A press on a row chooses that agent: its details show below it, with Open session when it has a terminal. The panel follows Orca's light and dark themes; the Canvas is dark only. Accounts, limits and tokens by workspace are in the Canvas's dock.
+
+Worktrees groups every worktree of the repositories Orca knows, most urgent first. Work at risk: files not committed or commits on no remote, with no agent and no commit for two days or more. Ready to remove: clean and already in the default branch, or clean with its branch gone from the remote (a squash merge leaves its commits on no remote, and the row says so), or a folder that is gone while git still lists it; never the main checkout or the default branch. Active: an agent in it, or a commit in the last 24 hours. Idle: the rest, with the reason when work is not saved yet. Each row has its age, branch, reason, repository and path, with a mark when Orca does not list it; a press shows the git facts. A worktree only git lists has no agent Orca can show, so one with no commit of its own reads as ready to remove. The tab removes nothing.
+
+Tasks shows each agent's progress when it has a `progress N%` mark in its last message. The Feed shows agents waiting for you, each with its open question when Orca gives one or else the first line of its last message, and those marked stuck, the digest from Today's memory, and the Today entries; no option buttons. Today is kept on disk (see Storage below), so an update or a restart does not empty it, and the digest counts from the start of its window, at most 24 hours back.
+
+#### Drawer
+
+Clicking an agent's card opens its drawer: the header, the conversation the console already read (masked, kept in memory only, tool runs folded, with the time of that read), and, for a terminal agent, a box to reply. Send (or Enter) sends the typed text once to that agent's terminal; nothing is sent on open, close or refresh. A chat's drawer, a bot's chat card included, is read only for now and says so.
+
+The drawer draws each message of the conversation as Markdown: paragraphs, **bold**, *italic*, `code`, fenced code blocks, lists, tables, headings, quotes and rules. A wide table or code block scrolls sideways inside itself. Markup in a message is never read as markup: `<b>` stays the text `<b>`. A link shows its text with its address beside it and cannot be clicked; an image shows its alt text only. What you sent from the drawer stays as you typed it.
+
+When a Claude Code agent in a terminal asks a question with options, its drawer shows it as a form in place of the reply box: one choice, several, or your own words. Choosing sends nothing; Send answer does, as Orca CLI commands describes below. The terminal shows the options of one question at a time, so when an agent asks several at once the form has the options of the first and a box for your own words for each of the others. When the screen is not understood whole, and for every other engine and for chats, the drawer shows the question's text only, to answer in Orca.
+
+Open in Orca focuses a terminal agent's terminal. A bot's terminal card sends the same way, with no Open in Orca; a bot listed with no session has no drawer. A terminal Orca does not see as an agent offers only Open in Orca and Close terminal (a bot's card on such a terminal offers neither, and says why). Close terminal is offered on a terminal agent's card, never a chat's or a bot's. When the card's agent moves to another session, the drawer says so, reads and sends nothing more, and is opened again from the card.
+
+#### Cards and states
+
+Every agent has one card, with a link to the agent that started it. In one worktree, and in the Bots region, an agent stands below the one that started it, at any depth: a child, one it dispatched, or an agent of its run. An agent started from another worktree stays in its own, with a line that goes round the cards; only a child agent is drawn with its parent wherever it works. Side by side on top stand the agents nobody in that worktree started: first the one that leads a run, then the one with the most agents below it. Below one agent, more than three with nothing below them go in rows of at most three; those on top stay in one row. A worktree with no live agent has no card: its project's No activity row lists it, and what the row has no room for is counted as "+N". A project where no agent stands has no frame: Groups lists it. Its frame comes with its first agent and goes with its last one, and what you were looking at stays where it was. With nothing live and no bots, the Canvas says so. Archived worktrees and a bot's own are left out, and the panel still lists only worktrees with a live agent. An engine with no mark of its own here gets a neutral one.
+
+Each subagent `worktree ps` lists has a small card below the agent that started it, with a violet line to it: its type, its task, its state and how long ago it started. It is not counted as an agent. It has no console and no conversation of its own, so a click on it opens its parent's drawer.
+
+Each state has one mark, the same on the cards, the worktree headers, Feed, Tasks, Groups and the drawer: a yellow ring that turns is working, a green check is finished, an orange bubble needs you, and a still, dashed ring waits for its workers. With reduced motion set on your system the ring stands still. Orca tells the worker when an agent's state changes; while the Canvas or the panel is open the worker reads again half a second after such an event, but such reads start at least two seconds apart, and the Canvas draws each at once. With both closed (from 20 s after the Canvas closed, or twice `refreshSeconds` after the panel did) they start at least `refreshSeconds` apart, which keeps Today and the stuck rule going: an agent that starts and finishes between two of them is not noted as finished, and fewer of its actions count towards going in circles. Opening either one reads at once when the last read is older than two seconds. What Orca sends no event for shows at the next read (`refreshSeconds`). After a question or a permission request is closed in a Claude Code terminal, Orca still lists the agent as waiting; the plugin goes by what Claude Code says of itself, so such an agent no longer needs you.
+
+#### Bars and dock
+
+The second bar shows five of Orca's own numbers, in this order, with the source and the time of the read in each tooltip: agents started, time agents worked, pull requests created, total tokens and active days. The first three say in their tooltip since when Orca counts. Total tokens, the cache included, and active days cover the last 30 days, today included, of Claude, Codex and OpenCode in Orca's workspaces. Orca's own screen may differ: it can show another period, it counts engines this plugin does not read, and it scans again only now and then.
+
+A number with no data is left out, and with none of the five there is no second bar. A bar taller than about three rows, or one row in a window under 600 px high, scrolls inside itself.
+
+The header's three buttons open a dock at the left, read only; the same button, its X or Esc closes it:
+
+- Accounts: each account of this computer, how much of each window is used, when it runs out at this pace and when it resets.
+- Groups: Bots and each project on the Canvas, how many agents each has and who waits for you. A click moves the Canvas to that frame. Below them stand the projects with no frame: one whose agents are drawn in another project says in which, and a click goes there; one with no live agent says No activity and is disabled. It stores nothing, and you cannot make groups of your own.
+- Tokens: today's count, then all time, from Orca's newest 200 sessions, of the workspaces it still lists, and Antigravity's: their sum, then by workspace, pull request and task, with the cost when a price is set. It is not the bar's total tokens, which is Orca's own count.
+
+They show what the Canvas already has: opening one reads nothing.
+
+### What it reads, writes, runs and stores
+
+In short: it reads Orca's agents and terminals through the Orca CLI, git's facts of each worktree, and a few files named below; it writes one file, an empty Canvas file, on your click; it sends to a terminal only on your press in that agent's drawer, and closes a terminal only on your second press in that drawer or on its chosen card; it stores Today alone; and it makes one kind of network request, a project's favicon. Every item follows.
+
+#### Capabilities
+
+The manifest asks for exactly six capabilities:
+
+- `workspace:read`: lists the workspaces and their paths.
+- `agent:read`: reads the agent states in each workspace.
+- `history:read`: reads the token counts of past sessions.
+- `settings:own`: reads its own settings.
+- `storage:own`: keeps Today on disk, under one key of the plugin's own storage, so that it survives an update or a restart of Orca: each Today entry as the panel shows it (its kind, time, title and line, already masked, and the agent's id), at most 20 from the last 24 hours, and the time the day's digest counts from. Nothing else: no conversation, no question, no path, no token count beyond what an entry's line says. It is written when Today changes, at most once in five seconds.
+- `terminal:send`: declared so that Orca's approval screen says the plugin types into terminals; what the drawer sends goes through the Orca CLI (`terminal send`), which no capability gates, never through `terminal.sendText`.
+
+Capabilities not asked for: `workspace:write`, `agent:launch`, `secrets:own`, and any hook. Versions before 0.9.1 stored which sections of the panel were collapsed; that small record is left where it was, and nothing reads it. Orca has no capability for writing a file, so its approval screen does not mention the one file the plugin can write: on your click on Open Canvas, an empty `untitled.cgcanvas` in the workspace in focus, when its root holds no plain `.cgcanvas` file.
+
+#### Orca CLI commands
+
+The plugin runs these read only commands through Orca's CLI (what the drawer sends is below):
+
+- `worktree ps`: lists workspaces and their agents.
+- `terminal list`: lists open terminals.
+- `orchestration worker-list`: lists orchestration workers.
+- `account list`: reads account limits.
+- `agent read`: reads an agent's console (Canvas only).
+- `repo list`: lists repositories (Canvas only).
+- `bot list`: lists bots (Canvas only).
+- `terminal read --terminal <handle> --screen`: reads what one terminal shows, only for a Claude Code agent with an open question, while its drawer is open and when you press Send answer, then again after the Esc, for about five seconds at most, until the prompt is empty. Kept in memory only, masked before the drawer shows it.
+
+The drawer sends in two ways, each only on the person's action. The first, on Send (or Enter) in a terminal agent's drawer: `terminal send --terminal <handle> --text <text> --enter`. Replying in a chat is not available yet: `agent send` is not on the allow list until its `--id` form is measured in Orca, and a chat's drawer is read only, with a line that says so. Just before a terminal send it reads `worktree ps` again and sends only while the same recognized agent is still in that terminal, so typed text does not reach a shell the agent left before that read (the moment between that read and the send stays); otherwise it sends nothing and says so (a terminal agent's card, but not a bot's, still has Open in Orca). Never `--now`, `--interrupt`, `--environment` or an automatic retry: when Orca does not confirm a send, the text may have arrived, so Send and Enter hold until you press Send again, which sends what the box then holds (the same text a second time, if you did not edit it), or empty the box (closing the drawer also drops the text and the hold). The text is at most 4000 characters, has no control characters but newline and tab, does not start with "-", and is never stored or logged.
+
+The second, on Send answer in the form of a Claude Code question: `terminal send --terminal <handle> --text <Esc>`, which closes the question in the terminal, and then a message like the one above. It holds each question and your answer between two lines of the plugin's own, in your name: that you answered outside the terminal and did not decline, and that the agent should go on and may ask this way again. Esc is the only key the plugin sends by itself (Enter goes only with a message); it never picks an option in the terminal. Just before the Esc it reads `worktree ps` and the terminal's screen again, and sends nothing when the agent left, another question or a permission request stands there, the screen cannot be read whole, or an answer is being typed there. After the Esc it waits up to five seconds for the agent to be back at an empty prompt. If that does not come, or Orca refuses the message, it sends nothing more and never tries again: the drawer says what happened and keeps your answer.
+
+Orca refuses a message of either kind when another prompt stands in the terminal. It checks before it types the text and again before the Enter, and says the same both times, so after a refusal the text may stand typed in the terminal. The drawer says so and holds Send and Enter, as after any send it could not confirm; the plugin clears nothing there. Look at the terminal before you press Send again.
+
+Two things to know: the terminal shows the question as declined, and if you answer in the terminal at the same moment, the Esc can reach what the agent does next. There it stops the work it has begun, or declines a permission request; it approves nothing. When that work ends at once with an empty prompt, the answer's message can follow it, and the agent then reads two answers.
+
+While a Canvas is open it also reads `repo list` and `bot list`, at most once each per `refreshSeconds`:
+
+- `repo list`: displayName, badgeColor and repoIcon only; path, hooks, remote and git user never leave.
+- `bot list`: id, name, agent, paused and chats only.
+- Each bot's `avatar.png` from `~/.orca/bots/<slug>/avatar.png` (at most 256 KB, a regular file, not a link); nothing else of a bot folder is opened.
+
+Files it reads outside Orca, read only:
+
+- `coordinator.handle` and `agent-<N>.handle` of each Craftar run, in `~/.local/share/*/orchestration/runs`: the runs of **every** workspace on this computer, a client's included. It lists those folders and opens no other file in them, and nothing read there leaves the machine. A link in place of a workspace's folder, a run or a handle file is not followed; only a `craftarRunsDir` you set that is itself a link is read where it points. `craftarRunsDir` set to another folder makes it read only that one; `craftarRuns` off, none. The default of earlier versions, `~/.local/share/craftar/orchestration/runs`, may still be saved in your settings and means every workspace too: to read only that folder, write its absolute path.
+- Antigravity's conversation files, `<id>.db` under `~/.gemini/antigravity/conversations` and `~/.gemini/antigravity-cli/conversations`: only the token counts and step times, never the conversation text; no link is followed and nothing is stored.
+- `orca-stats.json`, `orca-claude-usage.json`, `orca-codex-usage.json` and `orca-opencode-usage.json` in Orca's own data folder (Canvas only). These are Orca's internal files, not an interface it promises, so a new Orca may change them. Kept, in memory only: from the first, the number of agents started, the time they worked, the number of pull requests created and the date Orca counts from; from the other three, each day's token counts. Dropped while reading: project names, folders, branches, models, session ids and pull requests, which those files also hold. No other file of that folder is opened and no link is followed. A file that is missing, cut, over 64 MB or in a form this version does not know shows no numbers, and the rest goes on. Orca's data folder is `~/.config/orca` on Linux (or `orca` in `XDG_CONFIG_HOME`), measured with Orca 1.4.314. On macOS it should be `~/Library/Application Support/orca` and on Windows `%APPDATA%\orca`; neither was measured, nor was a file of OpenCode with any use in it. An Orca started with another data folder shows none of these numbers, or those of the usual folder.
+
+The actions it can take:
+
+- `terminal switch`: brings a terminal forward from the panel's Open session button, or from a Canvas drawer's Open in Orca.
+- `plugin open <its own key> --panel tree`: opens the panel, run by the status bar item and the keybinding.
+- `plugin open <its own key> --editor <file>`: opens a `.cgcanvas` file in the Canvas, run by the panel's Open Canvas button.
+- `terminal close --terminal <handle> --tab`: closes one terminal agent's terminal and its tab, from Close terminal in its Canvas drawer or on its chosen card. The first press only asks, naming what follows: the process ends; Claude Code keeps its session on disk and you can resume it (for another agent, its session stays on disk as its program keeps it); a working agent and a coordinator of agents are named as such. Only the second press closes, and only within 30 seconds; Cancel, another card or a closed drawer drop the question. Just before, it reads `worktree ps` and `terminal list` again, and closes nothing when that agent is no longer in that terminal, its worktree is on another host or a bot's, or Orca no longer lists the terminal (Orca answers that it closed a terminal already closed). One call, never retried, never `--all`, never a kill or a signal: if Orca refuses, the drawer says so in Orca's words and points to Open in Orca; if Orca gives no answer, it says the close is not confirmed. It needs no new capability: Orca's approval of `terminal:send` already lets a plugin close the terminals it opened or that are in your focused workspace. Which ones Orca lets it close in practice was not measured in a real Orca.
+
+#### Git (Worktrees tab)
+
+Orca lists only the worktrees it created; agents also make their own with git, and those pile up unseen. So the panel's Worktrees tab runs git, read only, and only when you open the tab or press Read again there, never on a timer. It runs git first in each local folder Orca lists, then in the folders that git lists for it, and in no other. These reads, exactly, and nothing else:
+
+- `worktree list --porcelain -z`: the repository's worktrees, the ones Orca does not list too.
+- `remote`, `symbolic-ref --quiet refs/remotes/origin/HEAD`, and `rev-parse --verify --quiet refs/heads/main` (or `master`): whether there is a remote, and the default branch.
+- `status --porcelain=v2 --branch --untracked-files=normal --ignore-submodules=all -z`: files changed and untracked, and whether the branch's upstream is gone; submodules are not looked into.
+- `rev-list --count HEAD --not --remotes`: commits on no remote branch.
+- `merge-base --is-ancestor HEAD <origin's or the local default branch>`: whether its work is already in the default branch.
+- `log -1 --format=%ct`: when its last commit was made.
+
+Each one runs as an argument array with no shell, with `core.fsmonitor` off, every transport refused (`protocol.allow=never`), no signature check (`log.showSignature=false`, so `log` starts no gpg), none of the worker's own `GIT_` variables, no optional lock (`GIT_OPTIONAL_LOCKS=0`, so `status` writes no index), no prompt, no lazy fetch, and an 8 second limit; at most four run at a time. Each worktree, up to 500, gets its `status` read first; at most 200 are shown and read further, those with files not committed or a folder gone first, then each main checkout, and the rest are counted. It never fetches, pulls, pushes, prunes or removes anything, so what it says of the remote is as of your last fetch, and the tab says so. A repository's own configuration still applies to these reads: a clean filter it names, such as Git LFS's, can run during `status`, and Git LFS's may then write to its own store under `.git/lfs`. The answer is kept in the panel's page only.
+
+The tab also says how much disk each worktree takes, and each group in all, so that you see what removing frees. Once the rows show, the worker sums each shown worktree's folder, two at a time: it lists the folders and reads each entry's metadata (`lstat`) for its size in blocks, as `du` counts; it follows no link, opens no file and reads no content, and counts a hard linked file once. `node_modules` is counted, and the row says so: it is what removing frees. Left out: a main checkout's `.git`, and any listed worktree inside another (agents keep theirs under `.worktrees`), so no byte is counted twice. Past 200,000 entries or 10 seconds in one worktree it stops and says "at least"; a folder that is gone counts 0 and says so. It runs only after a read of the tab, for that read's rows, and is kept in the panel's page only, never stored. A row carries no path beyond the one shown with `~`.
+
+#### The file it writes
+
+The one file it writes, only when you press Open Canvas in the panel: an empty `untitled.cgcanvas` at the root of the workspace in focus, and only when that folder holds no plain `.cgcanvas` file (a link or a folder with that ending does not count). It never writes over or into a file, and never to `.gitignore` or `.git/info/exclude`.
+
+#### Storage
+
+Today alone, under one key of the plugin's own storage, as Capabilities says. Everything else, the console lines, the conversations, a question's screen, the git facts and the sizes, is kept in memory only and gone when Orca stops the plugin.
+
+#### Network
+
+The only network request the plugin makes is the worker's download of the favicon Orca stored (the `repoIcon.source` is `favicon`) for every project the Canvas or its Groups pane lists, also one with no live agent, only while a Canvas is open and once per URL while the worker runs (a failed download is tried once more, five minutes later or after, and never again until Orca restarts the plugin), https only, no cookie or extra header, at most one redirect to https, 5 s timeout, 64 KB limit, images only, kept in memory. It tells that service the domain of each such project, idle ones included, and this machine's address.
+
+#### Log
+
+The worker's log (`orca plugin logs`) says when history could not be read, when the panel could not be opened (`open: could not open the panel`), and, when an answer to the panel, the Canvas or its drawer held a value Orca refuses as JSON, which top-level field held it and its kind (for example `$.today (undefined)`), once per place; the answer is then sent as JSON. It never holds a value, a name or a path.
+
+### Status
+
+1.0.1 is 1.0.0 with one change: dragging the Canvas moves it and no longer selects the text of the cards it crosses (a card's text cannot be selected at all now). Text in the drawer, the Feed and Tasks can still be selected and copied. 1.0.0 is the content of 0.9.6. Its owner reports using it in Orca on Linux: the Canvas and its drawer, the side panel since 0.9.2, its Worktrees tab, and the drawer's messages drawn as Markdown.
+
+Measured in Orca 1.4.314 with throwaway Claude Code terminals and made-up text: the worker's send of a reply, and the code that reads a question and sends its answer, run outside the plugin.
+
+Not measured:
+
+- Which terminals Orca lets the plugin close in practice (Close terminal), and closing a real Claude Code agent with it.
+- The drawer's own Send, its hold and Send again, and Send answer, pressed in a real Orca.
+- The Worktrees tab's sizes in a real Orca.
+- macOS and Windows: Orca's data folder there, and Windows paths beyond tests.
+- Other versions of Claude Code for the question form, and text Claude Code suggests at its prompt (the answer then stays in the drawer).
+- Whether a Kiro run started without a terminal tab appears in `worktree ps`.
+
+What changed in each version is on the releases page (https://github.com/llima/craftar-graph/releases).
+
+### How agents are linked
+
+Measured on a live Orca (2026-12-18): a worker of a local `orchestration dispatch` is linked to the session that dispatched it by `parentPaneKey`, and `worker-list` leaves its `coordinatedFrom` empty (Orca fills that field only with a paired peer's label). The tree marks such an edge "Orca orchestration" and its parent as a coordinator. The mark assumes the session that opened the worker's pane is the one that dispatched it (the worker-list row names no dispatcher), it holds only while the worker's row is among the 100 rows `worker-list` returns (past that, the edge reads "Orca" again), and it stays after the dispatch has finished. Craftar runs are linked as the next section says, and subagents come from `worktree ps`.
+
+A Craftar run is linked by its handle files. A run's `agent-<N>.handle` files name its agents' terminals, and its `coordinator.handle` the coordinator's. A run with no `coordinator.handle` is led by the tab titled exactly `COORDENADOR` or `COORDINATOR` (a status glyph of Claude Code before it does not count) in the worktree where the run's live agents are, and only when nothing speaks against it: there is one such tab and no more in those worktrees, one agent runs in it, no run's file names it, no other live run would take it too, and no run with a live agent there has lost the coordinator its file names. Otherwise the agents stay without a coordinator.
+
+A `coordinator.handle` always wins, also one whose terminal is closed, that holds no handle or that is a link: the run then has no coordinator on the Canvas until the file is written again or removed. A name may be any tab's, while the file is what the run itself says, so the plugin does not guess over it. Two runs with the same name in two workspaces stay apart.
+
+### Credits
+
+Craftar Graph is based on Swarm Graph (https://github.com/purp1le/orca-swarm-graph) by purp1le, under the MIT license; see `LICENSE`.
+
+What is ported: the Orca CLI runner and its allow list, the tree model, the masking of secrets and addresses, the token counts and cost, the price formatter, the account and limit reading, the Antigravity token counts, the stuck mark (no activity, permission waiting, going in circles), the Today section and its digest (kept on disk, see Storage), the dictionary (i18n.ts, strings.ts), the Canvas, its left dock and its console lines, English only.
+
+What is left out: Swarm Graph's group editor, cards inbox, bot asks, option buttons, pins, renaming, the model summary, other machines, and every write but four: what the drawer sends on your click, the terminal Close terminal closes on your second press, the one empty Canvas file that Open Canvas may create on yours, and Today, kept in the plugin's own storage.
+
+#### Logos
+
+- Claude and Codex: from LobeHub Icons (https://github.com/lobehub/lobe-icons) (MIT); see docs/THIRD-PARTY.md (https://github.com/llima/craftar-graph/blob/main/docs/THIRD-PARTY.md).
+- Kiro and Antigravity: from images bundled with Orca, no license declared.
+- Copilot: the inline SVG from Orca's agent catalog (GitHub's mark; its upstream source not verified).
+
+Each is a mark of its owner (Anthropic, OpenAI, AWS, Google, GitHub), shown only to identify the engine.
+
+## Changelog (as on https://craftar.dev/graph/changelog/, every GitHub release, newest first, with the pull requests it lists; v0.7.1 was the first release and gathers everything merged before it; 1.0.0 is the content of 0.9.6)
+
+### 1.0.1 (2026-12-20)
+
+- Canvas: a drag no longer selects card text (1.0.1) (https://github.com/llima/craftar-graph/pull/27)
+
+### 1.0.0 (2026-12-20)
+
+- chore: Craftar Graph 1.0.0, release ready for Orca's store (https://github.com/llima/craftar-graph/pull/26)
+
+### 0.9.6 (2026-12-20)
+
+- feat: Close terminal from the Canvas, and sizes in the Worktrees tab (0.9.6) (https://github.com/llima/craftar-graph/pull/25)
+
+### 0.9.5 (2026-12-20)
+
+- fix(question): read the drawer's form in four cases it gave up on, and send after a long open question (0.9.5) (https://github.com/llima/craftar-graph/pull/24)
+
+### 0.9.4 (2026-12-20)
+
+- feat(drawer): Markdown in the Canvas's drawer (0.9.3) (https://github.com/llima/craftar-graph/pull/22)
+- feat(panel): a Worktrees tab, read only git, and Today kept on disk (0.9.4) (https://github.com/llima/craftar-graph/pull/23)
+
+### 0.9.2 (2026-12-19)
+
+- 0.9.1: five numbers, two tabs, and no Cleanup or Direction (https://github.com/llima/craftar-graph/pull/20)
+- feat(panel): Feed and Tasks in the Canvas's look, with a header (0.9.2) (https://github.com/llima/craftar-graph/pull/21)
+
+### 0.9.0 (2026-12-19)
+
+- Craftar Graph 0.9.0: panel tabs, Open Canvas and the Canvas's second bar (https://github.com/llima/craftar-graph/pull/19)
+
+### 0.8.1 (2026-12-19)
+
+- Craftar Graph 0.8.1: hold Send after a message Orca refused (https://github.com/llima/craftar-graph/pull/18)
+
+### 0.8.0 (2026-12-19)
+
+- Craftar Graph 0.8.0: answer a Claude Code question from the drawer (https://github.com/llima/craftar-graph/pull/17)
+
+### 0.7.1 (2026-12-19)
+
+- Craftar Graph v1 (https://github.com/llima/craftar-graph/pull/1)
+- Craftar Graph 0.1.1: agent names, cost periods, digest wording, callout titles (https://github.com/llima/craftar-graph/pull/2)
+- Mark locally dispatched workers as Orca orchestration (0.1.2) (https://github.com/llima/craftar-graph/pull/3)
+- ci: release workflow, install line, release contract tests (https://github.com/llima/craftar-graph/pull/4)
+- Craftar Graph Canvas, slice 1 (0.2.0) (https://github.com/llima/craftar-graph/pull/5)
+- Panel and Canvas answers always JSON Orca accepts (0.2.1) (https://github.com/llima/craftar-graph/pull/6)
+- Canvas chat drawer: read an agent's conversation and reply in its terminal (0.3.0) (https://github.com/llima/craftar-graph/pull/7)
+- Canvas slice 3: the left dock, Groups and the No activity row (0.4.0) (https://github.com/llima/craftar-graph/pull/8)
+- Canvas: one card for every agent, at any depth (0.4.1) (https://github.com/llima/craftar-graph/pull/9)
+- Windows paths: cut at both separators (0.4.2) (https://github.com/llima/craftar-graph/pull/10)
+- Start the Canvas when Orca imports its entry (0.4.3) (https://github.com/llima/craftar-graph/pull/11)
+- fix: the Canvas with real names, branches and counts (0.4.4) (https://github.com/llima/craftar-graph/pull/12)
+- feat: subagent cards, state marks and every project's icon (0.5.0) (https://github.com/llima/craftar-graph/pull/13)
+- Craftar Graph 0.6.0: runs of every workspace, each agent below the one that started it (https://github.com/llima/craftar-graph/pull/14)
+- feat(canvas): violet curves to subagents, and only live projects on the Canvas (0.7.0) (https://github.com/llima/craftar-graph/pull/15)
+- Craftar Graph 0.7.1: Orca's plugin store listing, and the drawer's reply box spans the drawer (https://github.com/llima/craftar-graph/pull/16)

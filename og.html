@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
-<title>Craftar — og.png source</title>
-<!-- Source of /og.png. Render the .card element at 1200×630 (device scale 1) and save it as og.png. -->
+<title>Craftar: source of the og images</title>
+<!-- Source of the three og images. Render each .card at 1200×630 (device scale 1) and save it under its id: #og as og.png (the suite, for the home), #og-sync as og-sync.png (Craftar Sync's pages), #og-graph as og-graph.png (Craftar Graph's pages). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=IBM+Plex+Sans:wght@400&display=swap">
 <style>
   :root {
     --ink: #0A0E13; --plate: #11171F; --seam: #1C2733;
-    --text: #E7ECF1; --muted: #8A98A8; --ember: #E9915A;
+    --text: #E7ECF1; --muted: #8A98A8; --ember: #E9915A; --steel: #7FB4D6;
     --mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
     --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   }
@@ -26,11 +26,46 @@
   .foot { position: absolute; left: 72px; right: 72px; bottom: 68px; display: flex; align-items: center; justify-content: space-between; }
   .chips { display: flex; gap: 8px; }
   .chip { font-family: var(--mono); font-weight: 500; font-size: 17px; color: var(--muted); background: var(--plate); border: 1px solid var(--seam); border-radius: 4px; padding: 8px 11px; }
+  .card + .card { margin-top: 24px; }
   .site { font-family: var(--mono); font-weight: 700; font-size: 26px; color: var(--ember); margin-left: auto; }
+  /* the suite card: one chip per tool */
+  .tool { font-family: var(--mono); font-weight: 700; font-size: 22px; color: var(--text); background: var(--plate); border: 1px solid var(--seam); border-top: 3px solid var(--ember); border-radius: 6px; padding: 14px 20px; }
+  .tool.g { border-top-color: var(--steel); }
+  .tool span { display: block; margin-top: 6px; font-family: var(--body); font-weight: 400; font-size: 18px; color: var(--muted); }
+  .tools { display: flex; gap: 16px; }
+  #og p { max-width: none; }
+  .pname { color: var(--ember); } .pname.g { color: var(--steel); }
+  /* the Graph card: the Canvas's state marks (projects/craftar-graph src/canvas/marks.ts) */
+  .marks { display: flex; gap: 12px; }
+  .mk { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-weight: 500; font-size: 19px; color: var(--muted); background: var(--plate); border: 1px solid var(--seam); border-radius: 4px; padding: 9px 14px; }
+  .mk i { width: 16px; height: 16px; border-radius: 50%; box-sizing: border-box; display: inline-block; }
+  .mk .w { border: 3px solid #e5b93c; border-right-color: transparent; }
+  .mk .d { background: #35b46a; }
+  .mk .n { background: #f08a24; }
+  .mk .q { border: 2px dashed #e5b93c; }
 </style>
 </head>
 <body>
-<div class="card">
+<div class="card" id="og">
+  <div class="brand">
+    <svg viewBox="0 0 26 26" aria-hidden="true">
+      <rect x="2" y="14" width="10" height="10" rx="1.5" fill="#E9915A"/>
+      <rect x="14" y="14" width="10" height="10" rx="1.5" fill="#7FB4D6"/>
+      <rect x="8" y="2" width="10" height="10" rx="1.5" fill="#E7ECF1"/>
+    </svg>
+    Craftar
+    <span class="site">craftar.dev</span>
+  </div>
+  <h1>Tools for agentic<br>development, in Orca</h1>
+  <p>Open-source tools for people who work with many AI coding agents.</p>
+  <div class="foot">
+    <div class="tools">
+      <div class="tool">Craftar Sync<span>One harness, synced to every workspace</span></div>
+      <div class="tool g">Craftar Graph<span>See every agent at work</span></div>
+    </div>
+  </div>
+</div>
+<div class="card" id="og-sync">
   <div class="brand">
     <svg viewBox="0 0 26 26" aria-hidden="true">
       <rect x="2" y="14" width="10" height="10" rx="1.5" fill="#E9915A"/>
@@ -53,6 +88,27 @@
       <span class="chip">.agents/</span>
       <span class="chip">.codex/</span>
       <span class="chip">.opencode/</span>
+    </div>
+  </div>
+</div>
+<div class="card" id="og-graph">
+  <div class="brand">
+    <svg viewBox="0 0 26 26" aria-hidden="true">
+      <rect x="2" y="14" width="10" height="10" rx="1.5" fill="#E9915A"/>
+      <rect x="14" y="14" width="10" height="10" rx="1.5" fill="#7FB4D6"/>
+      <rect x="8" y="2" width="10" height="10" rx="1.5" fill="#E7ECF1"/>
+    </svg>
+    <span>Craftar <span class="pname g">Graph</span></span>
+    <span class="site">craftar.dev</span>
+  </div>
+  <h1>See every agent<br>at work, in Orca</h1>
+  <p>An Orca plugin that shows your agents as one live graph: who started whom, who is working and who waits for you.</p>
+  <div class="foot">
+    <div class="marks">
+      <span class="mk"><i class="w"></i>working</span>
+      <span class="mk"><i class="d"></i>finished</span>
+      <span class="mk"><i class="n"></i>needs you</span>
+      <span class="mk"><i class="q"></i>waits for its workers</span>
     </div>
   </div>
 </div>

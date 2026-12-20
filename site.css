@@ -52,7 +52,16 @@ nav { display: flex; align-items: center; justify-content: space-between; gap: 2
 .logo svg { width: 26px; height: 26px; }
 nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 28px; font-size: 15px; color: var(--muted); }
 nav ul a { text-decoration: none; } nav ul a:hover { color: var(--text); }
-@media (max-width: 860px) { nav ul { display: none; } }
+nav ul a[aria-current="page"] { color: var(--text); }
+/* the brand: Craftar on the home; Craftar and the product on a product's pages (Craftar goes back to the home) */
+nav .brand { display: inline-flex; align-items: center; gap: 8px; }
+nav .pname { font-family: var(--display); font-weight: 800; font-size: 19px; line-height: 1; letter-spacing: -.04em; text-decoration: none; color: var(--ember); }
+nav .brand.graph .pname { color: var(--steel); }
+/* the menu and the GitHub button sit together at the right */
+nav .nr { display: flex; align-items: center; gap: 28px; }
+@media (max-width: 960px) { nav .nr, nav ul { gap: 18px; } nav ul { font-size: 14px; } }
+@media (max-width: 860px) { nav .btn { padding: 8px 10px; } nav .btn .ght { display: none; } }
+@media (max-width: 520px) { nav { flex-wrap: wrap; row-gap: 12px; } nav .nr { gap: 14px; } nav ul { flex-wrap: wrap; gap: 8px 14px; } }
 .btn {
   display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: var(--r);
   font-size: 15px; font-weight: 500; text-decoration: none; border: 1px solid var(--seam-2); color: var(--text);
@@ -72,6 +81,8 @@ nav ul a { text-decoration: none; } nav ul a:hover { color: var(--text); }
 .cmds code .p { color: var(--ember); } .cmds code .c { color: var(--faint); }
 .doc-back { font-family: var(--mono); font-size: 13px; color: var(--steel); text-decoration: none; }
 .doc-back:hover, .doc-back:focus { text-decoration: underline; }
+.changes { margin: 0 0 14px; padding-left: 20px; color: var(--muted); font-size: 15.5px; display: grid; gap: 6px; }
+.changes strong { color: var(--text); font-weight: 600; }
 
 /* ---------- colophon / stamp ---------- */
 .colophon { border-top: 1px solid var(--seam); padding-block: 56px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 40px; align-items: center; }
