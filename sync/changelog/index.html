@@ -85,6 +85,8 @@
     <div class="docs">
       <nav class="doc-index" aria-label="Releases">
         <ol>
+          <li><a href="#v1-10-1">1.10.1</a></li>
+          <li><a href="#v1-10-0">1.10.0</a></li>
           <li><a href="#v1-9-0">1.9.0</a></li>
           <li><a href="#v1-8-0">1.8.0</a></li>
           <li><a href="#v1-7-0">1.7.0</a></li>
@@ -100,6 +102,27 @@
       </nav>
 
       <div class="doc-entries">
+        <article class="doc-entry" id="v1-10-1">
+          <div class="id"><time datetime="2026-11-10">Nov 10, 2026</time></div>
+          <h2>1.10.1: The consent question reads yes or no</h2>
+          <ul class="changes">
+            <li><code>craftar mcp allow-writes</code> asks <code>Let craftar mcp --allow-writes write here [yes/no]: </code>. The answers it takes are unchanged: Enter alone, <code>n</code>, <code>no</code> and an ended input still answer no. No byte <code>sync</code> writes, no lock and no exit code changes.</li>
+          </ul>
+          <a class="doc-back" href="https://github.com/llima/craftar-cli/releases/tag/v1.10.1" rel="noopener">Release v1.10.1 on GitHub →</a>
+        </article>
+
+        <article class="doc-entry" id="v1-10-0">
+          <div class="id"><time datetime="2026-11-09">Nov 9, 2026</time></div>
+          <h2>1.10.0: A hook command doctor can check, clearer refusals</h2>
+          <ul class="changes">
+            <li><code>craftar doctor</code> gains the check <code>hook-command</code>: a <code>warn</code> per <code>claude-code</code> hook registration whose command starts a bare program name found on no absolute <code>PATH</code> entry. It is never above <code>warn</code>, so only <code>doctor --strict</code> can exit 1 where it did not.</li>
+            <li>A Forge fetch git refuses as not found or with no access adds, after git's words, that the repository was not found or the git account this machine uses has no access to it, and to check which account answers. <code>doctor</code>'s fix for a remote Forge read offline names <code>craftar doctor --fetch</code>.</li>
+            <li><code>craftar drift promote</code>: the refusals for something the Forge shares say that only the Forge's maintainers change it, and give the ways out: a pull request in a clone of the Forge, or <code>craftar drift discard &lt;path&gt;</code>. No exit code changes.</li>
+            <li><code>craftar mcp allow-writes</code> asks its question in new words, with the same answers, and the Claude Code plugin's README (0.1.4) says how a <code>craftar</code> and a <code>node</code> from nvm reach the server.</li>
+          </ul>
+          <a class="doc-back" href="https://github.com/llima/craftar-cli/releases/tag/v1.10.0" rel="noopener">Release v1.10.0 on GitHub →</a>
+        </article>
+
         <article class="doc-entry" id="v1-9-0">
           <div class="id"><time datetime="2026-11-08">Nov 8, 2026</time></div>
           <h2>1.9.0: A newer Forge tag in status</h2>
