@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craftar Graph: see every agent at work, in Orca</title>
+<meta name="description" content="An Orca plugin that shows your agents as one live graph: who started whom, who is working and who waits for you. Reply from the Canvas, follow the Feed and Tasks, and find the worktrees agents left behind.">
+<link rel="canonical" href="https://craftar.dev/graph/">
+<meta name="theme-color" content="#0A0E13">
+
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Craftar">
+<meta property="og:url" content="https://craftar.dev/graph/">
+<meta property="og:title" content="Craftar Graph: see every agent at work, in Orca">
+<meta property="og:description" content="An Orca plugin that shows your agents as one live graph: who started whom, who is working and who waits for you. Reply from the Canvas, follow the Feed and Tasks, and find the worktrees agents left behind.">
+<meta property="og:image" content="https://craftar.dev/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Craftar: a build system for AI-coding harnesses. Emits to .claude/, .mcp.json, .kiro/, AGENTS.md, .cursor/, .github/, .agents/, .codex/ and .opencode/.">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Craftar Graph: see every agent at work, in Orca">
+<meta name="twitter:description" content="An Orca plugin that shows your agents as one live graph: who started whom, who is working and who waits for you. Reply from the Canvas, follow the Feed and Tasks, and find the worktrees agents left behind.">
+<meta name="twitter:image" content="https://craftar.dev/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Craftar Graph","description":"An Orca plugin that shows your agents as one live graph: who started whom, who is working and who waits for you. Reply from the Canvas, follow the Feed and Tasks, and find the worktrees agents left behind.","url":"https://craftar.dev/graph/","codeRepository":"https://github.com/llima/craftar-graph","license":"https://opensource.org/licenses/MIT","isPartOf":{"@type":"WebSite","name":"Craftar","url":"https://craftar.dev/"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/site.css">
+<style>
+  .hero { padding-block: 64px 72px; border-top: 0; text-align: center; }
+  .hero h1 { max-width: 20ch; margin-inline: auto; }
+  .hero .lede { max-width: 64ch; margin: 22px auto 0; }
+  .cta2 { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+  .cta2 .install2 { font-family: var(--mono); font-size: 14px; border: 1px solid var(--seam-2); border-radius: 6px; padding: 10px 14px; color: var(--text); background: var(--plate); text-decoration: none; }
+  .cta2 .install2 .d { color: var(--steel); margin-right: 8px; }
+  .credit-line { margin-top: 14px; font-size: 13.5px; color: var(--faint); } .credit-line a { color: var(--steel); }
+
+  /* ---- the hero Canvas ---- */
+  .gx { --loop: 16s; --work: #e5b93c; --fin: #35b46a; --you: #f08a24; --link: #6F8FD8; --sub: #9A86F0;
+        margin: 44px auto 0; max-width: 1000px; text-align: left; background: #0c0c0c; border: 1px solid #262626; border-radius: 12px; overflow: hidden; box-shadow: 0 30px 80px -30px rgba(0,0,0,.8); }
+  .gx-bar { display: flex; align-items: baseline; gap: 26px; padding: 14px 22px; border-bottom: 1px solid #1f1f1f; font-size: 14px; color: #9a9a9a; flex-wrap: wrap; }
+  .gx-bar .brand { font: 700 12px var(--mono); letter-spacing: .14em; color: #a8a8a8; }
+  .gx-bar b { font: 700 22px var(--mono); color: #e6e6e6; margin-right: 6px; }
+  .gx-bar .you b { color: var(--you); } .gx-bar .you { color: var(--you); }
+  .swap { display: inline-grid; } .swap > * { grid-area: 1 / 1; }
+  .gx-board { padding: 22px; }
+  .gx-proj { border: 1px solid #222; border-radius: 10px; background: #141414; padding: 14px 16px 18px; }
+  .gx-proj > h3 { font: 600 17px var(--body); letter-spacing: 0; color: #eee; display: flex; align-items: center; gap: 10px; }
+  .gx-proj > h3 .av { width: 20px; height: 20px; border-radius: 5px; background: #2f6fdc; color: #fff; font: 700 11px var(--body); display: grid; place-items: center; }
+  .gx-proj > h3 small { font: 400 13px var(--body); color: #8a8a8a; }
+  .gx-wt { margin-top: 12px; border: 1px solid #2a2a2a; border-radius: 8px; padding: 12px 14px 18px; }
+  .gx-wt .wth { font: 600 13px var(--mono); color: #ddd; } .gx-wt .wth small { font: 400 11px var(--body); color: #777; margin-left: 8px; }
+  .tree { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; margin-top: 14px; }
+  .card { background: #191919; border: 1px solid #3a3a3a; border-radius: 8px; padding: 10px 12px; font-size: 12.5px; color: #a0a0a0; min-width: 0; }
+  .card .t, .subcard .t { display: flex; align-items: center; gap: 8px; font: 600 13.5px var(--body); color: #ececec; }
+  .card .s { margin-top: 2px; font-size: 12px; } .card .s b { font-weight: 600; }
+  .card .con { margin-top: 10px; font: 11.5px/1.6 var(--mono); color: #bdbdbd; min-height: 74px; }
+  .card .con span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card .con .m { color: #7c7c7c; }
+  .card .ft, .subcard .ft { margin-top: 8px; display: flex; justify-content: space-between; font-size: 11px; color: #6f6f6f; }
+  .coord { grid-column: 1 / -1; justify-self: center; width: min(420px, 100%); border-color: var(--you); }
+  .fork { grid-column: 1 / -1; height: 26px; margin-top: 12px !important; margin: 0 25%; border: 1.5px solid var(--link); border-bottom: 0; border-radius: 12px 12px 0 0; position: relative; }
+  .fork::before { content: ""; position: absolute; left: 50%; top: -12px; height: 12px; border-left: 1.5px solid var(--link); }
+  .sub-wrap { grid-column: 1; display: grid; justify-items: center; }
+  .stub { height: 22px; border-left: 1.5px solid var(--sub); }
+  .subcard { width: 70%; background: #171717; border: 1px solid #333; border-radius: 7px; padding: 8px 10px; font-size: 11.5px; color: #8f8f8f; }
+  .subcard .t { font-size: 12.5px; }
+  .gx-cap { padding: 0 22px 16px; font-size: 13px; color: #8a8a8a; }
+  /* state marks: a ring that turns is working, a green check is finished, an orange bubble needs you */
+  .mk { width: 15px; height: 15px; flex: none; }
+  .spin-mk { animation: spin 1.4s linear infinite; transform-origin: 50% 50%; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .st { display: inline-grid; } .st > * { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 8px; }
+  .w { color: var(--work); } .f { color: var(--fin); } .y { color: var(--you); }
+  /* the loop (16 s): 18 % the subagent appears, 56 % it finishes, 72 % AGENT 1 finishes, 78 % the coordinator notes it */
+  .a-sub  { animation: ap-sub var(--loop) infinite; }
+  .a-l2   { animation: ap-l2 var(--loop) infinite; }
+  .a-l3   { animation: ap-l3 var(--loop) infinite; }
+  .a-l4   { animation: ap-l4 var(--loop) infinite; }
+  .a-c4   { animation: ap-c4 var(--loop) infinite; }
+  .sub-w  { opacity: 0; animation: on-sub var(--loop) infinite; }  .sub-f { animation: off-sub var(--loop) infinite; }
+  .a1-w   { opacity: 0; animation: on-a1 var(--loop) infinite; }   .a1-f  { animation: off-a1 var(--loop) infinite; }
+  .n3     { opacity: 0; animation: on-a1 var(--loop) infinite; }   .n2    { animation: off-a1 var(--loop) infinite; }
+  @keyframes ap-sub { 0%, 17.9% { opacity: 0; transform: translateY(-6px) } 19%, 96% { opacity: 1; transform: none } 100% { opacity: 0 } }
+  @keyframes ap-l2  { 0%, 21.9% { opacity: 0 } 22%, 96% { opacity: 1 } 100% { opacity: 0 } }
+  @keyframes ap-l3  { 0%, 39.9% { opacity: 0 } 40%, 96% { opacity: 1 } 100% { opacity: 0 } }
+  @keyframes ap-l4  { 0%, 61.9% { opacity: 0 } 62%, 96% { opacity: 1 } 100% { opacity: 0 } }
+  @keyframes ap-c4  { 0%, 77.9% { opacity: 0 } 78%, 96% { opacity: 1 } 100% { opacity: 0 } }
+  @keyframes on-sub  { 0%, 55.9% { opacity: 1 } 56%, 100% { opacity: 0 } }
+  @keyframes off-sub { 0%, 55.9% { opacity: 0 } 56%, 100% { opacity: 1 } }
+  @keyframes on-a1   { 0%, 71.9% { opacity: 1 } 72%, 100% { opacity: 0 } }
+  @keyframes off-a1  { 0%, 71.9% { opacity: 0 } 72%, 100% { opacity: 1 } }
+  .card.a1 { animation: bd-a1 var(--loop) infinite; }
+  @keyframes bd-a1 { 0%, 71.9% { border-color: #3a3a3a } 72%, 100% { border-color: #2c3a2f } }
+  @media (max-width: 760px) {
+    .tree { grid-template-columns: minmax(0, 1fr); }
+    .fork { margin: 0; height: 22px; border: 0; border-left: 1.5px solid var(--link); border-radius: 0; justify-self: center; width: 0; }
+    .fork::before { display: none; }
+    .a2 { display: none; }
+    .subcard { width: 86%; }
+    .gx-bar { gap: 14px; } .gx-bar b { font-size: 18px; }
+    .gx-board { padding: 12px; }
+  }
+
+  /* ---- the feature parts ---- */
+  .part { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 48px; align-items: start; }
+  .part.flip > figure { order: -1; }
+  .part h2 { font-size: clamp(22px, 2.4vw, 32px); }
+  .part p { color: var(--muted); margin: 16px 0 0; }
+  .part ul { margin: 16px 0 0; padding-left: 20px; color: var(--muted); } .part li { margin-bottom: 8px; } .part li b { color: var(--text); font-weight: 500; }
+  .part figure { margin: 0; }
+  .part figure img { display: block; width: 100%; height: auto; border: 1px solid #262626; border-radius: 10px; }
+  .part figcaption { margin-top: 8px; font-size: 13px; color: var(--faint); }
+  .marks { display: grid; gap: 8px; margin-top: 16px; padding: 0; list-style: none; }
+  .marks li { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--seam); border: 1px solid var(--seam); border-radius: 6px; overflow: hidden; margin-top: 28px; }
+  .facts > div { background: var(--plate); padding: 20px 22px; }
+  .facts h3 { font-size: 15px; } .facts p { font-size: 15px; color: var(--muted); margin: 8px 0 0; }
+  .steps { margin-top: 20px; padding-left: 22px; color: var(--muted); } .steps li { margin-bottom: 12px; }
+  .steps code, .part code { color: var(--text); }
+  .cmdl { display: block; margin-top: 8px; font: 14px var(--mono); color: var(--text); background: var(--ink); border: 1px solid var(--seam-2); border-radius: 6px; padding: 10px 14px; overflow-x: auto; white-space: nowrap; }
+  .cmdl .d { color: var(--steel); margin-right: 8px; }
+  .credit { color: var(--muted); } .credit a, .part a { color: var(--steel); }
+  @media (max-width: 860px) { .part, .facts { grid-template-columns: minmax(0, 1fr); } .part.flip > figure { order: 0; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav aria-label="Primary">
+    <span class="brand graph">
+    <a class="logo" href="/" aria-label="Craftar home">
+      <svg viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x="2" y="14" width="10" height="10" rx="1.5" fill="#E9915A"/>
+        <rect x="14" y="14" width="10" height="10" rx="1.5" fill="#7FB4D6"/>
+        <rect x="8" y="2" width="10" height="10" rx="1.5" fill="#E7ECF1"/>
+      </svg>
+      Craftar
+    </a>
+    <a class="pname" href="/graph/">Graph</a>
+    </span>
+    <div class="nr">
+    <ul>
+      <li><a href="/graph/" aria-current="page">Overview</a></li>
+      <li><a href="/graph/docs/">Docs</a></li>
+      <li><a href="/graph/changelog/">Changelog</a></li>
+    </ul>
+    <a class="btn" href="https://github.com/llima/craftar-graph" rel="noopener" aria-label="github">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span class="ght">github</span>
+    </a>
+    </div>
+  </nav>
+
+  <section class="hero" id="top">
+    <h1>Craftar Graph: see every agent at work.</h1>
+    <p class="lede">An <a href="https://onorca.dev" rel="noopener" style="color:var(--steel)">Orca</a> plugin that shows your agents as one live graph: who started whom, who is working and who waits for you. From an agent's card you can reply to it, answer its question or close a terminal that hangs; the side panel follows the Feed and Tasks and finds the worktrees agents left behind.</p>
+
+    <div class="gx" role="img" aria-label="An illustration of the Craftar Graph Canvas on made-up acme data. In the worktree feat/checkout, a coordinator that needs you leads two working agents. A subagent, Explore, appears below AGENT 1 with a violet line, works and finishes; then AGENT 1 finishes and the working count drops from 3 to 2.">
+      <div class="gx-bar">
+        <span class="brand">CRAFTAR GRAPH</span>
+        <span><span class="swap"><b class="n3">3</b><b class="n2">2</b></span>working</span>
+        <span class="you"><b>1</b>waiting for you</span>
+        <span><b>41.2M</b>tokens today</span>
+      </div>
+      <div class="gx-board">
+        <div class="gx-proj">
+          <h3><span class="av">A</span>acme-shop <small>1 worktree · 3 agents · 1 needs you</small></h3>
+          <div class="gx-wt">
+            <div class="wth">feat/checkout<small>this computer</small></div>
+            <div class="tree">
+              <div class="card coord">
+                <div class="t"><span class="y"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true" fill="#f08a24" stroke="#f08a24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16v12H10l-5 4z"/><path d="M12 7.5v3.5M12 14v.01" stroke="#1c1917" stroke-width="2.4"/></svg></span>COORDINATOR · checkout run</div>
+                <div class="s"><b class="y">needs you</b> · coordinates the checkout run</div>
+                <div class="con"><span class="m">› Coordinate the checkout run for acme.</span><span>• AGENT 1 has the cart totals and AGENT 2 the coupons.</span><span>• Keep the old coupon route?</span><span class="a-c4">• AGENT 1 is finished: the cart totals.</span></div>
+                <div class="ft"><span>feat/checkout</span><span>9 min</span></div>
+              </div>
+              <div class="fork" aria-hidden="true"></div>
+              <div class="card a1">
+                <div class="t"><span class="st"><span class="w a1-w"><svg class="mk spin-mk" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#e5b93c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1-9 9"/></svg></span><span class="f a1-f"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#35b46a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5"/></svg></span></span>AGENT 1 · cart totals</div>
+                <div class="s"><span class="st"><b class="w a1-w">working</b><b class="f a1-f">finished</b></span> · cart totals with rounding</div>
+                <div class="con"><span class="m">› Fix the cart totals with rounding.</span><span class="a-l2 m">↳ Explore: finds every rounding call</span><span class="a-l3">$ Bash</span><span class="a-l4">• All 48 cart tests pass after the rounding change.</span></div>
+                <div class="ft"><span>feat/checkout</span><span>9 min</span></div>
+              </div>
+              <div class="card a2">
+                <div class="t"><span class="w"><svg class="mk spin-mk" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#e5b93c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1-9 9"/></svg></span>AGENT 2 · coupons</div>
+                <div class="s"><b class="w">working</b> · coupon api</div>
+                <div class="con"><span class="m">› Build the coupon api.</span><span>• The schema is done.</span><span>$ Edit</span></div>
+                <div class="ft"><span>feat/checkout</span><span>9 min</span></div>
+              </div>
+              <div class="sub-wrap a-sub">
+                <div class="stub"></div>
+                <div class="subcard">
+                  <div class="t"><span class="st"><span class="w sub-w"><svg class="mk spin-mk" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#e5b93c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1-9 9"/></svg></span><span class="f sub-f"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#35b46a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5"/></svg></span></span>Explore</div>
+                  <div>finds every rounding call</div>
+                  <div class="ft"><span class="st"><span class="sub-w">working</span><span class="sub-f">finished</span></span><span>3 min</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="gx-cap">An illustration in the Canvas's own words and marks, on made-up acme data. The Canvas itself is below.</p>
+    </div>
+
+    <div class="cta2"><a class="btn primary" href="#install">How to install</a><a class="btn" href="https://github.com/llima/craftar-graph" rel="noopener">GitHub</a><a class="install2" href="#install"><span class="d">$</span>orca-ide plugin install llima.craftar-graph</a></div>
+    <p class="credit-line">Based on <a href="https://github.com/purp1le/orca-swarm-graph" rel="noopener">Swarm Graph</a> by purp1le (MIT).</p>
+  </section>
+
+  <section id="canvas">
+    <div class="part">
+      <div>
+        <h2>The Canvas: one live graph.</h2>
+        <p>An editor tab for <code>.cgcanvas</code> files, opened from Orca's <code>+</code> menu, the command palette or the side panel. Each project is a frame, each worktree a box inside it, and every agent has one card, below the agent that started it.</p>
+        <ul>
+          <li><b>Subagents</b> get a small card under their agent, with a violet line: type, task, state and age.</li>
+          <li><b>Console lines</b> on each card, masked and kept in memory only.</li>
+          <li><b>One mark per state</b>, the same everywhere:</li>
+        </ul>
+        <ul class="marks">
+          <li><span class="w"><svg class="mk spin-mk" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#e5b93c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1-9 9"/></svg></span>working</li>
+          <li><span class="f"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#35b46a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5"/></svg></span>finished</li>
+          <li><span class="y"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true" fill="#f08a24" stroke="#f08a24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16v12H10l-5 4z"/><path d="M12 7.5v3.5M12 14v.01" stroke="#1c1917" stroke-width="2.4"/></svg></span>needs you</li>
+          <li><span class="w"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#e5b93c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-width="2.6" stroke-linecap="butt" stroke-dasharray="4.4 5.02"/></svg></span>waits for its workers</li>
+        </ul>
+      </div>
+      <figure><img src="/graph/1-canvas.png" width="2560" height="1600" alt="The Canvas on made-up acme data: two projects, a coordinator leading two agents, each with subagents" loading="lazy"><figcaption>Drawn by Craftar Graph 1.0.0's own Canvas code on made-up acme data.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="drawer">
+    <div class="part flip">
+      <div>
+        <h2>Reply from the Canvas.</h2>
+        <p>Click a card to open its drawer: the conversation the console already read, drawn as Markdown, and for a terminal agent a box to reply. Send types your text into that agent's own terminal, once, only when you press it.</p>
+        <ul>
+          <li><b>Answer a question.</b> When a Claude Code agent asks with options, the drawer shows them as a form.</li>
+          <li><b>Close terminal</b> closes a hung agent's terminal, on a second press after it asks.</li>
+          <li><b>Open in Orca</b> brings the terminal forward. A chat's drawer is read only for now.</li>
+        </ul>
+      </div>
+      <figure><img src="/graph/2-reply.png" width="2560" height="1600" alt="A terminal agent's drawer open on the Canvas, with its conversation and the reply box" loading="lazy"><figcaption>A terminal agent's drawer, on made-up acme data.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="panel">
+    <div class="part">
+      <div>
+        <h2>Feed, Tasks and Worktrees, in the side panel.</h2>
+        <ul>
+          <li><b>Feed</b>: the agents waiting for you, with their open question, and the day's digest.</li>
+          <li><b>Tasks</b>: the agents by state, with their progress and task.</li>
+          <li><b>Worktrees</b>: every worktree of your repositories, most urgent first (work at risk, ready to remove, active, idle) and how much disk each takes. It reads git only and removes nothing.</li>
+        </ul>
+      </div>
+      <figure><img src="/graph/4-worktrees.png" width="2560" height="1600" alt="The side panel's Worktrees tab beside a dimmed Canvas: work at risk, ready to remove and active worktrees with their sizes" loading="lazy"><figcaption>The Worktrees tab, on made-up acme data.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="numbers">
+    <h2>The numbers.</h2>
+    <div class="facts">
+      <div><h3>The header</h3><p>Working and waiting agents, tokens today, and the busiest account window: when it runs out at this pace and when it resets.</p></div>
+      <div><h3>The second bar</h3><p>Five of Orca's own numbers: agents started, time agents worked, pull requests created, total tokens and active days.</p></div>
+      <div><h3>The dock</h3><p>Accounts and their limits, Groups (each project, and who waits for you), and Tokens by workspace, pull request and task.</p></div>
+    </div>
+  </section>
+
+  <section id="trust">
+    <div class="part">
+      <div>
+        <h2>What it reads, writes and runs.</h2>
+        <p>Orca asks you to approve the plugin before it runs: its worker has your rights as a Node process. It reads Orca's agents through the Orca CLI, runs git read only for the Worktrees tab, writes one file (an empty Canvas file, on your click), sends to a terminal only on your press, stores the day's Today entries alone, and makes one kind of network request, a project's favicon.</p>
+        <p><a href="https://github.com/llima/craftar-graph#what-it-reads-writes-runs-and-stores" rel="noopener">Every item, in the README →</a></p>
+      </div>
+      <figure><img src="/graph/3-feed.png" width="2560" height="1600" alt="The Canvas's Feed: the agents waiting for you and the day's digest" loading="lazy"><figcaption>The Feed, on made-up acme data.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Install.</h2>
+    <ol class="steps">
+      <li>Search for <b>Craftar Graph</b> in Orca's plugin store, or run <span class="cmdl"><span class="d">$</span>orca-ide plugin install llima.craftar-graph</span></li>
+      <li>Approve it: Orca shows what the plugin is granted and why, with its publisher and source.</li>
+      <li>Open the Canvas from the <code>+</code> menu, or press Open Canvas in the side panel.</li>
+    </ol>
+    <p style="color:var(--muted)">It needs Orca 1.4.312 or later. The command is <code>orca-ide</code> on Linux and <code>orca</code> on Windows and macOS. To install straight from the repository: <code>orca-ide plugin install llima/craftar-graph</code>. <a href="https://github.com/llima/craftar-graph#install" rel="noopener" style="color:var(--steel)">The README's Install section →</a></p>
+    <p class="credit" style="margin-top:28px">Craftar Graph is based on <a href="https://github.com/purp1le/orca-swarm-graph" rel="noopener">Swarm Graph</a> by purp1le, under the MIT license.</p>
+  </section>
+
+  <div class="colophon">
+    <a class="stamp" href="/llms.txt" aria-label="Made by AI, for AI: plain-text version">
+      <svg class="ring" viewBox="0 0 168 168" aria-hidden="true">
+        <defs>
+          <path id="ring-top" d="M30 84 a54 54 0 0 1 108 0"/>
+          <path id="ring-bottom" d="M20 84 a64 64 0 0 0 128 0"/>
+        </defs>
+        <text><textPath href="#ring-top" startOffset="50%" text-anchor="middle">made by AI · for AI</textPath></text>
+        <text><textPath href="#ring-bottom" startOffset="50%" text-anchor="middle">human-reviewed</textPath></text>
+      </svg>
+      <span class="center">
+        <span class="big">AI</span>
+        <span class="sep"></span>
+        <span class="small">llms.txt</span>
+      </span>
+    </a>
+    <p>This page was written by a language model, from the project's specification and the notes of the workspaces that motivated it, and reviewed by a person. It is also meant to be read by language models: every diagram carries a prose description, the metadata is structured, and a plain-text version lives at <a href="/llms.txt">llms.txt</a>.</p>
+  </div>
+
+  <footer>
+    <span>Craftar: open-source workspace harness manager. TypeScript / Node · MIT.</span>
+    <span><a href="#top">Top</a> · <a href="/sync/#model">Model</a> · <a href="https://github.com/llima/craftar-cli" rel="noopener">github</a></span>
+  </footer>
+</div>
+</body>
+</html>
