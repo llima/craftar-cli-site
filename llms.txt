@@ -920,7 +920,7 @@ The fronts as a board, with the priority and the backlog beside it. Open it with
 - More than one initiative? A list at the top chooses which.
 - Over your own file. The tab is the initiative's `initiative.md`, which the screen never edits. When no open workspace on this computer holds that file, the press is refused.
 
-Image: Craftar Initiatives' wide screen on made-up acme data: two fronts as cards with their demands and plans, and the priority and the backlog beside them
+Image: The wide screen on made-up acme data: two fronts as cards with their demands and plans, and the priority and the backlog beside them
 
 The screen. Drawn on 2026-12-22 by Craftar Initiatives 0.3.0's own code, on made-up acme data.
 
