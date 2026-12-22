@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craftar Initiatives documentation</title>
+<meta name="description" content="How to install Craftar Initiatives in Orca, what its panel shows, and everything the plugin reads and writes, from its README.">
+<link rel="canonical" href="https://craftar.dev/initiatives/docs/">
+<meta name="theme-color" content="#0A0E13">
+
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Craftar">
+<meta property="og:url" content="https://craftar.dev/initiatives/docs/">
+<meta property="og:title" content="Craftar Initiatives documentation">
+<meta property="og:description" content="How to install Craftar Initiatives in Orca, what its panel shows, and everything the plugin reads and writes, from its README.">
+<meta property="og:image" content="https://craftar.dev/og-initiatives.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Craftar Initiatives: see the work, set what comes next, in Orca. Five labels: fronts, demands, plans, priority, backlog.">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Craftar Initiatives documentation">
+<meta name="twitter:description" content="How to install Craftar Initiatives in Orca, what its panel shows, and everything the plugin reads and writes, from its README.">
+<meta name="twitter:image" content="https://craftar.dev/og-initiatives.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Craftar Initiatives documentation","description":"How to install Craftar Initiatives in Orca, what its panel shows, and everything the plugin reads and writes, from its README.","url":"https://craftar.dev/initiatives/docs/","isPartOf":{"@type":"WebSite","name":"Craftar","url":"https://craftar.dev/"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/site.css">
+<style>
+  .docs { grid-template-columns: minmax(0, 200px) minmax(0, 1fr); }
+  @media (max-width: 960px) { .docs { grid-template-columns: minmax(0, 1fr); } .doc-index ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .doc-entry h3 { font-size: 18px; margin: 26px 0 8px; }
+  .doc-entry p { color: var(--muted); margin: 0 0 12px; }
+  #docs > .lede { max-width: 68ch; }
+  .doc-entry .cmds code { white-space: pre-wrap; }
+  .doc-entry code { overflow-wrap: anywhere; }
+</style>
+</head>
+<body class="initiatives">
+
+<div class="wrap">
+  <nav aria-label="Primary">
+    <span class="brand initiatives">
+    <a class="logo" href="/" aria-label="Craftar home">
+      <svg viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x="2" y="14" width="10" height="10" rx="1.5" fill="#E9915A"/>
+        <rect x="14" y="14" width="10" height="10" rx="1.5" fill="#7FB4D6"/>
+        <rect x="8" y="2" width="10" height="10" rx="1.5" fill="#E7ECF1"/>
+      </svg>
+      Craftar
+    </a>
+    <a class="pname" href="/initiatives/">Initiatives</a>
+    </span>
+    <div class="nr">
+    <ul>
+      <li><a href="/initiatives/">Overview</a></li>
+      <li><a href="/initiatives/docs/" aria-current="page">Docs</a></li>
+      <li><a href="/initiatives/changelog/">Changelog</a></li>
+    </ul>
+    <a class="btn" href="https://github.com/llima/craftar-initiatives" rel="noopener" aria-label="github">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span class="ght">github</span>
+    </a>
+    </div>
+  </nav>
+
+  <section id="docs">
+    <h1>Craftar Initiatives documentation</h1>
+    <p class="lede" style="margin-top:22px">Install, the panel, and everything the plugin reads and writes. From the README of <a href="https://github.com/llima/craftar-initiatives" rel="noopener" style="color:var(--steel)">llima/craftar-initiatives</a> for 0.2.0, which wins where they differ.</p>
+    <div class="docs">
+      <nav class="doc-index" aria-label="Documentation"><ol><li><a href="#what-it-is">What it is</a></li><li><a href="#install">Install</a></li><li><a href="#capabilities">Capabilities</a></li><li><a href="#panel">The panel</a></li><li><a href="#what-it-reads">What it reads</a></li><li><a href="#what-it-writes">What it writes</a></li><li><a href="#settings">Settings</a></li><li><a href="#license">License</a></li></ol></nav>
+      <div class="doc-entries">
+        <article class="doc-entry" id="what-it-is">
+          <div class="id">What it is</div>
+          <h2>What it is</h2>
+          <p>See the initiative of the worktree you are on: its fronts, demands, plans, backlog and priority.</p>
+          <p><b>Warning:</b> approving this plugin gives its worker the full rights of a Node process run as you (the <code>trusted-worker</code> profile). It writes exactly two kinds of file, only on your press: a new backlog item (<code>backlog/&lt;id&gt;.md</code>, never overwriting anything) and the initiative's <code>priority.md</code> (replaced only when it did not change since the panel showed it). It may create a missing <code>backlog/</code> folder (one folder, never recursive). It asks for no write capability, so Orca's approval screen does not show these writes. It runs one read only Orca CLI command (<code>worktree ps</code>) to find the folder of the workspace in focus, and one that only changes what Orca shows (<code>plugin open</code> of its own panel).</p>
+        </article>
+
+        <article class="doc-entry" id="install">
+          <div class="id">Install</div>
+          <h2>Install</h2>
+          <p>Requires Orca 1.4.314 or later. The CLI is <code>orca-ide</code> on Linux and <code>orca</code> elsewhere. Install from this repository:</p>
+          <div class="cmds"><code>orca-ide plugin install llima/craftar-initiatives</code></div>
+          <p>Orca asks you to approve it and lists the two capabilities it asks for; the Warning above says what that list does not show.</p>
+        </article>
+
+        <article class="doc-entry" id="capabilities">
+          <div class="id">Capabilities</div>
+          <h2>Capabilities</h2>
+          <ul class="changes"><li><code>workspace:read</code>: which workspace is in focus.</li><li><code>settings:own</code>: its two settings.</li></ul>
+        </article>
+
+        <article class="doc-entry" id="panel">
+          <div class="id">The panel</div>
+          <h2>The panel</h2>
+          <p>Three tabs: Fronts, Priority and Backlog.</p>
+          <ul class="changes"><li><b>Fronts</b> shows each front with its state, agent, progress, demands and plans. Finished fronts (done or parked) are folded.</li><li><b>Priority</b> shows the order. The move buttons Up, Down and First change it.</li><li><b>Backlog</b> shows the items. New item opens a form to add one.</li></ul>
+          <p>A progress counts done and total demands; dropped demands are left out of both.</p>
+          <p>What is open and what is typed stay in the page's memory only: a reload clears them.</p>
+        </article>
+
+        <article class="doc-entry" id="what-it-reads">
+          <div class="id">What it reads</div>
+          <h2>What it reads</h2>
+          <p>The initiative folders under <code>docs/initiatives/</code> (read only, links never followed). It also reads <code>.git</code> and <code>&lt;gitdir&gt;/commondir</code> to find the main checkout from a linked worktree, by lstat and at most 256 KiB, never above home and at most 32 levels up.</p>
+        </article>
+
+        <article class="doc-entry" id="what-it-writes">
+          <div class="id">What it writes</div>
+          <h2>What it writes</h2>
+          <p>On your press only:</p>
+          <ul class="changes"><li>A new backlog item in the initiative's <code>backlog/</code> folder (<code>backlog/&lt;id&gt;.md</code>, exclusive create through a hard link, never overwrites).</li><li>The initiative's <code>priority.md</code> (replaced only when the file did not change since the panel showed it).</li><li>It may create a missing <code>backlog/</code> folder (one folder, never recursive).</li></ul>
+          <p>The order waits, and a move is refused, while <code>priority.md</code> is being written or anything under <code>demands/</code> or <code>backlog/</code> cannot be read (a file whose name is not an id excepted: it is listed as unreadable, but it is no item), so no listed item loses its place.</p>
+        </article>
+
+        <article class="doc-entry" id="settings">
+          <div class="id">Settings</div>
+          <h2>Settings</h2>
+          <ul class="changes"><li><b>Path to the orca CLI</b>: empty to find it automatically.</li><li><b>Refresh interval (seconds)</b>: how often the panel reads the initiative files again while it is visible (10 to 600, default 20).</li></ul>
+        </article>
+
+        <article class="doc-entry" id="license">
+          <div class="id">License</div>
+          <h2>License</h2>
+          <p>MIT</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="colophon">
+    <a class="stamp" href="/llms.txt" aria-label="Made by AI, for AI: plain-text version">
+      <svg class="ring" viewBox="0 0 168 168" aria-hidden="true">
+        <defs>
+          <path id="ring-top" d="M30 84 a54 54 0 0 1 108 0"/>
+          <path id="ring-bottom" d="M20 84 a64 64 0 0 0 128 0"/>
+        </defs>
+        <text><textPath href="#ring-top" startOffset="50%" text-anchor="middle">made by AI · for AI</textPath></text>
+        <text><textPath href="#ring-bottom" startOffset="50%" text-anchor="middle">human-reviewed</textPath></text>
+      </svg>
+      <span class="center">
+        <span class="big">AI</span>
+        <span class="sep"></span>
+        <span class="small">llms.txt</span>
+      </span>
+    </a>
+    <p>This page was written by a language model, from the project's specification and the notes of the workspaces that motivated it, and reviewed by a person. It is also meant to be read by language models: every diagram carries a prose description, the metadata is structured, and a plain-text version lives at <a href="/llms.txt">llms.txt</a>.</p>
+  </div>
+
+  <footer>
+    <span>Craftar Initiatives: an Orca plugin. TypeScript · MIT.</span>
+    <span><a href="#docs">Top</a> · <a href="/initiatives/docs/">Docs</a> · <a href="https://github.com/llima/craftar-initiatives" rel="noopener">github</a></span>
+  </footer>
+</div>
+</body>
+</html>
