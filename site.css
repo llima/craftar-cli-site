@@ -140,6 +140,7 @@ td code { font-size: 12.5px; color: var(--muted); }
 .plugin .cta2 .install2 { font-family: var(--mono); font-size: 14px; border: 1px solid var(--seam-2); border-radius: 6px; padding: 10px 14px; color: var(--text); background: var(--plate); text-decoration: none; }
 .plugin .cta2 .install2 .d { color: var(--accent); margin-right: 8px; }
 .plugin .part { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 48px; align-items: start; }
+.plugin .part.flip { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
 .plugin .part.flip > figure { order: -1; }
 .plugin .part h2 { font-size: clamp(22px, 2.4vw, 32px); }
 .plugin .part p { color: var(--muted); margin: 16px 0 0; }
@@ -155,7 +156,7 @@ td code { font-size: 12.5px; color: var(--muted); }
 .plugin .cmdl { display: block; margin-top: 8px; font: 14px var(--mono); color: var(--text); background: var(--ink); border: 1px solid var(--seam-2); border-radius: 6px; padding: 10px 14px; overflow-x: auto; white-space: nowrap; }
 .plugin .cmdl .d { color: var(--accent); margin-right: 8px; }
 .plugin .part a { color: var(--steel); }
-@media (max-width: 860px) { .plugin .part, .plugin .facts { grid-template-columns: minmax(0, 1fr); } .plugin .part.flip > figure { order: 0; } }
+@media (max-width: 860px) { .plugin .part, .plugin .part.flip, .plugin .facts { grid-template-columns: minmax(0, 1fr); } .plugin .part.flip > figure { order: 0; } }
 
 footer { border-top: 1px solid var(--seam); padding-block: 28px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 13.5px; color: var(--faint); }
 footer a { text-decoration: none; color: var(--muted); } footer a:hover { color: var(--text); }
