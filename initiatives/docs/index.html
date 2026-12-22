@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Craftar Initiatives documentation</title>
-<meta name="description" content="How to install Craftar Initiatives in Orca, what its panel shows, and everything the plugin reads and writes, from its README.">
+<meta name="description" content="How to install Craftar Initiatives in Orca, what its panel and its screen show, the initiative folder's format, and everything the plugin reads and writes, from its README.">
 <link rel="canonical" href="https://craftar.dev/initiatives/docs/">
 <meta name="theme-color" content="#0A0E13">
 
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="Craftar">
 <meta property="og:url" content="https://craftar.dev/initiatives/docs/">
 <meta property="og:title" content="Craftar Initiatives documentation">
-<meta property="og:description" content="How to install Craftar Initiatives in Orca, what its panel shows, and everything the plugin reads and writes, from its README.">
+<meta property="og:description" content="How to install Craftar Initiatives in Orca, what its panel and its screen show, the initiative folder's format, and everything the plugin reads and writes, from its README.">
 <meta property="og:image" content="https://craftar.dev/og-initiatives.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -26,10 +26,10 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Craftar Initiatives documentation">
-<meta name="twitter:description" content="How to install Craftar Initiatives in Orca, what its panel shows, and everything the plugin reads and writes, from its README.">
+<meta name="twitter:description" content="How to install Craftar Initiatives in Orca, what its panel and its screen show, the initiative folder's format, and everything the plugin reads and writes, from its README.">
 <meta name="twitter:image" content="https://craftar.dev/og-initiatives.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TechArticle","headline":"Craftar Initiatives documentation","description":"How to install Craftar Initiatives in Orca, what its panel shows, and everything the plugin reads and writes, from its README.","url":"https://craftar.dev/initiatives/docs/","isPartOf":{"@type":"WebSite","name":"Craftar","url":"https://craftar.dev/"}}
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Craftar Initiatives documentation","description":"How to install Craftar Initiatives in Orca, what its panel and its screen show, the initiative folder's format, and everything the plugin reads and writes, from its README.","url":"https://craftar.dev/initiatives/docs/","isPartOf":{"@type":"WebSite","name":"Craftar","url":"https://craftar.dev/"}}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -45,6 +45,10 @@
   #docs > .lede { max-width: 68ch; }
   .doc-entry .cmds code { white-space: pre-wrap; }
   .doc-entry code { overflow-wrap: anywhere; }
+  .doc-entry .file { margin: 0 0 18px; padding: 12px 14px; font-size: 13px; line-height: 1.6; color: var(--text); background: var(--plate); border: 1px solid var(--seam); border-radius: 3px; overflow-x: auto; }
+  .doc-entry .file code { overflow-wrap: normal; }
+  .doc-entry .tw { margin: 6px 0 18px; overflow-x: auto; border: 1px solid var(--seam); border-radius: 3px; }
+  .doc-entry .tw table { min-width: 620px; }
 </style>
 </head>
 <body class="initiatives">
@@ -77,14 +81,14 @@
 
   <section id="docs">
     <h1>Craftar Initiatives documentation</h1>
-    <p class="lede" style="margin-top:22px">Install, the panel, and everything the plugin reads and writes. From the README of <a href="https://github.com/llima/craftar-initiatives" rel="noopener" style="color:var(--steel)">llima/craftar-initiatives</a> for 0.2.0, which wins where they differ.</p>
+    <p class="lede" style="margin-top:22px">Install, the initiative folder, the panel, the screen, and everything the plugin reads and writes. From the README of <a href="https://github.com/llima/craftar-initiatives" rel="noopener" style="color:var(--steel)">llima/craftar-initiatives</a> for 0.3.0, which wins where they differ.</p>
     <div class="docs">
-      <nav class="doc-index" aria-label="Documentation"><ol><li><a href="#what-it-is">What it is</a></li><li><a href="#install">Install</a></li><li><a href="#capabilities">Capabilities</a></li><li><a href="#panel">The panel</a></li><li><a href="#what-it-reads">What it reads</a></li><li><a href="#what-it-writes">What it writes</a></li><li><a href="#settings">Settings</a></li><li><a href="#license">License</a></li></ol></nav>
+      <nav class="doc-index" aria-label="Documentation"><ol><li><a href="#what-it-is">What it is</a></li><li><a href="#install">Install</a></li><li><a href="#capabilities">Capabilities</a></li><li><a href="#folder">Where the folder comes from</a></li><li><a href="#panel">The panel</a></li><li><a href="#screen">The screen</a></li><li><a href="#what-it-reads">What it reads</a></li><li><a href="#what-it-writes">What it writes</a></li><li><a href="#settings">Settings</a></li><li><a href="#license">License</a></li></ol></nav>
       <div class="doc-entries">
         <article class="doc-entry" id="what-it-is">
           <h2>What it is</h2>
-          <p>See the initiative of the worktree you are on: its fronts, demands, plans, backlog and priority.</p>
-          <p><b>Warning:</b> approving this plugin gives its worker the full rights of a Node process run as you (the <code>trusted-worker</code> profile). It writes exactly two kinds of file, only on your press: a new backlog item (<code>backlog/&lt;id&gt;.md</code>, never overwriting anything) and the initiative's <code>priority.md</code> (replaced only when it did not change since the panel showed it). It may create a missing <code>backlog/</code> folder (one folder, never recursive). It asks for no write capability, so Orca's approval screen does not show these writes. It runs one read only Orca CLI command (<code>worktree ps</code>) to find the folder of the workspace in focus, and one that only changes what Orca shows (<code>plugin open</code> of its own panel).</p>
+          <p>See the initiative of the worktree you are on, in a side panel and on a wide screen: its fronts, demands, plans, priority and backlog.</p>
+          <p><b>Warning:</b> approving this plugin gives its worker the full rights of a Node process run as you (the <code>trusted-worker</code> profile). It writes exactly two kinds of file, only on your press: a new backlog item (<code>backlog/&lt;id&gt;.md</code>, never overwriting anything) and the initiative's <code>priority.md</code> (replaced only when it did not change since the page showed it). It may create a missing <code>backlog/</code> folder (one folder, never recursive). It asks for no write capability, so Orca's approval screen does not show these writes. It runs one read only Orca CLI command (<code>worktree ps</code>) to find the folder of the workspace in focus, and two that only change what Orca shows (<code>plugin open</code> of its own panel, and of its screen over the initiative's <code>initiative.md</code>, which it never edits).</p>
         </article>
 
         <article class="doc-entry" id="install">
@@ -99,12 +103,71 @@
           <ul class="changes"><li><code>workspace:read</code>: which workspace is in focus.</li><li><code>settings:own</code>: its two settings.</li></ul>
         </article>
 
+        <article class="doc-entry" id="folder">
+          <h2>Where the folder comes from</h2>
+          <p>The plugin shows an initiative; it creates none. An initiative is a folder of small Markdown files in your repository, written by whoever plans the work: an agent session that coordinates others, or you, by hand. With no folder, the panel says <code>No initiative for this worktree.</code></p>
+          <p>It is <code>docs/initiatives/&lt;YYYY-MM-DD&gt;-&lt;slug&gt;/</code> in the main checkout of the repository, or of a folder above it, and every linked worktree finds the same one. It is working state, so consider adding <code>docs/initiatives/</code> to <code>.gitignore</code>.</p>
+          <p>A file starts with its keys between two <code>---</code> lines, one <code>key: value</code> a line; what follows is its text, which the screen shows. A file's name without <code>.md</code> is its id: lower case letters, digits and hyphens. The smallest whole example:</p>
+          <p><code>docs/initiatives/2026-12-21-acme-billing/initiative.md</code>:</p>
+          <pre class="file"><code>---
+schema: 1
+kind: initiative
+title: Billing for acme
+date: 2026-12-21
+state: open
+---
+Invoices that a customer can download.</code></pre>
+          <p><code>docs/initiatives/2026-12-21-acme-billing/fronts/1-api.md</code>:</p>
+          <pre class="file"><code>---
+kind: front
+title: Billing API
+state: running
+work: ["projects/acme-api feat/invoices"]
+---
+Everything on the server side.</code></pre>
+          <p><code>docs/initiatives/2026-12-21-acme-billing/demands/1-invoice-export.md</code>:</p>
+          <pre class="file"><code>---
+kind: demand
+title: Export an invoice as PDF
+front: 1-api
+state: running
+---
+A customer downloads any invoice from the last two years.</code></pre>
+          <p><code>docs/initiatives/2026-12-21-acme-billing/plans/1-invoice-export-1.md</code>:</p>
+          <pre class="file"><code>---
+kind: plan
+title: PDF export, first step
+demand: 1-invoice-export
+state: draft
+---
+1. Render one invoice.
+2. Add the download route.</code></pre>
+          <div class="tw"><table>
+            <thead><tr><th>File</th> <th>States</th> <th>Other keys it may have</th></tr></thead>
+            <tbody>
+              <tr><td><code>initiative.md</code></td> <td><code>open</code>, <code>paused</code>, <code>closing</code></td> <td><code>run</code></td></tr>
+              <tr><td><code>fronts/&lt;id&gt;.md</code></td> <td><code>queued</code>, <code>running</code>, <code>waiting</code>, <code>done</code>, <code>parked</code></td> <td><code>agent</code>, <code>work</code></td></tr>
+              <tr><td><code>demands/&lt;id&gt;.md</code></td> <td><code>queued</code>, <code>running</code>, <code>done</code>, <code>dropped</code></td> <td><code>from</code>, <code>link</code>, <code>created</code></td></tr>
+              <tr><td><code>plans/&lt;id&gt;.md</code></td> <td><code>draft</code>, <code>running</code>, <code>done</code>, <code>dropped</code></td> <td>none</td></tr>
+            </tbody>
+          </table></div>
+          <ul class="changes"><li><code>proof</code> is needed in a demand or a plan that is <code>done</code> or <code>dropped</code>: a link, a commit, or why it was dropped.</li><li><code>work</code> is what marks a front <code>This worktree</code>: a list of <code>"&lt;repository&gt; &lt;branch&gt;"</code>, the repository's folder relative to the one that holds <code>docs/</code>, or <code>.</code> for that one itself.</li><li><code>date</code> is the date in the folder's name.</li><li>Write a value in double quotes when it holds <code>: </code> or <code> #</code>, or starts with a sign such as <code>[</code>, <code>{</code> or <code>"</code>.</li><li><code>backlog/</code> and <code>priority.md</code> are optional, and you need not write them: New item and the move buttons do.</li></ul>
+          <p>A file that breaks these rules is listed as <code>Cannot read</code>, or shown as it last was while someone is writing it.</p>
+        </article>
+
         <article class="doc-entry" id="panel">
           <h2>The panel</h2>
           <p>Three tabs: Fronts, Priority and Backlog.</p>
           <ul class="changes"><li><b>Fronts</b> shows each front with its state, agent, progress, demands and plans. Finished fronts (done or parked) are folded.</li><li><b>Priority</b> shows the order. The move buttons Up, Down and First change it.</li><li><b>Backlog</b> shows the items. New item opens a form to add one.</li></ul>
+          <p><b>Open screen</b>, under the initiative's title, opens the wide screen.</p>
           <p>A progress counts done and total demands; dropped demands are left out of both.</p>
           <p>What is open and what is typed stay in the page's memory only: a reload clears them.</p>
+        </article>
+
+        <article class="doc-entry" id="screen">
+          <h2>The screen</h2>
+          <p>The whole initiative in one editor tab: the fronts as a board, the priority and the backlog beside it, with the same New item and move buttons as the panel. A press on a title opens that item's text in a drawer; Escape closes it. A link in a text is shown, not followed. With more than one initiative, a list at the top chooses which.</p>
+          <ul class="changes"><li><b>Open it</b> with Open screen in the panel. Orca opens a plugin's editor only over a file, so the tab is the initiative's own <code>initiative.md</code>; the screen never edits it.</li><li>Orca opens <code>initiative.md</code> as Markdown until you open its screen. That window then keeps the screen for that file, and switching the tab to Source brings the text back. After Orca restarts the file opens as Markdown again: press Open screen.</li><li>Orca opens the tab in the workspace that holds the file, and brings that workspace into focus. Opened from a linked worktree or from a project inside the folder, that is another workspace, and <code>This worktree</code> follows the focus.</li><li>When no open workspace on this computer holds the file, the press is refused, because Orca would add the folder to your projects.</li></ul>
         </article>
 
         <article class="doc-entry" id="what-it-reads">
@@ -114,14 +177,14 @@
 
         <article class="doc-entry" id="what-it-writes">
           <h2>What it writes</h2>
-          <p>On your press only:</p>
-          <ul class="changes"><li>A new backlog item in the initiative's <code>backlog/</code> folder (<code>backlog/&lt;id&gt;.md</code>, exclusive create through a hard link, never overwrites).</li><li>The initiative's <code>priority.md</code> (replaced only when the file did not change since the panel showed it).</li><li>It may create a missing <code>backlog/</code> folder (one folder, never recursive).</li></ul>
+          <p>On your press only, in the panel or on the screen:</p>
+          <ul class="changes"><li>A new backlog item in the initiative's <code>backlog/</code> folder (<code>backlog/&lt;id&gt;.md</code>, exclusive create through a hard link, never overwrites).</li><li>The initiative's <code>priority.md</code> (replaced only when the file did not change since the page showed it).</li><li>It may create a missing <code>backlog/</code> folder (one folder, never recursive).</li></ul>
           <p>The order waits, and a move is refused, while <code>priority.md</code> is being written or anything under <code>demands/</code> or <code>backlog/</code> cannot be read (a file whose name is not an id excepted: it is listed as unreadable, but it is no item), so no listed item loses its place.</p>
         </article>
 
         <article class="doc-entry" id="settings">
           <h2>Settings</h2>
-          <ul class="changes"><li><b>Path to the orca CLI</b>: empty to find it automatically.</li><li><b>Refresh interval (seconds)</b>: how often the panel reads the initiative files again while it is visible (10 to 600, default 20).</li></ul>
+          <ul class="changes"><li><b>Path to the orca CLI</b>: empty to find it automatically.</li><li><b>Refresh interval (seconds)</b>: how often the panel reads the initiative files again while it is visible (10 to 600, default 20). The screen follows the same interval.</li></ul>
         </article>
 
         <article class="doc-entry" id="license">
