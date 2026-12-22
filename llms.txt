@@ -862,3 +862,61 @@ Each is a mark of its owner (Anthropic, OpenAI, AWS, Google, GitHub), shown only
 - Craftar Graph 0.6.0: runs of every workspace, each agent below the one that started it (https://github.com/llima/craftar-graph/pull/14)
 - feat(canvas): violet curves to subagents, and only live projects on the Canvas (0.7.0) (https://github.com/llima/craftar-graph/pull/15)
 - Craftar Graph 0.7.1: Orca's plugin store listing, and the drawer's reply box spans the drawer (https://github.com/llima/craftar-graph/pull/16)
+
+# Craftar Initiatives (https://craftar.dev/initiatives/)
+
+> An Orca plugin (repository https://github.com/llima/craftar-initiatives) that shows the initiative of the worktree you are on.
+
+## At a glance (the hero of https://craftar.dev/initiatives/)
+
+Craftar Initiatives: see the work, set what comes next.
+
+An Orca (https://onorca.dev) plugin that shows the initiative of the worktree you are on: each front with its state, agent, progress, demands and plans, the order of the work, and the backlog. You change the order and add to the backlog from the panel.
+
+Buttons: How to install (https://craftar.dev/initiatives/#install), GitHub (https://github.com/llima/craftar-initiatives); the install line `orca-ide plugin install llima/craftar-initiatives`.
+
+### Fronts: who is on what.
+
+Each front shows its state, its agent, its progress, its demands and its plans.
+
+- Progress counts done and total demands; dropped ones are left out of both.
+- Finished fronts, done or parked, are folded.
+
+### Priority: what comes next.
+
+The items in order. Up, Down and First change it.
+
+- Your order is never overwritten blindly. `priority.md` is replaced only when it did not change since the panel showed it.
+- A move is refused while that file is being written, or while an item cannot be read, so no listed item loses its place.
+
+### Backlog: add it when you think of it.
+
+New item opens a form. Saving creates one file in the initiative's `backlog/` folder and never overwrites another.
+
+- What you type stays in the page's memory until you save: a reload clears it.
+
+### What it reads, writes and runs.
+
+#### Reads
+
+The initiative folders under `docs/initiatives/`, and the git files that lead to the main checkout. Links are never followed.
+
+#### Writes
+
+Two kinds of file, only on your press: a new backlog item and `priority.md`. It may create a missing `backlog/` folder.
+
+#### Runs
+
+Two Orca CLI commands: `worktree ps`, read only, and `plugin open` of its own panel.
+
+Approving the plugin gives its worker the full rights of a Node process run as you. It asks for no write capability, so Orca's approval screen does not show these writes.
+
+Every item, in the README → (https://github.com/llima/craftar-initiatives#readme)
+
+### Install.
+
+- Run `orca-ide plugin install llima/craftar-initiatives`
+- Approve it: Orca lists the two capabilities it asks for. What that list does not show is above.
+- Open the panel with the command Craftar Initiatives: open the panel.
+
+It needs Orca 1.4.314 or later. The command is `orca-ide` on Linux and `orca` elsewhere. The README's Install section → (https://github.com/llima/craftar-initiatives#install)
