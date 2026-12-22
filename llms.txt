@@ -906,29 +906,63 @@ Each is a mark of its owner (Anthropic, OpenAI, AWS, Google, GitHub), shown only
 
 Craftar Initiatives: see the work, set what comes next.
 
-An Orca (https://onorca.dev) plugin that shows the initiative of the worktree you are on: each front with its state, agent, progress, demands and plans, the order of the work, and the backlog. You change the order and add to the backlog from the panel.
+An Orca (https://onorca.dev) plugin that shows the initiative of the worktree you are on, in a side panel and on a wide screen: each front with its state, agent, progress, demands and plans, the order of the work, and the backlog. You change the order and add to the backlog from either.
 
 Buttons: How to install (https://craftar.dev/initiatives/#install), GitHub (https://github.com/llima/craftar-initiatives); the install line `orca-ide plugin install llima/craftar-initiatives`.
 
-### Fronts: who is on what.
+### The screen: the whole initiative in one tab.
 
-Each front shows its state, its agent, its progress, its demands and its plans.
+The fronts as a board, with the priority and the backlog beside it. Open it with Open screen in the panel.
+
+- Each front shows its state, its agent, its progress, its demands and its plans.
+- More than one initiative? A list at the top chooses which.
+- Over your own file. The tab is the initiative's `initiative.md`, which the screen never edits. When no open workspace on this computer holds that file, the press is refused.
+
+Image: The wide screen on made-up acme data: two fronts as cards with their demands and plans, and the priority and the backlog beside them
+
+The screen. Drawn on 2026-12-22 by Craftar Initiatives 0.3.0's own code, on made-up acme data.
+
+### Open any item to read it.
+
+On the screen, a press on a title opens that item's text in a drawer; Escape closes it.
+
+- A link in a text is shown, not followed.
+
+Image: The drawer of a demand on made-up acme data: its state, front and link, and its text with a list, a table and code
+
+A demand's drawer. Drawn on 2026-12-22 by Craftar Initiatives 0.3.0's own code, on made-up acme data.
+
+### Priority and backlog: what comes next.
+
+The items in order. Up, Down and First change it, in the panel or on the screen.
+
+- Your order is never overwritten blindly. `priority.md` is replaced only when it did not change since the page showed it.
+- A move is refused while that file is being written, or while an item cannot be read, so no listed item loses its place.
+- New item opens a form. Saving creates one file in the initiative's `backlog/` folder and never overwrites another.
+- What you type stays in the page's memory until you save: a reload clears it.
+
+Image: The priority with its move buttons on made-up acme data, above the backlog with a new item being typed
+
+Priority and backlog on the screen, with a new item being typed. Drawn on 2026-12-22 by Craftar Initiatives 0.3.0's own code, on made-up acme data.
+
+### In the side panel.
+
+Three tabs: Fronts, Priority and Backlog. Open screen is under the initiative's title.
 
 - Progress counts done and total demands; dropped ones are left out of both.
 - Finished fronts, done or parked, are folded.
 
-### Priority: what comes next.
+Image: The side panel on made-up acme data beside the dimmed screen: its three tabs, the Open screen button and the fronts
 
-The items in order. Up, Down and First change it.
+The side panel, beside the dimmed screen. Drawn on 2026-12-22 by Craftar Initiatives 0.3.0's own code, on made-up acme data.
 
-- Your order is never overwritten blindly. `priority.md` is replaced only when it did not change since the panel showed it.
-- A move is refused while that file is being written, or while an item cannot be read, so no listed item loses its place.
+### Where an initiative comes from.
 
-### Backlog: add it when you think of it.
+The plugin shows an initiative; it creates none. An initiative is a folder of small Markdown files in your repository, written by whoever plans the work: an agent session that coordinates others, or you, by hand.
 
-New item opens a form. Saving creates one file in the initiative's `backlog/` folder and never overwrites another.
+It is `docs/initiatives/<YYYY-MM-DD>-<slug>/` in the main checkout of the repository, or of a folder above it, and every linked worktree finds the same one. With no folder, the panel says `No initiative for this worktree.`
 
-- What you type stays in the page's memory until you save: a reload clears it.
+The folder's format, with an example → (https://craftar.dev/initiatives/docs/#folder)
 
 ### What it reads, writes and runs.
 
@@ -942,7 +976,7 @@ Two kinds of file, only on your press: a new backlog item and `priority.md`. It 
 
 #### Runs
 
-Two Orca CLI commands: `worktree ps`, read only, and `plugin open` of its own panel.
+Only the Orca CLI: `worktree ps`, read only, and `plugin open`, of its own panel and of its screen.
 
 Approving the plugin gives its worker the full rights of a Node process run as you. It asks for no write capability, so Orca's approval screen does not show these writes.
 
@@ -952,7 +986,7 @@ Every item, in the README → (https://github.com/llima/craftar-initiatives#read
 
 - Run `orca-ide plugin install llima/craftar-initiatives`
 - Approve it: Orca lists the two capabilities it asks for. What that list does not show is above.
-- Open the panel with the command Craftar Initiatives: open the panel.
+- Open the panel with the command Craftar Initiatives: open the panel. Open screen there opens the wide screen.
 
 It needs Orca 1.4.314 or later. The command is `orca-ide` on Linux and `orca` elsewhere. The README's Install section → (https://github.com/llima/craftar-initiatives#install)
 
