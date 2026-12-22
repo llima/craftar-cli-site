@@ -51,6 +51,11 @@
   .prod figure { margin: 4px 0 0; }
   .prod figure img.top { object-position: 100% 28%; }
   .prod figure img { display: block; width: 100%; height: 220px; object-fit: cover; object-position: 55% 22%; border: 1px solid #262626; border-radius: 8px; }
+  /* the panel is the right 45% of its capture: narrow cards show it alone, at any width */
+  .prod figure.side { height: 220px; overflow: hidden; border: 1px solid #262626; border-radius: 8px; }
+  .prod figure.side img { width: 222%; max-width: none; height: auto; margin-left: -122%; border: 0; border-radius: 0; }
+  @media (min-width: 521px) and (max-width: 960px) { .prod figure.side img { width: 100%; margin-left: 0; } }
+  @media (max-width: 520px) { .prod figure.side { height: 190px; } }
   /* the terminal wraps its long line instead of scrolling: no scrollbar in the card */
   .orca { border-top: 1px solid var(--seam); padding-block: 64px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 48px; align-items: start; }
   .orca h2 { font-size: clamp(22px, 2.4vw, 30px); }
@@ -114,7 +119,8 @@
     <article class="prod i" id="initiatives">
       <h2><a href="/initiatives/">Craftar Initiatives</a></h2>
       <p class="tag">See the work, set what comes next.</p>
-      <p>An Orca plugin that shows the initiative of the worktree you are on: its fronts, demands, plans and backlog. Move an item up the order, or add one to the backlog, without leaving the panel.</p>
+      <p>An Orca plugin that shows the initiative of the worktree you are on, in a side panel and on a wide screen: its fronts, demands, plans and backlog. Move an item up the order, or add one to the backlog, from either.</p>
+      <figure class="side"><img src="/initiatives/4-panel.png" width="2560" height="1600" alt="Craftar Initiatives' side panel on made-up acme data, beside the dimmed screen: its three tabs, the Open screen button and the fronts" loading="lazy"></figure>
       <div class="cmd"><span class="d">$</span>orca-ide plugin install llima/craftar-initiatives</div>
       <p class="os">The command is <code>orca-ide</code> on Linux and <code>orca</code> elsewhere; it needs Orca 1.4.314 or later.</p>
       <div class="row"><a class="btn primary" href="/initiatives/">See Craftar Initiatives</a><a class="btn" href="/initiatives/docs/#install">How to install</a><a class="btn" href="https://github.com/llima/craftar-initiatives" rel="noopener">GitHub</a></div>
@@ -127,7 +133,7 @@
       <p>We run our agents in <a href="https://onorca.dev" rel="noopener">Orca</a>, and the suite grows from that work.</p>
       <ul>
         <li><b>Craftar Graph</b> is an Orca plugin: it reads Orca's agents and terminals and draws them.</li>
-        <li><b>Craftar Initiatives</b> is an Orca plugin: it reads the initiative folder in your repository and shows it in a panel.</li>
+        <li><b>Craftar Initiatives</b> is an Orca plugin: it reads the initiative folder in your repository and shows it in a side panel and on a wide screen.</li>
         <li><b>Craftar Sync</b> is a CLI and needs no Orca; inside Orca, craftar for Orca brings its updates and your edits to a side panel.</li>
       </ul>
     </div>

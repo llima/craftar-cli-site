@@ -42,7 +42,9 @@ Buttons: See Craftar Graph (https://craftar.dev/graph/), How to install (https:/
 
 See the work, set what comes next.
 
-An Orca plugin that shows the initiative of the worktree you are on: its fronts, demands, plans and backlog. Move an item up the order, or add one to the backlog, without leaving the panel.
+An Orca plugin that shows the initiative of the worktree you are on, in a side panel and on a wide screen: its fronts, demands, plans and backlog. Move an item up the order, or add one to the backlog, from either.
+
+Image: Craftar Initiatives' side panel on made-up acme data, beside the dimmed screen: its three tabs, the Open screen button and the fronts
 
 Install: `orca-ide plugin install llima/craftar-initiatives`
 
@@ -55,7 +57,7 @@ Buttons: See Craftar Initiatives (https://craftar.dev/initiatives/), How to inst
 We run our agents in Orca (https://onorca.dev), and the suite grows from that work.
 
 - Craftar Graph is an Orca plugin: it reads Orca's agents and terminals and draws them.
-- Craftar Initiatives is an Orca plugin: it reads the initiative folder in your repository and shows it in a panel.
+- Craftar Initiatives is an Orca plugin: it reads the initiative folder in your repository and shows it in a side panel and on a wide screen.
 - Craftar Sync is a CLI and needs no Orca; inside Orca, craftar for Orca brings its updates and your edits to a side panel.
 
 # Craftar Sync (https://craftar.dev/sync/)
