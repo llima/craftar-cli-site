@@ -130,7 +130,7 @@ td code { font-size: 12.5px; color: var(--muted); }
 .doc-entry .id { font-family: var(--mono); font-size: 12px; color: var(--faint); letter-spacing: .08em; margin-bottom: 8px; }
 .doc-entry h2 { font-size: 22px; }
 
-/* the plugins' product pages (/graph/, /initiatives/), <body class="plugin">: the hero, the feature parts, the facts, the install steps */
+/* the plugins' product pages (/graph/, /initiatives/), <body class="plugin">, and the home's rows, <div class="plugin rows">: the hero, the feature parts, the facts, the install steps */
 .plugin { --accent: var(--steel); }
 .plugin.initiatives { --accent: var(--ok); }
 .plugin .hero { padding-block: 64px 72px; border-top: 0; text-align: center; }

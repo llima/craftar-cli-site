@@ -16,7 +16,7 @@ One harness, synced to every workspace.
 
 Your rules, agents, commands, skills, hooks and MCP servers live in one Git repository, the Forge. craftar sync writes them into every workspace in each AI coder's own files, and records what it wrote, so a hand edit never goes unnoticed.
 
-Image: The Craftar Sync plugin's panel in Orca on made-up acme data: the Forge, craftar sync with 2 coming down, the targets and the files to bring
+Image: The Craftar Sync plugin's panel in Orca on made-up acme data: the Forge, and craftar sync with 2 coming down
 
 Install: `npm install -g craftar`
 
@@ -30,7 +30,7 @@ See every agent at work.
 
 An Orca plugin that shows your agents as one live graph: who started whom, who is working and who waits for you. Reply to a terminal agent from its drawer on the Canvas, answer a Claude Code question, and find the worktrees agents left behind.
 
-Image: The Craftar Graph Canvas on made-up acme data: two projects, a coordinator leading two agents, each with their workers
+Image: The Craftar Graph Canvas on made-up acme data: a coordinator leading two agents, each with their workers
 
 Install: `orca-ide plugin install llima.craftar-graph`
 
@@ -44,7 +44,7 @@ See the work, set what comes next.
 
 An Orca plugin that shows the initiative of the worktree you are on, in a side panel and on a wide screen: its fronts, demands, plans and backlog. Move an item up the order, or add one to the backlog, from either.
 
-Image: Craftar Initiatives' side panel on made-up acme data, beside the dimmed screen: its three tabs, the Open screen button and the fronts
+Image: Craftar Initiatives' wide screen on made-up acme data: two fronts as cards with their demands and plans
 
 Install: `orca-ide plugin install llima/craftar-initiatives`
 
@@ -920,7 +920,7 @@ The fronts as a board, with the priority and the backlog beside it. Open it with
 - More than one initiative? A list at the top chooses which.
 - Over your own file. The tab is the initiative's `initiative.md`, which the screen never edits. When no open workspace on this computer holds that file, the press is refused.
 
-Image: The wide screen on made-up acme data: two fronts as cards with their demands and plans, and the priority and the backlog beside them
+Image: Craftar Initiatives' wide screen on made-up acme data: two fronts as cards with their demands and plans, and the priority and the backlog beside them
 
 The screen. Drawn on 2026-12-22 by Craftar Initiatives 0.3.0's own code, on made-up acme data.
 
