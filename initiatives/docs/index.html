@@ -88,7 +88,7 @@
         <article class="doc-entry" id="what-it-is">
           <h2>What it is</h2>
           <p>See the initiative of the worktree you are on, in a side panel and on a wide screen: its fronts, demands, plans, priority and backlog.</p>
-          <p><b>Warning:</b> approving this plugin gives its worker the full rights of a Node process run as you (the <code>trusted-worker</code> profile). It writes exactly two kinds of file, only on your press: a new backlog item (<code>backlog/&lt;id&gt;.md</code>, never overwriting anything) and the initiative's <code>priority.md</code> (replaced only when it did not change since the page showed it). It may create a missing <code>backlog/</code> folder (one folder, never recursive). It asks for no write capability, so Orca's approval screen does not show these writes. It runs one read only Orca CLI command (<code>worktree ps</code>) to find the folder of the workspace in focus, and two that only change what Orca shows (<code>plugin open</code> of its own panel, and of its screen over the initiative's <code>initiative.md</code>, which it never edits).</p>
+          <p><b>Warning:</b> approving this plugin gives its worker the full rights of a Node process run as you (the <code>trusted-worker</code> profile). It writes exactly two kinds of file, only on your press: a new backlog item (<code>backlog/&lt;id&gt;.md</code>, never overwriting anything) and the initiative's <code>priority.md</code> (replaced only when it did not change since the page showed it). It may create a missing <code>backlog/</code> folder (one folder, never recursive). It asks for no write capability, so Orca's approval screen does not show these writes. It runs one read only Orca CLI command (<code>worktree ps</code>) to find the folder of the workspace in focus and, for Open screen, the open workspace that holds the file, and two that only change what Orca shows (<code>plugin open</code> of its own panel, and of its screen over the initiative's <code>initiative.md</code>, which it never edits).</p>
         </article>
 
         <article class="doc-entry" id="install">
@@ -106,7 +106,7 @@
         <article class="doc-entry" id="folder">
           <h2>Where the folder comes from</h2>
           <p>The plugin shows an initiative; it creates none. An initiative is a folder of small Markdown files in your repository, written by whoever plans the work: an agent session that coordinates others, or you, by hand. With no folder, the panel says <code>No initiative for this worktree.</code></p>
-          <p>It is <code>docs/initiatives/&lt;YYYY-MM-DD&gt;-&lt;slug&gt;/</code> in the main checkout of the repository, or of a folder above it, and every linked worktree finds the same one. It is working state, so consider adding <code>docs/initiatives/</code> to <code>.gitignore</code>.</p>
+          <p>It is <code>docs/initiatives/&lt;YYYY-MM-DD&gt;-&lt;slug&gt;/</code> in the main checkout of the repository, or of a folder above it, and every linked worktree finds the same one. It is working state, so consider adding <code>docs/initiatives/</code> to <code>.gitignore</code>. A project added to Orca as a plain folder, not a git repository, is not supported yet.</p>
           <p>A file starts with its keys between two <code>---</code> lines, one <code>key: value</code> a line; what follows is its text, which the screen shows. A file's name without <code>.md</code> is its id: lower case letters, digits and hyphens. The smallest whole example:</p>
           <p><code>docs/initiatives/2026-12-21-acme-billing/initiative.md</code>:</p>
           <pre class="file"><code>---
@@ -145,14 +145,14 @@ state: draft
           <div class="tw"><table>
             <thead><tr><th>File</th> <th>States</th> <th>Other keys it may have</th></tr></thead>
             <tbody>
-              <tr><td><code>initiative.md</code></td> <td><code>open</code>, <code>paused</code>, <code>closing</code></td> <td><code>run</code></td></tr>
+              <tr><td><code>initiative.md</code></td> <td><code>open</code>, <code>paused</code>, <code>closing</code></td> <td><code>run</code>, <code>updated</code></td></tr>
               <tr><td><code>fronts/&lt;id&gt;.md</code></td> <td><code>queued</code>, <code>running</code>, <code>waiting</code>, <code>done</code>, <code>parked</code></td> <td><code>agent</code>, <code>work</code></td></tr>
               <tr><td><code>demands/&lt;id&gt;.md</code></td> <td><code>queued</code>, <code>running</code>, <code>done</code>, <code>dropped</code></td> <td><code>from</code>, <code>link</code>, <code>created</code></td></tr>
               <tr><td><code>plans/&lt;id&gt;.md</code></td> <td><code>draft</code>, <code>running</code>, <code>done</code>, <code>dropped</code></td> <td>none</td></tr>
             </tbody>
           </table></div>
           <ul class="changes"><li><code>proof</code> is needed in a demand or a plan that is <code>done</code> or <code>dropped</code>: a link, a commit, or why it was dropped.</li><li><code>work</code> is what marks a front <code>This worktree</code>: a list of <code>"&lt;repository&gt; &lt;branch&gt;"</code>, the repository's folder relative to the one that holds <code>docs/</code>, or <code>.</code> for that one itself.</li><li><code>date</code> is the date in the folder's name.</li><li>Write a value in double quotes when it holds <code>: </code> or <code> #</code>, or starts with a sign such as <code>[</code>, <code>{</code> or <code>"</code>.</li><li><code>backlog/</code> and <code>priority.md</code> are optional, and you need not write them: New item and the move buttons do.</li></ul>
-          <p>A file that breaks these rules is listed as <code>Cannot read</code>, or shown as it last was while someone is writing it.</p>
+          <p>A file that cannot be parsed, or lacks a key it needs, is listed as <code>Cannot read</code>, or shown as it last was while someone is writing it.</p>
         </article>
 
         <article class="doc-entry" id="panel">
@@ -166,8 +166,8 @@ state: draft
 
         <article class="doc-entry" id="screen">
           <h2>The screen</h2>
-          <p>The whole initiative in one editor tab: the fronts as a board, the priority and the backlog beside it, with the same New item and move buttons as the panel. A press on a title opens that item's text in a drawer; Escape closes it. A link in a text is shown, not followed. With more than one initiative, a list at the top chooses which.</p>
-          <ul class="changes"><li><b>Open it</b> with Open screen in the panel. Orca opens a plugin's editor only over a file, so the tab is the initiative's own <code>initiative.md</code>; the screen never edits it.</li><li>Orca opens <code>initiative.md</code> as Markdown until you open its screen. That window then keeps the screen for that file, and switching the tab to Source brings the text back. After Orca restarts the file opens as Markdown again: press Open screen.</li><li>Orca opens the tab in the workspace that holds the file, and brings that workspace into focus. Opened from a linked worktree or from a project inside the folder, that is another workspace, and <code>This worktree</code> follows the focus.</li><li>When no open workspace on this computer holds the file, the press is refused, because Orca would add the folder to your projects.</li></ul>
+          <p>The whole initiative in one editor tab: the fronts as a board, the priority and the backlog beside it (below it in a narrow tab), with the same New item and move buttons as the panel. A press on a title opens that item's text in a drawer; Escape closes it. A link in a text is shown, not followed. With more than one initiative, a list at the top chooses which. When the screen cannot tell which initiative of the workspace in focus the file is, it says so and shows none until you choose.</p>
+          <ul class="changes"><li><b>Open it</b> with Open screen in the panel. Orca opens a plugin's editor only over a file, so the tab is the initiative's own <code>initiative.md</code>; the screen never edits it.</li><li>Orca opens <code>initiative.md</code> as Markdown until you open its screen. That window then keeps the screen for that file, and switching the tab to Source brings the text back. After Orca restarts the file opens as Markdown again: press Open screen.</li><li>Orca opens the tab in the workspace that holds the file, and brings that workspace into focus. Opened from a linked worktree or from a project inside the folder, that is another workspace, and the screen, like the panel, shows the initiatives of the workspace in focus.</li><li>When no open workspace on this computer holds the file, the press is refused, because Orca would add the folder to your projects. It is refused too when the workspace that holds it shows other initiatives, as an outer folder with its own <code>docs/initiatives/</code> does, and while a workspace that holds the file is being removed.</li></ul>
         </article>
 
         <article class="doc-entry" id="what-it-reads">
@@ -184,7 +184,7 @@ state: draft
 
         <article class="doc-entry" id="settings">
           <h2>Settings</h2>
-          <ul class="changes"><li><b>Path to the orca CLI</b>: empty to find it automatically.</li><li><b>Refresh interval (seconds)</b>: how often the panel reads the initiative files again while it is visible (10 to 600, default 20). The screen follows the same interval.</li></ul>
+          <ul class="changes"><li><b>Path to the orca CLI</b>: empty to find it automatically.</li><li><b>Refresh interval (seconds)</b>: how often the panel and the screen read the initiative files again while they are visible (10 to 600, default 20).</li></ul>
         </article>
 
         <article class="doc-entry" id="license">
