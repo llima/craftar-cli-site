@@ -39,6 +39,9 @@
   @media (max-width: 960px) { .docs { grid-template-columns: minmax(0, 1fr); } .doc-index ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .doc-entry h3 { font-size: 18px; margin: 26px 0 8px; }
   .doc-entry p { color: var(--muted); margin: 0 0 12px; }
+  .doc-entries { gap: 36px; }
+  .doc-entry h2 { margin-bottom: 10px; }
+  .doc-entry .cmds { margin-bottom: 12px; }
   #docs > .lede { max-width: 68ch; }
   .doc-entry .cmds code { white-space: pre-wrap; }
   .doc-entry code { overflow-wrap: anywhere; }
@@ -80,7 +83,6 @@
       <nav class="doc-index" aria-label="Documentation"><ol><li><a href="#what-it-is">What it is</a></li><li><a href="#install">Install</a></li><li><a href="#canvas">Canvas</a></li><li><a href="#what-it-reads-writes-runs-and-stores">What it reads, writes, runs and stores</a></li><li><a href="#status">Status</a></li><li><a href="#how-agents-are-linked">How agents are linked</a></li><li><a href="#credits">Credits</a></li></ol></nav>
       <div class="doc-entries">
         <article class="doc-entry" id="what-it-is">
-          <div class="id">What it is</div>
           <h2>What it is</h2>
           <p>Craftar Graph shows your Orca agents as one live graph: who started whom, who is working and who waits for you. It adds a Canvas (an editor tab for <code>.cgcanvas</code> files), a side panel with Feed, Tasks and Worktrees, and a status bar item. From a terminal agent's drawer on the Canvas you can reply to it, answer a Claude Code question, or close its terminal when it hangs. The Worktrees tab finds the worktrees agents left behind, says which hold unsaved work and which you can remove, and how much disk each takes.</p>
 <p>Craftar Graph is based on <a href="https://github.com/purp1le/orca-swarm-graph" rel="noopener">Swarm Graph</a> by purp1le (MIT); see Credits.</p>
@@ -88,7 +90,6 @@
         </article>
 
         <article class="doc-entry" id="install">
-          <div class="id">Install</div>
           <h2>Install</h2>
           <p>Craftar Graph is in Orca's community catalog. Search for Craftar Graph in Orca's plugin store, or run:</p>
 <div class="cmds"><code>orca-ide plugin install llima.craftar-graph</code></div>
@@ -100,7 +101,6 @@
         </article>
 
         <article class="doc-entry" id="canvas">
-          <div class="id">Canvas</div>
           <h2>Canvas</h2>
           <p>Open the Canvas from Orca's <code>+</code> menu or the command palette ("Craftar Graph Canvas"). The untitled tab is Orca's, and Orca does leave an empty <code>untitled.cgcanvas</code> on disk for it, at the root of the open workspace (seen on 2026-12-19, Orca 1.4.314), which git lists as untracked. You can delete that file once its tab is closed.</p>
 <p>Or press <b>Open Canvas</b> at the top of the side panel. It looks for plain <code>.cgcanvas</code> files (not a link or a folder with that ending) at the root of the workspace in focus, no deeper, and opens <code>untitled.cgcanvas</code>, or else the first by name. When there is none it creates an empty <code>untitled.cgcanvas</code> there, the same file the <code>+</code> menu leaves, and opens it. A link or a folder under that name is not followed, opened nor replaced. With no workspace in focus, one on another computer (SSH, WSL or a paired Orca server) or a folder it cannot write, it writes nothing and says to use the <code>+</code> menu.</p>
@@ -128,7 +128,6 @@
         </article>
 
         <article class="doc-entry" id="what-it-reads-writes-runs-and-stores">
-          <div class="id">What it reads, writes, runs and stores</div>
           <h2>What it reads, writes, runs and stores</h2>
           <p>In short: it reads Orca's agents and terminals through the Orca CLI, git's facts of each worktree, and a few files named below; it writes one file, an empty Canvas file, on your click; it sends to a terminal only on your press in that agent's drawer, and closes a terminal only on your second press in that drawer or on its chosen card; it stores Today alone; and it makes one kind of network request, a project's favicon. Every item follows.</p>
 <h3 id="capabilities">Capabilities</h3>
@@ -164,7 +163,6 @@
         </article>
 
         <article class="doc-entry" id="status">
-          <div class="id">Status</div>
           <h2>Status</h2>
           <p>1.1.1 reads a long question whose rows hold a dash, an arrow, a bullet or a check mark: when <code>worktree ps</code> cut it at 400 characters, the drawer showed only the question's text before. A soft hyphen in such a question now gives no form, since a terminal draws it in no cell. Not yet run in Orca.</p>
 <p>1.1.0 makes each Waiting for you card of the side panel's Feed open that agent's terminal in Orca, on a click, Enter or Space, as Open session does in Tasks. A chat's card says to open it from Orca. If the agent or its terminal is gone, the panel says so and reads the list again, and Open session in Tasks now says a refusal too, which it dropped before. Not yet run in Orca.</p>
@@ -176,7 +174,6 @@
         </article>
 
         <article class="doc-entry" id="how-agents-are-linked">
-          <div class="id">How agents are linked</div>
           <h2>How agents are linked</h2>
           <p>Measured on a live Orca (2026-12-18): a worker of a local <code>orchestration dispatch</code> is linked to the session that dispatched it by <code>parentPaneKey</code>, and <code>worker-list</code> leaves its <code>coordinatedFrom</code> empty (Orca fills that field only with a paired peer's label). The tree marks such an edge "Orca orchestration" and its parent as a coordinator. The mark assumes the session that opened the worker's pane is the one that dispatched it (the worker-list row names no dispatcher), it holds only while the worker's row is among the 100 rows <code>worker-list</code> returns (past that, the edge reads "Orca" again), and it stays after the dispatch has finished. Craftar runs are linked as the next section says, and subagents come from <code>worktree ps</code>.</p>
 <p>A Craftar run is linked by its handle files. A run's <code>agent-&lt;N&gt;.handle</code> files name its agents' terminals, and its <code>coordinator.handle</code> the coordinator's. A run with no <code>coordinator.handle</code> is led by the tab titled exactly <code>COORDENADOR</code> or <code>COORDINATOR</code> (a status glyph of Claude Code before it does not count) in the worktree where the run's live agents are, and only when nothing speaks against it: there is one such tab and no more in those worktrees, one agent runs in it, no run's file names it, no other live run would take it too, and no run with a live agent there has lost the coordinator its file names. Otherwise the agents stay without a coordinator.</p>
@@ -184,7 +181,6 @@
         </article>
 
         <article class="doc-entry" id="credits">
-          <div class="id">Credits</div>
           <h2>Credits</h2>
           <p>Craftar Graph is based on <a href="https://github.com/purp1le/orca-swarm-graph" rel="noopener">Swarm Graph</a> by purp1le, under the MIT license; see <code>LICENSE</code>.</p>
 <p>What is ported: the Orca CLI runner and its allow list, the tree model, the masking of secrets and addresses, the token counts and cost, the price formatter, the account and limit reading, the Antigravity token counts, the stuck mark (no activity, permission waiting, going in circles), the Today section and its digest (kept on disk, see Storage), the dictionary (i18n.ts, strings.ts), the Canvas, its left dock and its console lines, English only.</p>
