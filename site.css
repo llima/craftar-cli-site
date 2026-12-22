@@ -127,5 +127,31 @@ td code { font-size: 12.5px; color: var(--muted); }
 .doc-entry .id { font-family: var(--mono); font-size: 12px; color: var(--faint); letter-spacing: .08em; margin-bottom: 8px; }
 .doc-entry h2 { font-size: 22px; }
 
+/* the plugins' product pages (/graph/, /initiatives/), <body class="plugin">: the hero, the feature parts, the facts, the install steps */
+.plugin { --accent: var(--steel); }
+.plugin .hero { padding-block: 64px 72px; border-top: 0; text-align: center; }
+.plugin .hero h1 { max-width: 20ch; margin-inline: auto; }
+.plugin .hero .lede { max-width: 64ch; margin: 22px auto 0; }
+.plugin .cta2 { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+.plugin .cta2 .install2 { font-family: var(--mono); font-size: 14px; border: 1px solid var(--seam-2); border-radius: 6px; padding: 10px 14px; color: var(--text); background: var(--plate); text-decoration: none; }
+.plugin .cta2 .install2 .d { color: var(--accent); margin-right: 8px; }
+.plugin .part { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 48px; align-items: start; }
+.plugin .part.flip > figure { order: -1; }
+.plugin .part h2 { font-size: clamp(22px, 2.4vw, 32px); }
+.plugin .part p { color: var(--muted); margin: 16px 0 0; }
+.plugin .part ul { margin: 16px 0 0; padding-left: 20px; color: var(--muted); } .plugin .part li { margin-bottom: 8px; } .plugin .part li b { color: var(--text); font-weight: 500; }
+.plugin .part figure { margin: 0; }
+.plugin .part figure img { display: block; width: 100%; height: auto; border: 1px solid #262626; border-radius: 10px; }
+.plugin .part figcaption { margin-top: 8px; font-size: 13px; color: var(--faint); }
+.plugin .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--seam); border: 1px solid var(--seam); border-radius: 6px; overflow: hidden; margin-top: 28px; }
+.plugin .facts > div { background: var(--plate); padding: 20px 22px; }
+.plugin .facts h3 { font-size: 15px; } .plugin .facts p { font-size: 15px; color: var(--muted); margin: 8px 0 0; }
+.plugin .steps { margin-top: 20px; padding-left: 22px; color: var(--muted); } .plugin .steps li { margin-bottom: 12px; }
+.plugin .steps code, .plugin .part code { color: var(--text); }
+.plugin .cmdl { display: block; margin-top: 8px; font: 14px var(--mono); color: var(--text); background: var(--ink); border: 1px solid var(--seam-2); border-radius: 6px; padding: 10px 14px; overflow-x: auto; white-space: nowrap; }
+.plugin .cmdl .d { color: var(--accent); margin-right: 8px; }
+.plugin .part a { color: var(--steel); }
+@media (max-width: 860px) { .plugin .part, .plugin .facts { grid-template-columns: minmax(0, 1fr); } .plugin .part.flip > figure { order: 0; } }
+
 footer { border-top: 1px solid var(--seam); padding-block: 28px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 13.5px; color: var(--faint); }
 footer a { text-decoration: none; color: var(--muted); } footer a:hover { color: var(--text); }

@@ -35,12 +35,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/site.css">
 <style>
-  .hero { padding-block: 64px 72px; border-top: 0; text-align: center; }
-  .hero h1 { max-width: 20ch; margin-inline: auto; }
-  .hero .lede { max-width: 64ch; margin: 22px auto 0; }
-  .cta2 { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
-  .cta2 .install2 { font-family: var(--mono); font-size: 14px; border: 1px solid var(--seam-2); border-radius: 6px; padding: 10px 14px; color: var(--text); background: var(--plate); text-decoration: none; }
-  .cta2 .install2 .d { color: var(--steel); margin-right: 8px; }
   .credit-line { margin-top: 14px; font-size: 13.5px; color: var(--faint); } .credit-line a { color: var(--steel); }
 
   /* ---- the hero Canvas ---- */
@@ -110,29 +104,13 @@
     .gx-board { padding: 12px; }
   }
 
-  /* ---- the feature parts ---- */
-  .part { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 48px; align-items: start; }
-  .part.flip > figure { order: -1; }
-  .part h2 { font-size: clamp(22px, 2.4vw, 32px); }
-  .part p { color: var(--muted); margin: 16px 0 0; }
-  .part ul { margin: 16px 0 0; padding-left: 20px; color: var(--muted); } .part li { margin-bottom: 8px; } .part li b { color: var(--text); font-weight: 500; }
-  .part figure { margin: 0; }
-  .part figure img { display: block; width: 100%; height: auto; border: 1px solid #262626; border-radius: 10px; }
-  .part figcaption { margin-top: 8px; font-size: 13px; color: var(--faint); }
+  /* ---- the state marks and the credits ---- */
   .marks { display: grid; gap: 8px; margin-top: 16px; padding: 0; list-style: none; }
   .marks li { display: flex; align-items: center; gap: 10px; color: var(--muted); }
-  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--seam); border: 1px solid var(--seam); border-radius: 6px; overflow: hidden; margin-top: 28px; }
-  .facts > div { background: var(--plate); padding: 20px 22px; }
-  .facts h3 { font-size: 15px; } .facts p { font-size: 15px; color: var(--muted); margin: 8px 0 0; }
-  .steps { margin-top: 20px; padding-left: 22px; color: var(--muted); } .steps li { margin-bottom: 12px; }
-  .steps code, .part code { color: var(--text); }
-  .cmdl { display: block; margin-top: 8px; font: 14px var(--mono); color: var(--text); background: var(--ink); border: 1px solid var(--seam-2); border-radius: 6px; padding: 10px 14px; overflow-x: auto; white-space: nowrap; }
-  .cmdl .d { color: var(--steel); margin-right: 8px; }
-  .credit { color: var(--muted); } .credit a, .part a { color: var(--steel); }
-  @media (max-width: 860px) { .part, .facts { grid-template-columns: minmax(0, 1fr); } .part.flip > figure { order: 0; } }
+  .credit { color: var(--muted); } .credit a { color: var(--steel); }
 </style>
 </head>
-<body>
+<body class="plugin">
 
 <div class="wrap">
   <nav aria-label="Primary">
