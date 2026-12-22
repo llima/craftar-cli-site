@@ -1,14 +1,14 @@
 # Craftar
 
-> Craftar is a small suite of open-source tools for people who work with many AI coding agents, at home in Orca: Craftar Sync keeps one harness in step across every workspace and AI coder; Craftar Graph shows your Orca agents as one live graph.
+> Craftar is a small suite of open-source tools for people who work with many AI coding agents, at home in Orca: Craftar Sync keeps one harness in step across every workspace and AI coder; Craftar Graph shows your Orca agents as one live graph; Craftar Initiatives shows an initiative's fronts, demands and backlog, in the order you set.
 
-This file is the plain-text companion of craftar.dev, written for language models and other automated readers: the home (index.html); Craftar Sync's page, documentation and changelog (sync/index.html, sync/docs/index.html, sync/changelog/index.html); and Craftar Graph's page, documentation and changelog (graph/index.html, graph/docs/index.html, graph/changelog/index.html). Same content, no layout; diagrams are described in prose (verbatim from the accessible description of each figure) and the two whose topology carries the argument are also given as Mermaid graphs. The old addresses https://craftar.dev/docs/ and https://craftar.dev/changelog/ forward to Craftar Sync's.
+This file is the plain-text companion of craftar.dev, written for language models and other automated readers: the home (index.html); Craftar Sync's page, documentation and changelog (sync/index.html, sync/docs/index.html, sync/changelog/index.html); Craftar Graph's page, documentation and changelog (graph/index.html, graph/docs/index.html, graph/changelog/index.html); and Craftar Initiatives' page, documentation and changelog (initiatives/index.html, initiatives/docs/index.html, initiatives/changelog/index.html). Same content, no layout; diagrams are described in prose (verbatim from the accessible description of each figure) and the two whose topology carries the argument are also given as Mermaid graphs. The old addresses https://craftar.dev/docs/ and https://craftar.dev/changelog/ forward to Craftar Sync's.
 
 ## The suite (as on https://craftar.dev/)
 
 Tools for agentic development, at home in Orca.
 
-Craftar is a small suite of open-source tools for people who work with many AI coding agents. Each one does one job; both are built in Orca (https://onorca.dev) and work in it.
+Craftar is a small suite of open-source tools for people who work with many AI coding agents. Each one does one job; all three are built in Orca (https://onorca.dev) and work in it.
 
 ### Craftar Sync (https://craftar.dev/sync/)
 
@@ -38,11 +38,24 @@ Or search for Craftar Graph in Orca's plugin store. The command is `orca` on Win
 
 Buttons: See Craftar Graph (https://craftar.dev/graph/), How to install (https://craftar.dev/graph/docs/#install), GitHub (https://github.com/llima/craftar-graph).
 
+### Craftar Initiatives (https://craftar.dev/initiatives/)
+
+See the work, set what comes next.
+
+An Orca plugin that shows the initiative of the worktree you are on: its fronts, demands, plans and backlog. Move an item up the order, or add one to the backlog, without leaving the panel.
+
+Install: `orca-ide plugin install llima/craftar-initiatives`
+
+The command is `orca-ide` on Linux and `orca` elsewhere; it needs Orca 1.4.314 or later.
+
+Buttons: See Craftar Initiatives (https://craftar.dev/initiatives/), How to install (https://craftar.dev/initiatives/docs/#install), GitHub (https://github.com/llima/craftar-initiatives).
+
 ### Built in Orca, for Orca.
 
 We run our agents in Orca (https://onorca.dev), and the suite grows from that work.
 
 - Craftar Graph is an Orca plugin: it reads Orca's agents and terminals and draws them.
+- Craftar Initiatives is an Orca plugin: it reads the initiative folder in your repository and shows it in a panel.
 - Craftar Sync is a CLI and needs no Orca; inside Orca, craftar for Orca brings its updates and your edits to a side panel.
 
 # Craftar Sync (https://craftar.dev/sync/)
