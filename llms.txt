@@ -1142,6 +1142,10 @@ MIT
 
 Every Craftar Initiatives release, newest first, with the pull request it brought, as its GitHub releases (https://github.com/llima/craftar-initiatives/releases) list them.
 
+### 0.3.0 (2026-12-22)
+
+- A wide screen for an initiative, in an editor tab (0.3.0) (https://github.com/llima/craftar-initiatives/pull/5)
+
 ### 0.2.0 (2026-12-22)
 
 - feat(panel): tabs for fronts, priority and backlog, and Craftar Graph's padding (0.2.0) (https://github.com/llima/craftar-initiatives/pull/4)
