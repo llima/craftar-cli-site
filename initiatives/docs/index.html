@@ -39,6 +39,9 @@
   @media (max-width: 960px) { .docs { grid-template-columns: minmax(0, 1fr); } .doc-index ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .doc-entry h3 { font-size: 18px; margin: 26px 0 8px; }
   .doc-entry p { color: var(--muted); margin: 0 0 12px; }
+  .doc-entries { gap: 36px; }
+  .doc-entry h2 { margin-bottom: 10px; }
+  .doc-entry .cmds { margin-bottom: 12px; }
   #docs > .lede { max-width: 68ch; }
   .doc-entry .cmds code { white-space: pre-wrap; }
   .doc-entry code { overflow-wrap: anywhere; }
@@ -79,14 +82,12 @@
       <nav class="doc-index" aria-label="Documentation"><ol><li><a href="#what-it-is">What it is</a></li><li><a href="#install">Install</a></li><li><a href="#capabilities">Capabilities</a></li><li><a href="#panel">The panel</a></li><li><a href="#what-it-reads">What it reads</a></li><li><a href="#what-it-writes">What it writes</a></li><li><a href="#settings">Settings</a></li><li><a href="#license">License</a></li></ol></nav>
       <div class="doc-entries">
         <article class="doc-entry" id="what-it-is">
-          <div class="id">What it is</div>
           <h2>What it is</h2>
           <p>See the initiative of the worktree you are on: its fronts, demands, plans, backlog and priority.</p>
           <p><b>Warning:</b> approving this plugin gives its worker the full rights of a Node process run as you (the <code>trusted-worker</code> profile). It writes exactly two kinds of file, only on your press: a new backlog item (<code>backlog/&lt;id&gt;.md</code>, never overwriting anything) and the initiative's <code>priority.md</code> (replaced only when it did not change since the panel showed it). It may create a missing <code>backlog/</code> folder (one folder, never recursive). It asks for no write capability, so Orca's approval screen does not show these writes. It runs one read only Orca CLI command (<code>worktree ps</code>) to find the folder of the workspace in focus, and one that only changes what Orca shows (<code>plugin open</code> of its own panel).</p>
         </article>
 
         <article class="doc-entry" id="install">
-          <div class="id">Install</div>
           <h2>Install</h2>
           <p>Requires Orca 1.4.314 or later. The CLI is <code>orca-ide</code> on Linux and <code>orca</code> elsewhere. Install from this repository:</p>
           <div class="cmds"><code>orca-ide plugin install llima/craftar-initiatives</code></div>
@@ -94,13 +95,11 @@
         </article>
 
         <article class="doc-entry" id="capabilities">
-          <div class="id">Capabilities</div>
           <h2>Capabilities</h2>
           <ul class="changes"><li><code>workspace:read</code>: which workspace is in focus.</li><li><code>settings:own</code>: its two settings.</li></ul>
         </article>
 
         <article class="doc-entry" id="panel">
-          <div class="id">The panel</div>
           <h2>The panel</h2>
           <p>Three tabs: Fronts, Priority and Backlog.</p>
           <ul class="changes"><li><b>Fronts</b> shows each front with its state, agent, progress, demands and plans. Finished fronts (done or parked) are folded.</li><li><b>Priority</b> shows the order. The move buttons Up, Down and First change it.</li><li><b>Backlog</b> shows the items. New item opens a form to add one.</li></ul>
@@ -109,13 +108,11 @@
         </article>
 
         <article class="doc-entry" id="what-it-reads">
-          <div class="id">What it reads</div>
           <h2>What it reads</h2>
           <p>The initiative folders under <code>docs/initiatives/</code> (read only, links never followed). It also reads <code>.git</code> and <code>&lt;gitdir&gt;/commondir</code> to find the main checkout from a linked worktree, by lstat and at most 256 KiB, never above home and at most 32 levels up.</p>
         </article>
 
         <article class="doc-entry" id="what-it-writes">
-          <div class="id">What it writes</div>
           <h2>What it writes</h2>
           <p>On your press only:</p>
           <ul class="changes"><li>A new backlog item in the initiative's <code>backlog/</code> folder (<code>backlog/&lt;id&gt;.md</code>, exclusive create through a hard link, never overwrites).</li><li>The initiative's <code>priority.md</code> (replaced only when the file did not change since the panel showed it).</li><li>It may create a missing <code>backlog/</code> folder (one folder, never recursive).</li></ul>
@@ -123,13 +120,11 @@
         </article>
 
         <article class="doc-entry" id="settings">
-          <div class="id">Settings</div>
           <h2>Settings</h2>
           <ul class="changes"><li><b>Path to the orca CLI</b>: empty to find it automatically.</li><li><b>Refresh interval (seconds)</b>: how often the panel reads the initiative files again while it is visible (10 to 600, default 20).</li></ul>
         </article>
 
         <article class="doc-entry" id="license">
-          <div class="id">License</div>
           <h2>License</h2>
           <p>MIT</p>
         </article>
