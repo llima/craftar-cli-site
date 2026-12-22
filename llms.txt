@@ -615,7 +615,7 @@ It needs Orca 1.4.312 or later. The command is `orca-ide` on Linux and `orca` on
 
 Craftar Graph is based on Swarm Graph (https://github.com/purp1le/orca-swarm-graph) by purp1le, under the MIT license.
 
-## Documentation (as on https://craftar.dev/graph/docs/, from the README of Craftar Graph 1.1.1, which wins where they differ)
+## Documentation (as on https://craftar.dev/graph/docs/, from the README of Craftar Graph 1.1.2, which wins where they differ)
 
 ### What it is
 
@@ -668,7 +668,7 @@ Tasks shows each agent's progress when it has a `progress N%` mark in its last m
 
 Clicking an agent's card opens its drawer: the header, the conversation the console already read (masked, kept in memory only, tool runs folded, with the time of that read), and, for a terminal agent, a box to reply. Send (or Enter) sends the typed text once to that agent's terminal; nothing is sent on open, close or refresh. A chat's drawer, a bot's chat card included, is read only for now and says so.
 
-The drawer draws each message of the conversation as Markdown: paragraphs, **bold**, *italic*, `code`, fenced code blocks, lists, tables, headings, quotes and rules. A wide table or code block scrolls sideways inside itself. Markup in a message is never read as markup: `<b>` stays the text `<b>`. A link shows its text with its address beside it and cannot be clicked; an image shows its alt text only. What you sent from the drawer stays as you typed it.
+The drawer draws each message of the conversation as Markdown: paragraphs, **bold**, *italic*, `code`, fenced code blocks, lists, tables, headings, quotes and rules. A wide table or code block scrolls sideways inside itself. Past 10,000 table cells in one message, that table and any after it are shown as they were typed. Markup in a message is never read as markup: `<b>` stays the text `<b>`. A link shows its text with its address beside it and cannot be clicked; an image shows its alt text only. What you sent from the drawer stays as you typed it.
 
 When a Claude Code agent in a terminal asks a question with options, its drawer shows it as a form in place of the reply box: one choice, several, or your own words. Choosing sends nothing; Send answer does, as Orca CLI commands describes below. The terminal shows the options of one question at a time, so when an agent asks several at once the form has the options of the first and a box for your own words for each of the others. When the screen is not understood whole, and for every other engine and for chats, the drawer shows the question's text only, to answer in Orca.
 
@@ -786,6 +786,8 @@ The worker's log (`orca plugin logs`) says when history could not be read, when 
 
 ### Status
 
+1.1.2 fixes messages that could hold the Canvas up when a drawer drew them as Markdown: very long runs of spaces, tildes or backticks, and tables one very wide row made huge. Past 10,000 table cells in one message, that table and any after it are now shown as they were typed; a message within that limit is drawn as before. Not yet run in Orca.
+
 1.1.1 reads a long question whose rows hold a dash, an arrow, a bullet or a check mark: when `worktree ps` cut it at 400 characters, the drawer showed only the question's text before. A soft hyphen in such a question now gives no form, since a terminal draws it in no cell. Not yet run in Orca.
 
 1.1.0 makes each Waiting for you card of the side panel's Feed open that agent's terminal in Orca, on a click, Enter or Space, as Open session does in Tasks. A chat's card says to open it from Orca. If the agent or its terminal is gone, the panel says so and reads the list again, and Open session in Tasks now says a refusal too, which it dropped before. Not yet run in Orca.
@@ -830,6 +832,10 @@ What is left out: Swarm Graph's group editor, cards inbox, bot asks, option butt
 Each is a mark of its owner (Anthropic, OpenAI, AWS, Google, GitHub), shown only to identify the engine.
 
 ## Changelog (as on https://craftar.dev/graph/changelog/, every GitHub release, newest first, with the pull requests it lists; v0.7.1 was the first release and gathers everything merged before it; 1.0.0 is the content of 0.9.6)
+
+### 1.1.2 (2026-12-22)
+
+- fix(markdown): long messages no longer hold the Canvas up (1.1.2) (https://github.com/llima/craftar-graph/pull/31)
 
 ### 1.1.1 (2026-12-20)
 
@@ -992,11 +998,11 @@ Every item, in the README → (https://github.com/llima/craftar-initiatives#read
 
 It needs Orca 1.4.314 or later. The command is `orca-ide` on Linux and `orca` elsewhere. The README's Install section → (https://github.com/llima/craftar-initiatives#install)
 
-## Documentation (as on https://craftar.dev/initiatives/docs/, from the README of Craftar Initiatives 0.3.0, which wins where they differ)
+## Documentation (as on https://craftar.dev/initiatives/docs/, from the README of Craftar Initiatives 0.3.1, which wins where they differ)
 
 Craftar Initiatives documentation
 
-Install, the initiative folder, the panel, the screen, and everything the plugin reads and writes. From the README of llima/craftar-initiatives for 0.3.0, which wins where they differ.
+Install, the initiative folder, the panel, the screen, and everything the plugin reads and writes. From the README of llima/craftar-initiatives for 0.3.1, which wins where they differ.
 
 ### What it is
 
@@ -1108,7 +1114,7 @@ What is open and what is typed stay in the page's memory only: a reload clears t
 
 ### The screen
 
-The whole initiative in one editor tab: the fronts as a board, the priority and the backlog beside it (below it in a narrow tab), with the same New item and move buttons as the panel. A press on a title opens that item's text in a drawer; Escape closes it. A link in a text is shown, not followed. With more than one initiative, a list at the top chooses which. When the screen cannot tell which initiative of the workspace in focus the file is, it says so and shows none until you choose.
+The whole initiative in one editor tab: the fronts as a board, the priority and the backlog beside it (below it in a narrow tab), with the same New item and move buttons as the panel. A press on a title opens that item's text in a drawer; Escape closes it. The text is drawn as Markdown; a link in it is shown, not followed, and past 10,000 table cells in one text, that table and any after it are shown as they were typed. With more than one initiative, a list at the top chooses which. When the screen cannot tell which initiative of the workspace in focus the file is, it says so and shows none until you choose.
 
 - **Open it** with Open screen in the panel. Orca opens a plugin's editor only over a file, so the tab is the initiative's own `initiative.md`; the screen never edits it.
 - Orca opens `initiative.md` as Markdown until you open its screen. That window then keeps the screen for that file, and switching the tab to Source brings the text back. After Orca restarts the file opens as Markdown again: press Open screen.
@@ -1141,6 +1147,10 @@ MIT
 ## Changelog (as on https://craftar.dev/initiatives/changelog/, every GitHub release, newest first, with the pull request it lists)
 
 Every Craftar Initiatives release, newest first, with the pull request it brought, as its GitHub releases (https://github.com/llima/craftar-initiatives/releases) list them.
+
+### 0.3.1 (2026-12-22)
+
+- fix(markdown): long texts no longer hold the screen up (0.3.1) (https://github.com/llima/craftar-initiatives/pull/6)
 
 ### 0.3.0 (2026-12-22)
 
