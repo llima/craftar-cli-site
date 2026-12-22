@@ -83,6 +83,7 @@
     <div class="docs">
       <nav class="doc-index" aria-label="Releases">
         <ol>
+          <li><a href="#v1-11-0">1.11.0</a></li>
           <li><a href="#v1-10-1">1.10.1</a></li>
           <li><a href="#v1-10-0">1.10.0</a></li>
           <li><a href="#v1-9-0">1.9.0</a></li>
@@ -100,6 +101,16 @@
       </nav>
 
       <div class="doc-entries">
+        <article class="doc-entry" id="v1-11-0">
+          <div class="id"><time datetime="2026-12-21">Dec 21, 2026</time></div>
+          <h2>1.11.0: Files the Forge's git ignores stay out of a skill</h2>
+          <ul class="changes">
+            <li>With a Forge in a local folder inside a git work tree, a file in a skill's folder that the Forge's git ignores is no longer rendered; <code>sync</code> names it in a warning. <code>SKILL.md</code>, <code>ingredient.yaml</code> and every file of the other ingredient types read as before.</li>
+            <li>The files it wrote before become orphans: <code>sync --check</code> fails until the next <code>sync</code>, which removes them; one edited by hand stays as <code>orphan-drift</code>.</li>
+            <li>Importing a workspace synced by an earlier version leaves such a file out and names it in a warning, so the skill is reused, not turned into a variant.</li>
+          </ul>
+          <a class="doc-back" href="https://github.com/llima/craftar-cli/releases/tag/v1.11.0" rel="noopener">Release v1.11.0 on GitHub →</a>
+        </article>
         <article class="doc-entry" id="v1-10-1">
           <div class="id"><time datetime="2026-11-10">Nov 10, 2026</time></div>
           <h2>1.10.1: The consent question reads yes or no</h2>

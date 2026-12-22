@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <title>Craftar: source of the og images</title>
-<!-- Source of the three og images. Render each .card at 1200×630 (device scale 1) and save it under its id: #og as og.png (the suite, for the home), #og-sync as og-sync.png (Craftar Sync's pages), #og-graph as og-graph.png (Craftar Graph's pages). -->
+<!-- Source of the four og images. Render each .card at 1200×630 (device scale 1) and save it under its id: #og as og.png (the suite, for the home), #og-sync as og-sync.png (Craftar Sync's pages), #og-graph as og-graph.png (Craftar Graph's pages), #og-initiatives as og-initiatives.png (Craftar Initiatives' pages). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=IBM+Plex+Sans:wght@400&display=swap">
 <style>
@@ -30,11 +30,11 @@
   .site { font-family: var(--mono); font-weight: 700; font-size: 26px; color: var(--ember); margin-left: auto; }
   /* the suite card: one chip per tool */
   .tool { font-family: var(--mono); font-weight: 700; font-size: 22px; color: var(--text); background: var(--plate); border: 1px solid var(--seam); border-top: 3px solid var(--ember); border-radius: 6px; padding: 14px 20px; }
-  .tool.g { border-top-color: var(--steel); }
+  .tool.g { border-top-color: var(--steel); } .tool.i { border-top-color: #7BC48A; }
   .tool span { display: block; margin-top: 6px; font-family: var(--body); font-weight: 400; font-size: 18px; color: var(--muted); }
   .tools { display: flex; gap: 16px; }
   #og p { max-width: none; }
-  .pname { color: var(--ember); } .pname.g { color: var(--steel); }
+  .pname { color: var(--ember); } .pname.g { color: var(--steel); } .pname.i { color: #7BC48A; }
   /* the Graph card: the Canvas's state marks (projects/craftar-graph src/canvas/marks.ts) */
   .marks { display: flex; gap: 12px; }
   .mk { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-weight: 500; font-size: 19px; color: var(--muted); background: var(--plate); border: 1px solid var(--seam); border-radius: 4px; padding: 9px 14px; }
@@ -62,6 +62,7 @@
     <div class="tools">
       <div class="tool">Craftar Sync<span>One harness, synced to every workspace</span></div>
       <div class="tool g">Craftar Graph<span>See every agent at work</span></div>
+      <div class="tool i">Craftar Initiatives<span>See the work, set what comes next</span></div>
     </div>
   </div>
 </div>
@@ -109,6 +110,28 @@
       <span class="mk"><i class="d"></i>finished</span>
       <span class="mk"><i class="n"></i>needs you</span>
       <span class="mk"><i class="q"></i>waits for its workers</span>
+    </div>
+  </div>
+</div>
+<div class="card" id="og-initiatives">
+  <div class="brand">
+    <svg viewBox="0 0 26 26" aria-hidden="true">
+      <rect x="2" y="14" width="10" height="10" rx="1.5" fill="#E9915A"/>
+      <rect x="14" y="14" width="10" height="10" rx="1.5" fill="#7FB4D6"/>
+      <rect x="8" y="2" width="10" height="10" rx="1.5" fill="#E7ECF1"/>
+    </svg>
+    <span>Craftar <span class="pname i">Initiatives</span></span>
+    <span class="site">craftar.dev</span>
+  </div>
+  <h1>See the work, set<br>what comes next</h1>
+  <p>An Orca plugin that shows the initiative of the worktree you are on: its fronts, demands, plans, backlog and priority.</p>
+  <div class="foot">
+    <div class="chips">
+      <span class="chip">fronts</span>
+      <span class="chip">demands</span>
+      <span class="chip">plans</span>
+      <span class="chip">priority</span>
+      <span class="chip">backlog</span>
     </div>
   </div>
 </div>

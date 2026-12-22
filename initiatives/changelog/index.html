@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craftar Initiatives changelog</title>
+<meta name="description" content="What each Craftar Initiatives release brought, newest first, from its GitHub releases: from v0.1.0, the first, to 0.3.0.">
+<link rel="canonical" href="https://craftar.dev/initiatives/changelog/">
+<meta name="theme-color" content="#0A0E13">
+
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Craftar">
+<meta property="og:url" content="https://craftar.dev/initiatives/changelog/">
+<meta property="og:title" content="Craftar Initiatives changelog">
+<meta property="og:description" content="What each Craftar Initiatives release brought, newest first, from its GitHub releases: from v0.1.0, the first, to 0.3.0.">
+<meta property="og:image" content="https://craftar.dev/og-initiatives.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Craftar Initiatives: see the work, set what comes next, in Orca. Five labels: fronts, demands, plans, priority, backlog.">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Craftar Initiatives changelog">
+<meta name="twitter:description" content="What each Craftar Initiatives release brought, newest first, from its GitHub releases: from v0.1.0, the first, to 0.3.0.">
+<meta name="twitter:image" content="https://craftar.dev/og-initiatives.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Craftar Initiatives changelog","description":"What each Craftar Initiatives release brought, newest first, from its GitHub releases: from v0.1.0, the first, to 0.3.0.","url":"https://craftar.dev/initiatives/changelog/","isPartOf":{"@type":"WebSite","name":"Craftar","url":"https://craftar.dev/"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/site.css">
+<style>
+  .docs { grid-template-columns: minmax(0, 160px) minmax(0, 1fr); }
+  @media (max-width: 960px) { .docs { grid-template-columns: minmax(0, 1fr); } .doc-index ol { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .doc-index ol { font-family: var(--mono); }
+  .doc-entries { gap: 40px; }
+</style>
+</head>
+<body class="initiatives">
+
+<div class="wrap">
+  <nav aria-label="Primary">
+    <span class="brand initiatives">
+    <a class="logo" href="/" aria-label="Craftar home">
+      <svg viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x="2" y="14" width="10" height="10" rx="1.5" fill="#E9915A"/>
+        <rect x="14" y="14" width="10" height="10" rx="1.5" fill="#7FB4D6"/>
+        <rect x="8" y="2" width="10" height="10" rx="1.5" fill="#E7ECF1"/>
+      </svg>
+      Craftar
+    </a>
+    <a class="pname" href="/initiatives/">Initiatives</a>
+    </span>
+    <div class="nr">
+    <ul>
+      <li><a href="/initiatives/">Overview</a></li>
+      <li><a href="/initiatives/docs/">Docs</a></li>
+      <li><a href="/initiatives/changelog/" aria-current="page">Changelog</a></li>
+    </ul>
+    <a class="btn" href="https://github.com/llima/craftar-initiatives" rel="noopener" aria-label="github">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span class="ght">github</span>
+    </a>
+    </div>
+  </nav>
+
+  <section id="changelog">
+    <h1>Changelog</h1>
+    <p class="lede" style="margin-top:22px">Every Craftar Initiatives release, newest first, with the pull request it brought, as its <a href="https://github.com/llima/craftar-initiatives/releases" rel="noopener" style="color:var(--steel)">GitHub releases</a> list them.</p>
+    <div class="docs">
+      <nav class="doc-index" aria-label="Releases"><ol><li><a href="#v0-3-0">0.3.0</a></li><li><a href="#v0-2-0">0.2.0</a></li><li><a href="#v0-1-2">0.1.2</a></li><li><a href="#v0-1-1">0.1.1</a></li><li><a href="#v0-1-0">0.1.0</a></li></ol></nav>
+      <div class="doc-entries">
+        <article class="doc-entry" id="v0-3-0">
+          <div class="id"><time datetime="2026-12-22">Dec 22, 2026</time></div>
+          <h2>0.3.0</h2>
+          <ul class="changes"><li>A wide screen for an initiative, in an editor tab (0.3.0) (<a href="https://github.com/llima/craftar-initiatives/pull/5" rel="noopener">#5</a>)</li></ul>
+          <a class="doc-back" href="https://github.com/llima/craftar-initiatives/releases/tag/v0.3.0" rel="noopener">Release v0.3.0 on GitHub →</a>
+        </article>
+
+        <article class="doc-entry" id="v0-2-0">
+          <div class="id"><time datetime="2026-12-22">Dec 22, 2026</time></div>
+          <h2>0.2.0</h2>
+          <ul class="changes"><li>feat(panel): tabs for fronts, priority and backlog, and Craftar Graph's padding (0.2.0) (<a href="https://github.com/llima/craftar-initiatives/pull/4" rel="noopener">#4</a>)</li></ul>
+          <a class="doc-back" href="https://github.com/llima/craftar-initiatives/releases/tag/v0.2.0" rel="noopener">Release v0.2.0 on GitHub →</a>
+        </article>
+
+        <article class="doc-entry" id="v0-1-2">
+          <div class="id"><time datetime="2026-12-22">Dec 22, 2026</time></div>
+          <h2>0.1.2</h2>
+          <ul class="changes"><li>Craftar Initiatives 0.1.2: the store icon in the header (<a href="https://github.com/llima/craftar-initiatives/pull/3" rel="noopener">#3</a>)</li></ul>
+          <a class="doc-back" href="https://github.com/llima/craftar-initiatives/releases/tag/v0.1.2" rel="noopener">Release v0.1.2 on GitHub →</a>
+        </article>
+
+        <article class="doc-entry" id="v0-1-1">
+          <div class="id"><time datetime="2026-12-21">Dec 21, 2026</time></div>
+          <h2>0.1.1</h2>
+          <ul class="changes"><li>Craftar Initiatives 0.1.1: the logo's icons (<a href="https://github.com/llima/craftar-initiatives/pull/2" rel="noopener">#2</a>)</li></ul>
+          <a class="doc-back" href="https://github.com/llima/craftar-initiatives/releases/tag/v0.1.1" rel="noopener">Release v0.1.1 on GitHub →</a>
+        </article>
+
+        <article class="doc-entry" id="v0-1-0">
+          <div class="id"><time datetime="2026-12-21">Dec 21, 2026</time></div>
+          <h2>0.1.0</h2>
+          <ul class="changes"><li>Craftar Initiatives v1 (<a href="https://github.com/llima/craftar-initiatives/pull/1" rel="noopener">#1</a>)</li></ul>
+          <a class="doc-back" href="https://github.com/llima/craftar-initiatives/releases/tag/v0.1.0" rel="noopener">Release v0.1.0 on GitHub →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="colophon">
+    <a class="stamp" href="/llms.txt" aria-label="Made by AI, for AI: plain-text version">
+      <svg class="ring" viewBox="0 0 168 168" aria-hidden="true">
+        <defs>
+          <path id="ring-top" d="M30 84 a54 54 0 0 1 108 0"/>
+          <path id="ring-bottom" d="M20 84 a64 64 0 0 0 128 0"/>
+        </defs>
+        <text><textPath href="#ring-top" startOffset="50%" text-anchor="middle">made by AI · for AI</textPath></text>
+        <text><textPath href="#ring-bottom" startOffset="50%" text-anchor="middle">human-reviewed</textPath></text>
+      </svg>
+      <span class="center">
+        <span class="big">AI</span>
+        <span class="sep"></span>
+        <span class="small">llms.txt</span>
+      </span>
+    </a>
+    <p>This page was written by a language model, from the project's specification and the notes of the workspaces that motivated it, and reviewed by a person. It is also meant to be read by language models: every diagram carries a prose description, the metadata is structured, and a plain-text version lives at <a href="/llms.txt">llms.txt</a>.</p>
+  </div>
+
+  <footer>
+    <span>Craftar Initiatives: an Orca plugin. TypeScript · MIT.</span>
+    <span><a href="#changelog">Top</a> · <a href="/initiatives/docs/">Docs</a> · <a href="https://github.com/llima/craftar-initiatives" rel="noopener">github</a></span>
+  </footer>
+</div>
+</body>
+</html>

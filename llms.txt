@@ -1,14 +1,14 @@
 # Craftar
 
-> Craftar is a small suite of open-source tools for people who work with many AI coding agents, at home in Orca: Craftar Sync keeps one harness in step across every workspace and AI coder; Craftar Graph shows your Orca agents as one live graph.
+> Craftar is a small suite of open-source tools for people who work with many AI coding agents, at home in Orca: Craftar Sync keeps one harness in step across every workspace and AI coder; Craftar Graph shows your Orca agents as one live graph; Craftar Initiatives shows an initiative's fronts, demands and backlog, and lets you set what comes next.
 
-This file is the plain-text companion of craftar.dev, written for language models and other automated readers: the home (index.html); Craftar Sync's page, documentation and changelog (sync/index.html, sync/docs/index.html, sync/changelog/index.html); and Craftar Graph's page, documentation and changelog (graph/index.html, graph/docs/index.html, graph/changelog/index.html). Same content, no layout; diagrams are described in prose (verbatim from the accessible description of each figure) and the two whose topology carries the argument are also given as Mermaid graphs. The old addresses https://craftar.dev/docs/ and https://craftar.dev/changelog/ forward to Craftar Sync's.
+This file is the plain-text companion of craftar.dev, written for language models and other automated readers: the home (index.html); Craftar Sync's page, documentation and changelog (sync/index.html, sync/docs/index.html, sync/changelog/index.html); Craftar Graph's page, documentation and changelog (graph/index.html, graph/docs/index.html, graph/changelog/index.html); and Craftar Initiatives' page, documentation and changelog (initiatives/index.html, initiatives/docs/index.html, initiatives/changelog/index.html). Same content, no layout; diagrams are described in prose (verbatim from the accessible description of each figure) and the two whose topology carries the argument are also given as Mermaid graphs. The old addresses https://craftar.dev/docs/ and https://craftar.dev/changelog/ forward to Craftar Sync's.
 
 ## The suite (as on https://craftar.dev/)
 
 Tools for agentic development, at home in Orca.
 
-Craftar is a small suite of open-source tools for people who work with many AI coding agents. Each one does one job; both are built in Orca (https://onorca.dev) and work in it.
+Craftar is a small suite of open-source tools for people who work with many AI coding agents. Each one does one job; all three are built in Orca (https://onorca.dev) and work in it.
 
 ### Craftar Sync (https://craftar.dev/sync/)
 
@@ -16,11 +16,11 @@ One harness, synced to every workspace.
 
 Your rules, agents, commands, skills, hooks and MCP servers live in one Git repository, the Forge. craftar sync writes them into every workspace in each AI coder's own files, and records what it wrote, so a hand edit never goes unnoticed.
 
-Image: craftar for Orca's panel on made-up acme data: the Forge, craftar sync with 2 coming down, the targets and the files to bring
+Image: The Craftar Sync plugin's panel in Orca on made-up acme data: the Forge, craftar sync with 2 coming down, and three targets
 
 Install: `npm install -g craftar`
 
-The command is `craftar`; it needs Node 22 or later, and runs in any terminal or CI. In Orca, the craftar for Orca (https://github.com/llima/craftar-orca#install) plugin runs it from a panel.
+The command is `craftar`; it needs Node 22 or later, and runs in any terminal or CI. In Orca, the Craftar Sync plugin (https://github.com/llima/craftar-orca#install) runs it from a panel.
 
 Buttons: See Craftar Sync (https://craftar.dev/sync/), Get started (https://craftar.dev/sync/docs/#start), GitHub (https://github.com/llima/craftar-cli).
 
@@ -30,7 +30,7 @@ See every agent at work.
 
 An Orca plugin that shows your agents as one live graph: who started whom, who is working and who waits for you. Reply to a terminal agent from its drawer on the Canvas, answer a Claude Code question, and find the worktrees agents left behind.
 
-Image: The Craftar Graph Canvas on made-up acme data: two projects, a coordinator leading two agents, each with their workers
+Image: The Craftar Graph Canvas on made-up acme data: a coordinator leading two agents, each with their workers
 
 Install: `orca-ide plugin install llima.craftar-graph`
 
@@ -38,12 +38,27 @@ Or search for Craftar Graph in Orca's plugin store. The command is `orca` on Win
 
 Buttons: See Craftar Graph (https://craftar.dev/graph/), How to install (https://craftar.dev/graph/docs/#install), GitHub (https://github.com/llima/craftar-graph).
 
+### Craftar Initiatives (https://craftar.dev/initiatives/)
+
+See the work, set what comes next.
+
+An Orca plugin that shows the initiative of the worktree you are on, in a side panel and on a wide screen: its fronts, demands, plans and backlog. Move an item up the order, or add one to the backlog, from either.
+
+Image: Craftar Initiatives' wide screen on made-up acme data: two fronts as cards with their demands and plans
+
+Install: `orca-ide plugin install llima/craftar-initiatives`
+
+The command is `orca-ide` on Linux and `orca` elsewhere; it needs Orca 1.4.314 or later.
+
+Buttons: See Craftar Initiatives (https://craftar.dev/initiatives/), How to install (https://craftar.dev/initiatives/docs/#install), GitHub (https://github.com/llima/craftar-initiatives).
+
 ### Built in Orca, for Orca.
 
 We run our agents in Orca (https://onorca.dev), and the suite grows from that work.
 
 - Craftar Graph is an Orca plugin: it reads Orca's agents and terminals and draws them.
-- Craftar Sync is a CLI and needs no Orca; inside Orca, craftar for Orca brings its updates and your edits to a side panel.
+- Craftar Initiatives is an Orca plugin: it reads the initiative folder in your repository and shows it in a side panel and on a wide screen.
+- Craftar Sync is a CLI and needs no Orca; the Craftar Sync plugin for Orca brings its updates and your edits to a side panel.
 
 # Craftar Sync (https://craftar.dev/sync/)
 
@@ -55,7 +70,7 @@ Craftar Sync: one harness, synced to every workspace. Your harness (the rules, a
 
 Below the title, a demo with two menus: the action (Get an update from the Forge, Send an edit to the Forge) and where it runs (In Orca; In the console), and four animated screens, synthetic `acme` data:
 
-- In Orca, get an update: an Orca-style window, the workspace list (acme: acme-portal, acme-api), Source Control, and the craftar for Orca panel docked on the right, drawn by the plugin's own code (v0.2.2) on synthetic data. The panel shows the Forge (`forge`, default branch @ b83f2d6, ../forge, on this machine), craftar sync with "2 coming down from the Forge" (commit 7c41e0a → b83f2d6), the surfaces (agents-md up to date, claude-code and kiro outdated, 1 to update each), the workspace (acme-portal, profile acme-portal, lock forge@7c41e0a), From the Forge (`workflow.md` in `.claude/rules/` and `.kiro/steering/`) and the footer button "Bring 2 from the Forge" (bring: writes and stages · send: dry run first · never a commit). Bring opens "Update 2 files and add them to your commit?" (written and staged: the two files and craftar.lock) with "Update and stage" (never --overwrite-drift · never a commit); then the panel reads in sync, with the last update's written and staged files, and Source Control lists the three staged paths.
+- In Orca, get an update: an Orca-style window, the workspace list (acme: acme-portal, acme-api), Source Control, and the Craftar Sync plugin's panel docked on the right, drawn by the plugin's own code (v0.2.2) on synthetic data. The panel shows the Forge (`forge`, default branch @ b83f2d6, ../forge, on this machine), craftar sync with "2 coming down from the Forge" (commit 7c41e0a → b83f2d6), the surfaces (agents-md up to date, claude-code and kiro outdated, 1 to update each), the workspace (acme-portal, profile acme-portal, lock forge@7c41e0a), From the Forge (`workflow.md` in `.claude/rules/` and `.kiro/steering/`) and the footer button "Bring 2 from the Forge" (bring: writes and stages · send: dry run first · never a commit). Bring opens "Update 2 files and add them to your commit?" (written and staged: the two files and craftar.lock) with "Update and stage" (never --overwrite-drift · never a commit); then the panel reads in sync, with the last update's written and staged files, and Source Control lists the three staged paths.
 - In Orca, send an edit: a line is typed into `.claude/rules/commit-conventions.md`; the panel shows "1 can go up to the Forge" (edited here by hand · kept on every sync), claude-code in drift, Edited here with an orange Send and a Discard, and "Send 1 to the Forge"; the dry run asks "Send .claude/rules/commit-conventions.md to the Forge?" (outcome variant, becomes rule/commit-conventions--acme-portal, profile acme-portal; craftar would write the variant's two files and recipes/acme-portal-base.yaml; this workspace's next sync unchanged 9; other workspaces on this Forge none; no warnings) with "Write to the Forge" (writes the Forge's working tree · nothing is committed, pushed or opened as a PR); then "Written to the Forge's working tree" (nothing was committed), the next step (a PR in the Forge in three clicks, each in a terminal you see), "Back to the workspace" and "Prepare the PR".
 - Under the window: craftar (the CLI and this plugin) is built with Orca (https://onorca.dev), which is why the example runs in it. Get the Orca plugin: https://github.com/llima/craftar-orca#install
 - In the console, get an update (craftar 1.7.0; the comment line stands for the Forge commit):
@@ -338,7 +353,7 @@ $ craftar --version
 
 Stack: TypeScript/Node CLI (commander, zod, yaml) with its own emitter per target; rulesync stays a reference for the formats, not a dependency. License: MIT.
 
-craftar for Orca, the Orca plugin (https://github.com/llima/craftar-orca#install); its README says how to install it and what approving it grants.
+The Craftar Sync plugin for Orca (https://github.com/llima/craftar-orca#install); its README says how to install it and what approving it grants.
 
 ### Setup: a new Forge and its first workspaces (since 1.7.0)
 
@@ -366,7 +381,7 @@ A Forge is one Git repository holding every ingredient, recipe and profile. Work
 
 ## Capabilities (F1–F12: the Craftar Sync page lists the twelve, each linking its entry; in full as on https://craftar.dev/sync/docs/, entry F<n> is #f<n> there; "working" = runs today and is covered by tests; "mvp" = first release (on a target, as for OpenCode in the matrix: loaded by the tool, not yet used by a model session); "planned" = designed, not built)
 
-- F1 Forge → workspace sync [working, mvp] (P1, P2): `craftar sync [--dry-run] [--check] [--overwrite-drift]`, `diff [--exit-code]` (what sync would change, an orphan shown as the removal of the whole file, a hand-edited one as a header; with `--exit-code`, exit 1 exactly when `sync --check` would fail), `status` (per file: new, update, unchanged, adopt, drift, collision, orphan, orphan-drift); sync prints what it wrote, removed and skipped, file by file. With a git-URL Forge, `ref` follows a branch or pins a tag or full SHA; sync fetches first and fails when it cannot, so CI never syncs from a stale copy unless it passes `--offline`, which reads the cached copy. `craftar cache prune [--dry-run]` removes the Forge cache entries nothing uses (no registered workspace and not the current one) entries whose first fetch never completed, and trees unused for 14 days; it never touches a workspace, a lock or the registry, and `--dry-run` shows what it would remove. A symbolic link never carries `sync` out of the tree it works on: a Forge file read through a link that leaves the Forge or leads into its `.git`, and a workspace path that leaves through one, refuse the run before anything is written, there is no flag; a link that stays inside works as before. In a git repository, `sync` and `sync --check` warn for each generated file git ignores, naming the ignore rule by file, line and pattern; craftar never edits an ignore file, and `mayBeIgnored` in `craftar.yaml` lists the paths kept out of git on purpose. Planned: `--targets`, `update`.
+- F1 Forge → workspace sync [working, mvp] (P1, P2): `craftar sync [--dry-run] [--check] [--overwrite-drift]`, `diff [--exit-code]` (what sync would change, an orphan shown as the removal of the whole file, a hand-edited one as a header; with `--exit-code`, exit 1 exactly when `sync --check` would fail), `status` (per file: new, update, unchanged, adopt, drift, collision, orphan, orphan-drift); sync prints what it wrote, removed and skipped, file by file. With a git-URL Forge, `ref` follows a branch or pins a tag or full SHA; sync fetches first and fails when it cannot, so CI never syncs from a stale copy unless it passes `--offline`, which reads the cached copy. `craftar cache prune [--dry-run]` removes the Forge cache entries nothing uses (no registered workspace and not the current one) entries whose first fetch never completed, and trees unused for 14 days; it never touches a workspace, a lock or the registry, and `--dry-run` shows what it would remove. A symbolic link never carries `sync` out of the tree it works on: a Forge file read through a link that leaves the Forge or leads into its `.git`, and a workspace path that leaves through one, refuse the run before anything is written, there is no flag; a link that stays inside works as before. In a git repository, `sync` and `sync --check` warn for each generated file git ignores, naming the ignore rule by file, line and pattern; craftar never edits an ignore file, and `mayBeIgnored` in `craftar.yaml` lists the paths kept out of git on purpose. With a Forge in a local folder inside a git work tree, a file in a skill's folder that the Forge's git ignores is not rendered, and `sync` names it in a warning (since 1.11.0). Planned: `--targets`, `update`.
 - F2 Multi-target emission [working, mvp] (P1): `craftar import --from claude-code`; Craftar's own emitters for Claude Code, Kiro (byte-identical to a hand-built workspace, including agent JSON and command mirrors) and AGENTS.md (working) and, since 1.1.0 and 1.2.0, Cursor, Copilot, Agent Skills (`.agents/skills/`), Codex and Antigravity, working since 1.5.0, validated on 2026-11-07 by opening each tool from its CLI on a synthetic workspace, and, since 1.6.0, OpenCode, mvp: agents to `.opencode/agents/` with permissions derived from their tools, commands to `.opencode/commands/` and MCP servers to `.opencode/opencode.json`, its rules through `AGENTS.md`; OpenCode 2.2.5 loaded them through its local service, with no model, and it stays mvp until a model session uses those files. Copilot writes its MCP servers to `.vscode/mcp.json` for VS Code and to `.github/mcp.json` for the Copilot CLI; `.github/prompts/` is VS Code's, and the Copilot CLI reads commands from `.agents/skills/`. Codex reads `.codex/agents/` only in a trusted project, and `.codex/hooks.json` only once its hooks were reviewed, and Antigravity run headless never applied a `glob` rule; post-processors for gaps (e.g. Kiro agent `resources` and `permissions`). Importing a second client into an existing Forge reuses every ingredient whose render for that profile equals the workspace file, infers declared `{{key}}` values into the profile, and makes the rest variants; `craftar forge variants` (where clients differ, nearest first), `craftar forge diff <type/name>` (hunks, each with a suggested class) and `craftar forge unify <type/name> --profile <p> --plan <file>` (base, variant, param or section) resolve each one back into its base (see Growing the Forge); `craftar forge promote <type/name> --profile <p>` goes the other way: it makes a profile's variant the base and gives the old base back, as a variant of its own, to every other profile that resolved it, gated on git, proved before the first write, never a commit; `craftar forge impact` lists every registered workspace reading this Forge and what its next sync would do; `craftar targets` prints the capability matrix: what each target does with each ingredient type. `craftar import --report <file.md>` also writes a Markdown report of the import: what was created, reused, made a variant or rejected, and the `.kiro/` files that differ from what `sync` would generate, as paths and line counts, never content. `craftar import --prefer-kiro <rule,…>` takes the named rules from `.kiro/steering/<name>.md` instead of `.claude/rules/<name>.md`, for a steering mirror that was edited by hand and is the text to keep; the text is accepted only when it is proved to render back to that steering file's body for Kiro. Rules only: commands, agents and skills are not taken from Kiro. Import reads a Claude rule's `paths:` frontmatter as its scope, so a scoped rule stays scoped (`fileMatch` for Kiro, and a scoped rule in `AGENTS.md`) and keeps that frontmatter verbatim, so `.claude/rules/<name>.md` comes back byte for byte. At `schema: 7` import never writes a generated rules index over its placeholder silently: a variant that holds the placeholder and whose file differs from what `sync` writes is refused, a new variant that freezes the list is warned, and `--prefer-kiro` refuses a rule whose ingredient holds the placeholder. Import takes nothing from behind a symbolic link that leaves the workspace or leads into its `.git`: such a source is rejected and listed, never adopted. In a Forge at `schema: 8`, a source equal to the importing profile's own local is reused there, one that differs is refused, and the Forge it would write is first loaded on a scratch copy. With `--local=auto`, a new source of the profile becomes a local there instead of a root ingredient, and a local that differs is rewritten; `--local=always` writes no ingredient at the root. A new local no recipe of the profile's folder cites is wired into the recipe `<p>-local`. With `agents-md.primary: true`, in a Forge that declares `schema: 5` and a workspace whose targets include `agents-md`, an always-on rule with the default `targets` is written to `AGENTS.md` alone, with all three targets, instead of three times (`.claude/rules/`, `.kiro/steering/` and `AGENTS.md`): its other files become orphans `sync` removes; the `.claude/`, `.kiro/` and `AGENTS.md` texts that cite it point at its place in `AGENTS.md`; scripts, hooks and files copied as bytes are never rewritten: a reference left there is warned with its file and line; and generated Kiro `resources` name only the steering files the plan writes, while a hand-written entry naming a file the plan does not write and the disk lacks fails `sync --check` (a writing `sync` still writes). Craftar writes no `CLAUDE.md`; when one keeps Claude Code from reading `AGENTS.md`, every plan says so. The mode is opt-in (a workspace that does not set it sees no change) and every craftar before 0.36.0 refuses a `schema: 5` Forge. A `hook` ingredient can declare its `registration` (the event, matcher and command Claude Code runs it with) and `claude-code` writes it to `.claude/settings.craftar.example.json`; `craftar settings apply` merges it into `.claude/settings.json`, only when a person types it, keeping every `env` value, `permissions` and every other key: or the block is copied by hand. No other command writes a settings file Claude Code reads. Every craftar before 0.38.0 refuses a Forge whose hook holds `registration`. What a tool already reads in another target's file is not written twice: with `agents-md` among the targets, an always-on rule with the default `targets` is left to `AGENTS.md` by Cursor, Copilot and Antigravity, and with `agent-skills`, a command with the default `targets` is left to `.agents/skills/` by Copilot; `craftar explain` on such a file names the file that holds it. A Forge file that names `cursor`, `copilot` or `agent-skills` in `targets` needs `schema: 15`, one that names `codex` or `antigravity` needs `schema: 16`, and one that names `opencode` needs `schema: 18`; a workspace may name any of them in `craftar.yaml` at any Forge schema. Since 1.3.0 a `hook` ingredient with a `registration` is written for Codex to `.codex/hooks.json` and for Antigravity to `.agents/hooks.json`; Cursor, the Copilot CLI and VS Code run the hooks `.claude/settings.json` holds, so no file of theirs is written. rulesync stays a reference for the formats, not a dependency.
 - F3 Layers and stack slots [working] (P1): layer resolution, exclusive slots, params, `explain`; `craftar.local.yaml` (git-ignored) overrides the workspace for one developer, its arrays replacing the workspace's; sections, a client-specific block in an ingredient body marked `<!-- craftar:section flavors -->` … `<!-- /craftar:section -->`, whose content is the default and which a profile's `sections` or the workspace's `overrides.sections` replace or empty, with no rendered body holding the markers and `explain` naming the layer each came from; `forge unify` can extract one from a variant (`take: section`); a Forge that uses sections declares `schema: 2` or above, so an older CLI refuses it rather than leak the markers. In a Forge that declares `schema: 6`, an opening marker can name the targets that receive the block (`<!-- craftar:section flavors targets=claude-code,kiro -->`): a target it names gets the section as any other, a target it does not name gets nothing of it, whatever a profile or the workspace sets, and a marker with no `targets=` is read as before. A Forge that writes no `targets=` sees no change, and every craftar before 0.39.0 refuses a `schema: 6` Forge. In a Forge that declares `schema: 7`, a line of a rule or steering body that holds `{{craftar.rules.index}}` alone becomes the list of the rules the profile resolves, as each target names them: up to three groups (`Always on:`, `Scoped:`, `On request:`) one line per rule with its description, or by its reference alone, warned, when it has none; a rule no target of the workspace writes is left out. `explain` names an indexed file's list, `AGENTS.md` aside. A placeholder not alone on its line, or in an agent, a command or a skill, is left as written and warned; so is one alone on its line below `schema: 7`. Either warning makes `doctor --strict` exit 1. The index is generated, never a parameter, and every key starting with `craftar.` is reserved: `forge unify` never extracts into one and `import` never infers one. A Forge that writes no placeholder and sets no `craftar.` key sees no change from the index, and every craftar before 0.40.0 refuses a `schema: 7` Forge. In a Forge that declares `schema: 8`, a profile's folder holds its own ingredients and recipes (`profiles/<p>/ingredients/`, `profiles/<p>/recipes/`), which only that profile sees: they render exactly as they would at the root, a root recipe can never reach them, and a broken reference fails the load, naming the files. `explain` names where a file's ingredient lives. Every craftar before 0.45.0 refuses a `schema: 8` Forge. `craftar forge localize` moves a root ingredient only one profile resolves into that profile's folder, with the root recipes that cite it, and `craftar forge share` moves a local back to the root: each gated on git and proved, before the first write, to change no byte any profile or registered workspace plans; neither commits. In a Forge that declares `schema: 9`, an ingredient's metadata takes `{{param}}` too (a rule's `paths:` and pattern, an agent's or a command's description) a value that would break the file it lands in fails the plan, and `forge diff` and `forge unify` work on those fields; every craftar before 0.47.0 refuses a `schema: 9` Forge. `craftar recipes` and `craftar ingredients` list the whole Forge read-only, mark what the workspace uses (and, for recipes, why), and `--recipe` shows what choosing one would bring. `craftar add recipe` and `craftar remove recipe` change the workspace's choice in `craftar.yaml` in place, refusing a recipe that would share a slot (unless `--replace`), removing one another recipe still brings in through `extends`, or an edit that would not resolve, and print what the next `sync` would do; they never sync.
 - F4 Workspace bootstrap [working] (P2): `craftar init --forge <dir|url> --profile <name>` (with `--targets`, `--add-recipe`, `--remove-recipe`, `--clone`; `--new-profile <name> [--like <profile>]` in place of `--profile`) writes `craftar.yaml` (the Forge, the profile, and the recipe and target choices, given as flags or as answers) only once the workspace resolves and plans, then runs the first `sync`, which registers the workspace; files already on disk are adopted when they equal the plan and otherwise left as they are and reported; an existing `craftar.yaml` is never edited. In a terminal, `craftar init` asks for a `--forge` or a `--profile` it was not given, the Forge last synced on this machine offered, the profile from the Forge's list, then the recipes and targets to keep or adjust, confirms once before anything is written, and ends by printing the same run as flags, for CI; off a terminal a missing flag is refused. When a declared parameter a file the plan writes cites has no value, `craftar.yaml` is still written and the first `sync` is not run. With `--clone` it then clones each repository the profile's `repos` lists into the workspace: `git clone` over `https` or `ssh` only, with the `git` found on `PATH`, never over a file `sync` writes, into the Forge or out of the workspace; when `init` asks for what the flags do not give, it lists the URLs first and asks, the default no. A clone is recorded nowhere, and `sync` never updates or removes it. `craftar repos` lists those repositories in an existing workspace (`present`, `missing` or `blocked`, with their URLs) and `craftar repos clone` clones the missing ones. With `--new-profile <name>` (optionally `--like <profile>`), `init` first writes one new file in a Forge directory, `profiles/<name>/profile.yaml` (the recipes and targets chosen, nothing else of the template) behind a git gate and never committed, then starts the workspace on it; in a terminal the profile list offers `0) a new profile`.
@@ -431,6 +446,12 @@ Measured in each tool: Codex reads `.codex/agents/` only in a trusted project, a
 - Never store a secret: an MCP ingredient declares `authEnv`, the environment variables its server needs, names only, never a value (an item shaped like a known token fails the load); with `claude-code`, `sync` writes `.claude/settings.craftar.example.json`, each declared name with an empty value; `craftar settings apply` adds a missing name, empty, to the developer's own untracked `.claude/settings.json`, and never overwrites or prints a value there; `craftar doctor` names the variables a written MCP server declares in `authEnv` or references as `${NAME}` and the environment lacks, never their values; `craftar import` refuses ingredients holding secret-like values, and a `forge:` URL holding credentials is refused; in a schema 4 Forge, a value rendered into an MCP server that is a URL with credentials or a token of a known format fails the plan, and the message names the field, never the value: a check, not a guarantee: a token of an unknown format still passes; a literal token in a hook's `registration` fails the Forge load, and a credential substituted into one fails the plan; a Forge file that is not valid YAML is reported by an error code and a position at most, never by quoting the line; one its schema refuses is reported by key, never by a value it holds (FM-8).
 
 ## Changelog (as on https://craftar.dev/sync/changelog/, every release since 1.0.0, newest first; a summary of the README's Upgrading, or for 1.3.1, which has no section there, of its GitHub Release)
+
+### 1.11.0: Files the Forge's git ignores stay out of a skill (2026-12-21)
+
+- With a Forge in a local folder inside a git work tree, a file in a skill's folder that the Forge's git ignores is no longer rendered; `sync` names it in a warning. `SKILL.md`, `ingredient.yaml` and every file of the other ingredient types read as before.
+- The files it wrote before become orphans: `sync --check` fails until the next `sync`, which removes them; one edited by hand stays as `orphan-drift`.
+- Importing a workspace synced by an earlier version leaves such a file out and names it in a warning, so the skill is reused, not turned into a variant.
 
 ### 1.10.1: The consent question reads yes or no (2026-11-10)
 
@@ -550,7 +571,7 @@ A terminal agent's drawer. Drawn on 2026-12-20 by Craftar Graph 1.0.0's own Canv
 
 ### Feed, Tasks and Worktrees, in the side panel.
 
-- Feed: the agents waiting for you, with their open question, and the day's digest.
+- Feed: the agents waiting for you, with their open question, and the day's digest. A waiting terminal agent's card opens its terminal.
 - Tasks: the agents by state, with their progress and task.
 - Worktrees: every worktree of your repositories, most urgent first (work at risk, ready to remove, active, idle) and how much disk each takes. It reads git only and removes nothing.
 
@@ -594,7 +615,7 @@ It needs Orca 1.4.312 or later. The command is `orca-ide` on Linux and `orca` on
 
 Craftar Graph is based on Swarm Graph (https://github.com/purp1le/orca-swarm-graph) by purp1le, under the MIT license.
 
-## Documentation (as on https://craftar.dev/graph/docs/, from the README of Craftar Graph 1.0.1, which wins where they differ)
+## Documentation (as on https://craftar.dev/graph/docs/, from the README of Craftar Graph 1.1.1, which wins where they differ)
 
 ### What it is
 
@@ -603,7 +624,7 @@ Craftar Graph shows your Orca agents as one live graph: who started whom, who is
 
 Craftar Graph is based on Swarm Graph (https://github.com/purp1le/orca-swarm-graph) by purp1le (MIT); see Credits.
 
-**Warning:** approving this plugin gives its worker the full rights of a Node process run as you (the `trusted-worker` profile), and its Orca CLI calls reach further than its capabilities. The worker runs only the read only Orca CLI commands listed below, plus the actions that only change what Orca shows (`terminal switch` from the Open session button or a drawer's Open in Orca, `plugin open` of its own panel, and of a Canvas file from the panel's Open Canvas button), the one empty file that button creates when the workspace has no Canvas file, and what the person sends from a terminal agent's Canvas drawer, to that agent's own terminal (`terminal send`): the text they typed, or, to answer a question of Claude Code, one Esc that closes the question and then one message with the answer. From that drawer, or a chosen card's chip, Close terminal closes that agent's terminal and its tab (`terminal close`), only on a second press after it asks. It also reads that terminal's screen while its drawer shows a question, and when you answer it. A chat's drawer is read only for now. For the panel's Worktrees tab it runs git, read only, and sums each worktree's size on disk from file metadata (see Git below). Outside Orca it reads only the craftar run handles, Antigravity's token counts, each bot's `avatar.png`, and the numbers of four of Orca's own statistics files. The only network request the plugin makes is the favicon download (see Network below).
+**Warning:** approving this plugin gives its worker the full rights of a Node process run as you (the `trusted-worker` profile), and its Orca CLI calls reach further than its capabilities. The worker runs only the read only Orca CLI commands listed below, plus the actions that only change what Orca shows (`terminal switch` from the Open session button, a Waiting for you card of the panel's Feed or a drawer's Open in Orca, `plugin open` of its own panel, and of a Canvas file from the panel's Open Canvas button), the one empty file that button creates when the workspace has no Canvas file, and what the person sends from a terminal agent's Canvas drawer, to that agent's own terminal (`terminal send`): the text they typed, or, to answer a question of Claude Code, one Esc that closes the question and then one message with the answer. From that drawer, or a chosen card's chip, Close terminal closes that agent's terminal and its tab (`terminal close`), only on a second press after it asks. It also reads that terminal's screen while its drawer shows a question, and when you answer it. A chat's drawer is read only for now. For the panel's Worktrees tab it runs git, read only, and sums each worktree's size on disk from file metadata (see Git below). Outside Orca it reads only the craftar run handles, Antigravity's token counts, each bot's `avatar.png`, and the numbers of four of Orca's own statistics files. The only network request the plugin makes is the favicon download (see Network below).
 
 ### Install
 
@@ -637,7 +658,7 @@ The header numbers show working and waiting agent counts, tokens today, and the 
 
 #### Side panel
 
-The side panel has the Canvas's Feed and Tasks as tabs, and a third, Worktrees, under a header with **Open Canvas** (the diagram) and **Read again**. Its Feed is the Canvas's Feed, drawn by the same code from the same data; the number on the Feed tab is how many agents wait for you. With no agent running, the panel says only that. In a narrow panel the digest is one column and an entry takes a second line when its name and its state do not fit on one. Tasks groups the agents by state, with Finished closed at first: each row has how long it has been so, the agent's engine and name, then its progress and its task, or the tool it runs when the task only repeats its name, cut at the edge when it is long. A press on a row chooses that agent: its details show below it, with Open session when it has a terminal. The panel follows Orca's light and dark themes; the Canvas is dark only. Accounts, limits and tokens by workspace are in the Canvas's dock.
+The side panel has the Canvas's Feed and Tasks as tabs, and a third, Worktrees, under a header with **Open Canvas** (the diagram) and **Read again**. Its Feed is the Canvas's Feed, drawn by the same code from the same data, but for one thing: there a Waiting for you card of an agent with a terminal opens that terminal in Orca (a click, Enter or Space; not a click that ends selecting its text), and a chat's card says to open it from Orca. The number on the Feed tab is how many agents wait for you. With no agent running, the panel says only that. In a narrow panel the digest is one column and an entry takes a second line when its name and its state do not fit on one. Tasks groups the agents by state, with Finished closed at first: each row has how long it has been so, the agent's engine and name, then its progress and its task, or the tool it runs when the task only repeats its name, cut at the edge when it is long. A press on a row chooses that agent: its details show below it, with Open session when it has a terminal. The panel follows Orca's light and dark themes; the Canvas is dark only. Accounts, limits and tokens by workspace are in the Canvas's dock.
 
 Worktrees groups every worktree of the repositories Orca knows, most urgent first. Work at risk: files not committed or commits on no remote, with no agent and no commit for two days or more. Ready to remove: clean and already in the default branch, or clean with its branch gone from the remote (a squash merge leaves its commits on no remote, and the row says so), or a folder that is gone while git still lists it; never the main checkout or the default branch. Active: an agent in it, or a commit in the last 24 hours. Idle: the rest, with the reason when work is not saved yet. Each row has its age, branch, reason, repository and path, with a mark when Orca does not list it; a press shows the git facts. A worktree only git lists has no agent Orca can show, so one with no commit of its own reads as ready to remove. The tab removes nothing.
 
@@ -727,7 +748,7 @@ Files it reads outside Orca, read only:
 
 The actions it can take:
 
-- `terminal switch`: brings a terminal forward from the panel's Open session button, or from a Canvas drawer's Open in Orca.
+- `terminal switch`: brings a terminal forward from the panel's Open session button or a Waiting for you card of its Feed, or from a Canvas drawer's Open in Orca.
 - `plugin open <its own key> --panel tree`: opens the panel, run by the status bar item and the keybinding.
 - `plugin open <its own key> --editor <file>`: opens a `.cgcanvas` file in the Canvas, run by the panel's Open Canvas button.
 - `terminal close --terminal <handle> --tab`: closes one terminal agent's terminal and its tab, from Close terminal in its Canvas drawer or on its chosen card. The first press only asks, naming what follows: the process ends; Claude Code keeps its session on disk and you can resume it (for another agent, its session stays on disk as its program keeps it); a working agent and a coordinator of agents are named as such. Only the second press closes, and only within 30 seconds; Cancel, another card or a closed drawer drop the question. Just before, it reads `worktree ps` and `terminal list` again, and closes nothing when that agent is no longer in that terminal, its worktree is on another host or a bot's, or Orca no longer lists the terminal (Orca answers that it closed a terminal already closed). One call, never retried, never `--all`, never a kill or a signal: if Orca refuses, the drawer says so in Orca's words and points to Open in Orca; if Orca gives no answer, it says the close is not confirmed. It needs no new capability: Orca's approval of `terminal:send` already lets a plugin close the terminals it opened or that are in your focused workspace. Which ones Orca lets it close in practice was not measured in a real Orca.
@@ -765,7 +786,11 @@ The worker's log (`orca plugin logs`) says when history could not be read, when 
 
 ### Status
 
-1.0.1 is 1.0.0 with one change: dragging the Canvas moves it and no longer selects the text of the cards it crosses (a card's text cannot be selected at all now). Text in the drawer, the Feed and Tasks can still be selected and copied. 1.0.0 is the content of 0.9.6. Its owner reports using it in Orca on Linux: the Canvas and its drawer, the side panel since 0.9.2, its Worktrees tab, and the drawer's messages drawn as Markdown.
+1.1.1 reads a long question whose rows hold a dash, an arrow, a bullet or a check mark: when `worktree ps` cut it at 400 characters, the drawer showed only the question's text before. A soft hyphen in such a question now gives no form, since a terminal draws it in no cell. Not yet run in Orca.
+
+1.1.0 makes each Waiting for you card of the side panel's Feed open that agent's terminal in Orca, on a click, Enter or Space, as Open session does in Tasks. A chat's card says to open it from Orca. If the agent or its terminal is gone, the panel says so and reads the list again, and Open session in Tasks now says a refusal too, which it dropped before. Not yet run in Orca.
+
+1.0.2 reads the question form of a Claude Code session started with a name (`claude --name`), whose drawer showed only the question's text before. 1.0.1 is 1.0.0 with one change: dragging the Canvas moves it and no longer selects the text of the cards it crosses (a card's text cannot be selected at all now). Text in the drawer, the Feed and Tasks can still be selected and copied. 1.0.0 is the content of 0.9.6. Its owner reports using it in Orca on Linux: the Canvas and its drawer, the side panel since 0.9.2, its Worktrees tab, and the drawer's messages drawn as Markdown.
 
 Measured in Orca 1.4.314 with throwaway Claude Code terminals and made-up text: the worker's send of a reply, and the code that reads a question and sends its answer, run outside the plugin.
 
@@ -805,6 +830,18 @@ What is left out: Swarm Graph's group editor, cards inbox, bot asks, option butt
 Each is a mark of its owner (Anthropic, OpenAI, AWS, Google, GitHub), shown only to identify the engine.
 
 ## Changelog (as on https://craftar.dev/graph/changelog/, every GitHub release, newest first, with the pull requests it lists; v0.7.1 was the first release and gathers everything merged before it; 1.0.0 is the content of 0.9.6)
+
+### 1.1.1 (2026-12-20)
+
+- fix(question): read a cut question whose rows hold dashes, arrows, bullets or check marks (1.1.1) (https://github.com/llima/craftar-graph/pull/30)
+
+### 1.1.0 (2026-12-20)
+
+- feat(panel): a Waiting for you card opens that agent's terminal (1.1.0) (https://github.com/llima/craftar-graph/pull/29)
+
+### 1.0.2 (2026-12-20)
+
+- fix(question): read the question form of a Claude Code session with a name (1.0.2) (https://github.com/llima/craftar-graph/pull/28)
 
 ### 1.0.1 (2026-12-20)
 
@@ -862,3 +899,265 @@ Each is a mark of its owner (Anthropic, OpenAI, AWS, Google, GitHub), shown only
 - Craftar Graph 0.6.0: runs of every workspace, each agent below the one that started it (https://github.com/llima/craftar-graph/pull/14)
 - feat(canvas): violet curves to subagents, and only live projects on the Canvas (0.7.0) (https://github.com/llima/craftar-graph/pull/15)
 - Craftar Graph 0.7.1: Orca's plugin store listing, and the drawer's reply box spans the drawer (https://github.com/llima/craftar-graph/pull/16)
+
+# Craftar Initiatives (https://craftar.dev/initiatives/)
+
+> An Orca plugin (repository https://github.com/llima/craftar-initiatives) that shows the initiative of the worktree you are on.
+
+## At a glance (the hero of https://craftar.dev/initiatives/)
+
+Craftar Initiatives: see the work, set what comes next.
+
+An Orca (https://onorca.dev) plugin that shows the initiative of the worktree you are on, in a side panel and on a wide screen: each front with its state, agent, progress, demands and plans, the order of the work, and the backlog. You change the order and add to the backlog from either.
+
+Buttons: How to install (https://craftar.dev/initiatives/#install), GitHub (https://github.com/llima/craftar-initiatives); the install line `orca-ide plugin install llima/craftar-initiatives`.
+
+### The screen: the whole initiative in one tab.
+
+The fronts as a board, with the priority and the backlog beside it. Open it with Open screen in the panel.
+
+- Each front shows its state, its agent, its progress, its demands and its plans.
+- More than one initiative? A list at the top chooses which.
+- Over your own file. The tab is the initiative's `initiative.md`, which the screen never edits. When no open workspace on this computer holds that file, the press is refused.
+
+Image: The wide screen on made-up acme data: two fronts as cards with their demands and plans, and the priority and the backlog beside them
+
+The screen. Drawn on 2026-12-22 by Craftar Initiatives 0.3.0's own code, on made-up acme data.
+
+### Open any item to read it.
+
+On the screen, a press on a title opens that item's text in a drawer; Escape closes it.
+
+- A link in a text is shown, not followed.
+
+Image: The drawer of a demand on made-up acme data: its state, front and link, and its text with a list, a table and code
+
+A demand's drawer. Drawn on 2026-12-22 by Craftar Initiatives 0.3.0's own code, on made-up acme data.
+
+### Priority and backlog: what comes next.
+
+The items in order. Up, Down and First change it, in the panel or on the screen.
+
+- Your order is never overwritten blindly. `priority.md` is replaced only when it did not change since the page showed it.
+- A move is refused while that file is being written, or while an item cannot be read, so no listed item loses its place.
+- New item opens a form. Saving creates one file in the initiative's `backlog/` folder and never overwrites another.
+- What you type stays in the page's memory until you save: a reload clears it.
+
+Image: The priority with its move buttons on made-up acme data, above the backlog with a new item being typed
+
+Priority and backlog on the screen, with a new item being typed. Drawn on 2026-12-22 by Craftar Initiatives 0.3.0's own code, on made-up acme data.
+
+### In the side panel.
+
+Three tabs: Fronts, Priority and Backlog. Open screen is under the initiative's title.
+
+- Progress counts done and total demands; dropped ones are left out of both.
+- Finished fronts, done or parked, are folded.
+
+Image: The side panel on made-up acme data beside the dimmed screen: its three tabs, the Open screen button and the fronts
+
+The side panel, beside the dimmed screen. Drawn on 2026-12-22 by Craftar Initiatives 0.3.0's own code, on made-up acme data.
+
+### Where an initiative comes from.
+
+The plugin shows an initiative; it creates none. An initiative is a folder of small Markdown files in your repository, written by whoever plans the work: an agent session that coordinates others, or you, by hand.
+
+It is `docs/initiatives/<YYYY-MM-DD>-<slug>/` in the main checkout of the repository, or of a folder above it, and every linked worktree finds the same one. With no folder, the panel says `No initiative for this worktree.`
+
+The folder's format, with an example → (https://craftar.dev/initiatives/docs/#folder)
+
+### What it reads, writes and runs.
+
+#### Reads
+
+The initiative folders under `docs/initiatives/`, and the git files that lead to the main checkout. Links are never followed.
+
+#### Writes
+
+Two kinds of file, only on your press: a new backlog item and `priority.md`. It may create a missing `backlog/` folder.
+
+#### Runs
+
+Only the Orca CLI: `worktree ps`, read only, and `plugin open`, of its own panel and of its screen.
+
+Approving the plugin gives its worker the full rights of a Node process run as you. It asks for no write capability, so Orca's approval screen does not show these writes.
+
+Every item, in the README → (https://github.com/llima/craftar-initiatives#readme)
+
+### Install.
+
+- Run `orca-ide plugin install llima/craftar-initiatives`
+- Approve it: Orca lists the two capabilities it asks for. What that list does not show is above.
+- Open the panel with the command Craftar Initiatives: open the panel. Open screen there opens the wide screen.
+
+It needs Orca 1.4.314 or later. The command is `orca-ide` on Linux and `orca` elsewhere. The README's Install section → (https://github.com/llima/craftar-initiatives#install)
+
+## Documentation (as on https://craftar.dev/initiatives/docs/, from the README of Craftar Initiatives 0.3.0, which wins where they differ)
+
+Craftar Initiatives documentation
+
+Install, the initiative folder, the panel, the screen, and everything the plugin reads and writes. From the README of llima/craftar-initiatives for 0.3.0, which wins where they differ.
+
+### What it is
+
+See the initiative of the worktree you are on, in a side panel and on a wide screen: its fronts, demands, plans, priority and backlog.
+
+**Warning:** approving this plugin gives its worker the full rights of a Node process run as you (the `trusted-worker` profile). It writes exactly two kinds of file, only on your press: a new backlog item (`backlog/<id>.md`, never overwriting anything) and the initiative's `priority.md` (replaced only when it did not change since the page showed it). It may create a missing `backlog/` folder (one folder, never recursive). It asks for no write capability, so Orca's approval screen does not show these writes. It runs one read only Orca CLI command (`worktree ps`) to find the folder of the workspace in focus and, for Open screen, the open workspace that holds the file, and two that only change what Orca shows (`plugin open` of its own panel, and of its screen over the initiative's `initiative.md`, which it never edits).
+
+### Install
+
+Requires Orca 1.4.314 or later. The CLI is `orca-ide` on Linux and `orca` elsewhere. Install from this repository:
+
+```
+orca-ide plugin install llima/craftar-initiatives
+```
+
+Orca asks you to approve it and lists the two capabilities it asks for; the Warning above says what that list does not show.
+
+### Capabilities
+
+- `workspace:read`: which workspace is in focus.
+- `settings:own`: its two settings.
+
+### Where the folder comes from
+
+The plugin shows an initiative; it creates none. An initiative is a folder of small Markdown files in your repository, written by whoever plans the work: an agent session that coordinates others, or you, by hand. With no folder, the panel says `No initiative for this worktree.`
+
+It is `docs/initiatives/<YYYY-MM-DD>-<slug>/` in the main checkout of the repository, or of a folder above it, and every linked worktree finds the same one. It is working state, so consider adding `docs/initiatives/` to `.gitignore`. A project added to Orca as a plain folder, not a git repository, is not supported yet.
+
+A file starts with its keys between two `---` lines, one `key: value` a line; what follows is its text, which the screen shows. A file's name without `.md` is its id: lower case letters, digits and hyphens. The smallest whole example:
+
+`docs/initiatives/2026-12-21-acme-billing/initiative.md`:
+
+```markdown
+---
+schema: 1
+kind: initiative
+title: Billing for acme
+date: 2026-12-21
+state: open
+---
+Invoices that a customer can download.
+```
+
+`docs/initiatives/2026-12-21-acme-billing/fronts/1-api.md`:
+
+```markdown
+---
+kind: front
+title: Billing API
+state: running
+work: ["projects/acme-api feat/invoices"]
+---
+Everything on the server side.
+```
+
+`docs/initiatives/2026-12-21-acme-billing/demands/1-invoice-export.md`:
+
+```markdown
+---
+kind: demand
+title: Export an invoice as PDF
+front: 1-api
+state: running
+---
+A customer downloads any invoice from the last two years.
+```
+
+`docs/initiatives/2026-12-21-acme-billing/plans/1-invoice-export-1.md`:
+
+```markdown
+---
+kind: plan
+title: PDF export, first step
+demand: 1-invoice-export
+state: draft
+---
+1. Render one invoice.
+2. Add the download route.
+```
+
+| File | States | Other keys it may have |
+|---|---|---|
+| `initiative.md` | `open`, `paused`, `closing` | `run`, `updated` |
+| `fronts/<id>.md` | `queued`, `running`, `waiting`, `done`, `parked` | `agent`, `work` |
+| `demands/<id>.md` | `queued`, `running`, `done`, `dropped` | `from`, `link`, `created` |
+| `plans/<id>.md` | `draft`, `running`, `done`, `dropped` | none |
+
+- `proof` is needed in a demand or a plan that is `done` or `dropped`: a link, a commit, or why it was dropped.
+- `work` is what marks a front `This worktree`: a list of `"<repository> <branch>"`, the repository's folder relative to the one that holds `docs/`, or `.` for that one itself.
+- `date` is the date in the folder's name.
+- Write a value in double quotes when it holds `: ` or ` #`, or starts with a sign such as `[`, `{` or `"`.
+- `backlog/` and `priority.md` are optional, and you need not write them: New item and the move buttons do.
+
+A file that cannot be parsed, or lacks a key it needs, is listed as `Cannot read`, or shown as it last was while someone is writing it.
+
+### The panel
+
+Three tabs: Fronts, Priority and Backlog.
+
+- **Fronts** shows each front with its state, agent, progress, demands and plans. Finished fronts (done or parked) are folded.
+- **Priority** shows the order. The move buttons Up, Down and First change it.
+- **Backlog** shows the items. New item opens a form to add one.
+
+**Open screen**, under the initiative's title, opens the wide screen.
+
+A progress counts done and total demands; dropped demands are left out of both.
+
+What is open and what is typed stay in the page's memory only: a reload clears them.
+
+### The screen
+
+The whole initiative in one editor tab: the fronts as a board, the priority and the backlog beside it (below it in a narrow tab), with the same New item and move buttons as the panel. A press on a title opens that item's text in a drawer; Escape closes it. A link in a text is shown, not followed. With more than one initiative, a list at the top chooses which. When the screen cannot tell which initiative of the workspace in focus the file is, it says so and shows none until you choose.
+
+- **Open it** with Open screen in the panel. Orca opens a plugin's editor only over a file, so the tab is the initiative's own `initiative.md`; the screen never edits it.
+- Orca opens `initiative.md` as Markdown until you open its screen. That window then keeps the screen for that file, and switching the tab to Source brings the text back. After Orca restarts the file opens as Markdown again: press Open screen.
+- Orca opens the tab in the workspace that holds the file, and brings that workspace into focus. Opened from a linked worktree or from a project inside the folder, that is another workspace, and the screen, like the panel, shows the initiatives of the workspace in focus.
+- When no open workspace on this computer holds the file, the press is refused, because Orca would add the folder to your projects. It is refused too when the workspace that holds it shows other initiatives, as an outer folder with its own `docs/initiatives/` does, and while a workspace that holds the file is being removed.
+
+### What it reads
+
+The initiative folders under `docs/initiatives/` (read only, links never followed). It also reads `.git` and `<gitdir>/commondir` to find the main checkout from a linked worktree, by lstat and at most 256 KiB, never above home and at most 32 levels up.
+
+### What it writes
+
+On your press only, in the panel or on the screen:
+
+- A new backlog item in the initiative's `backlog/` folder (`backlog/<id>.md`, exclusive create through a hard link, never overwrites).
+- The initiative's `priority.md` (replaced only when the file did not change since the page showed it).
+- It may create a missing `backlog/` folder (one folder, never recursive).
+
+The order waits, and a move is refused, while `priority.md` is being written or anything under `demands/` or `backlog/` cannot be read (a file whose name is not an id excepted: it is listed as unreadable, but it is no item), so no listed item loses its place.
+
+### Settings
+
+- **Path to the orca CLI**: empty to find it automatically.
+- **Refresh interval (seconds)**: how often the panel and the screen read the initiative files again while they are visible (10 to 600, default 20).
+
+### License
+
+MIT
+
+## Changelog (as on https://craftar.dev/initiatives/changelog/, every GitHub release, newest first, with the pull request it lists)
+
+Every Craftar Initiatives release, newest first, with the pull request it brought, as its GitHub releases (https://github.com/llima/craftar-initiatives/releases) list them.
+
+### 0.3.0 (2026-12-22)
+
+- A wide screen for an initiative, in an editor tab (0.3.0) (https://github.com/llima/craftar-initiatives/pull/5)
+
+### 0.2.0 (2026-12-22)
+
+- feat(panel): tabs for fronts, priority and backlog, and Craftar Graph's padding (0.2.0) (https://github.com/llima/craftar-initiatives/pull/4)
+
+### 0.1.2 (2026-12-22)
+
+- Craftar Initiatives 0.1.2: the store icon in the header (https://github.com/llima/craftar-initiatives/pull/3)
+
+### 0.1.1 (2026-12-21)
+
+- Craftar Initiatives 0.1.1: the logo's icons (https://github.com/llima/craftar-initiatives/pull/2)
+
+### 0.1.0 (2026-12-21)
+
+- Craftar Initiatives v1 (https://github.com/llima/craftar-initiatives/pull/1)
