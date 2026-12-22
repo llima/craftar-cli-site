@@ -16,7 +16,7 @@ One harness, synced to every workspace.
 
 Your rules, agents, commands, skills, hooks and MCP servers live in one Git repository, the Forge. craftar sync writes them into every workspace in each AI coder's own files, and records what it wrote, so a hand edit never goes unnoticed.
 
-Image: The Craftar Sync plugin's panel in Orca on made-up acme data: the Forge, and craftar sync with 2 coming down
+Image: The Craftar Sync plugin's panel in Orca on made-up acme data: the Forge, craftar sync with 2 coming down, and three targets
 
 Install: `npm install -g craftar`
 

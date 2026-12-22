@@ -43,9 +43,9 @@
   .rows .part { padding-block: 72px; border-top: 1px solid var(--seam); align-items: center; }
   .rows .part:first-child { border-top: 0; padding-top: 24px; }
   .rows .part h2 a { text-decoration: none; color: var(--text); }
-  .rows .part p { font-size: 16.5px; margin-top: 14px; }
+  .rows .part p { font-size: 16.5px; }
   .rows .part .tag { font-size: 19px; font-weight: 500; color: var(--text); margin-top: 10px; }
-  .rows .part .cmd { font: 13px/1.6 var(--mono); border: 1px solid var(--seam-2); border-radius: 6px; padding: 10px 14px; overflow-wrap: anywhere; margin-top: 22px; }
+  .rows .part .cmd { font: 13px/1.6 var(--mono); border: 1px solid var(--seam-2); border-radius: 6px; padding: 10px 14px; background: var(--ink); overflow-wrap: anywhere; margin-top: 22px; }
   .rows .part .cmd .d { color: var(--accent); margin-right: 8px; }
   .rows .part .os { font-size: 14px; color: var(--faint); margin-top: 10px; } .rows .part .os code { color: var(--muted); }
   .rows .part .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
@@ -53,7 +53,7 @@
   /* each capture is framed by CSS on the part that reads at this size; the file is the whole one */
   .rows .part .shot { aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--seam-2); border-top: 3px solid var(--accent); border-radius: 10px; }
   .rows .part .shot img { width: var(--z); max-width: none; margin: var(--t, 0) 0 0 var(--l, 0); border: 0; border-radius: 0; }
-  .p-s .shot { --z: 280.4%; --l: -180.4%; --t: -9.6%; } .p-g .shot { --z: 231%; --l: -88%; --t: -19%; } .p-i .shot { --z: 162%; }
+  .p-s .shot { --z: 200%; --l: -100%; } .p-g .shot { --z: 231%; --l: -88%; --t: -19%; } .p-i .shot { --z: 162%; }
   .orca { border-top: 1px solid var(--seam); padding-block: 64px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 48px; align-items: start; }
   .orca h2 { font-size: clamp(22px, 2.4vw, 30px); }
   .orca p { color: var(--muted); margin: 0 0 14px; }
@@ -102,7 +102,7 @@
       <p class="os">The command is <code>craftar</code>; it needs Node 22 or later, and runs in any terminal or CI. In Orca, the <a href="https://github.com/llima/craftar-orca#install" rel="noopener" style="color:var(--steel)">Craftar Sync plugin</a> runs it from a panel.</p>
       <div class="row"><a class="btn primary" href="/sync/">See Craftar Sync</a><a class="btn" href="/sync/docs/#start">Get started</a><a class="btn" href="https://github.com/llima/craftar-cli" rel="noopener">GitHub</a></div>
       </div>
-      <figure class="shot"><img src="/sync/orca-panel.png" width="2240" height="1320" alt="The Craftar Sync plugin's panel in Orca on made-up acme data: the Forge, and craftar sync with 2 coming down" loading="lazy"></figure>
+      <figure class="shot"><img src="/sync/orca-panel.png" width="2240" height="1320" alt="The Craftar Sync plugin's panel in Orca on made-up acme data: the Forge, craftar sync with 2 coming down, and three targets" loading="lazy"></figure>
     </article>
     <article class="part p-g flip" id="graph">
       <div>
