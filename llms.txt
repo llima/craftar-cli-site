@@ -44,7 +44,7 @@ See the work, set what comes next.
 
 An Orca plugin that shows the initiative of the worktree you are on, in a side panel and on a wide screen: its fronts, demands, plans and backlog. Move an item up the order, or add one to the backlog, from either.
 
-Image: Craftar Initiatives' wide screen on made-up acme data: two fronts as cards with their demands and plans
+Image: Craftar Initiatives' wide screen on made-up acme data: six fronts as cards with their demands and plans
 
 Install: `orca-ide plugin install llima/craftar-initiatives`
 
@@ -926,9 +926,9 @@ The fronts as a board, with the priority and the backlog beside it. Open it with
 - More than one initiative? A list at the top chooses which.
 - Over your own file. The tab is the initiative's `initiative.md`, which the screen never edits. When no open workspace on this computer holds that file, the press is refused.
 
-Image: The wide screen on made-up acme data: two fronts as cards with their demands and plans, and the priority and the backlog beside them
+Image: The wide screen on made-up acme data: six fronts as cards with their demands and plans, and the priority and the backlog beside them
 
-The screen. Drawn on 2026-12-22 by Craftar Initiatives 0.3.0's own code, on made-up acme data.
+The screen. Drawn on 2026-12-22 by Craftar Initiatives 0.3.1's own code, on made-up acme data.
 
 ### Open any item to read it.
 
@@ -938,7 +938,7 @@ On the screen, a press on a title opens that item's text in a drawer; Escape clo
 
 Image: The drawer of a demand on made-up acme data: its state, front and link, and its text with a list, a table and code
 
-A demand's drawer. Drawn on 2026-12-22 by Craftar Initiatives 0.3.0's own code, on made-up acme data.
+A demand's drawer. Drawn on 2026-12-22 by Craftar Initiatives 0.3.1's own code, on made-up acme data.
 
 ### Priority and backlog: what comes next.
 
@@ -951,7 +951,7 @@ The items in order. Up, Down and First change it, in the panel or on the screen.
 
 Image: The priority with its move buttons on made-up acme data, above the backlog with a new item being typed
 
-Priority and backlog on the screen, with a new item being typed. Drawn on 2026-12-22 by Craftar Initiatives 0.3.0's own code, on made-up acme data.
+Priority and backlog on the screen, with a new item being typed. Drawn on 2026-12-22 by Craftar Initiatives 0.3.1's own code, on made-up acme data.
 
 ### In the side panel.
 
@@ -962,7 +962,7 @@ Three tabs: Fronts, Priority and Backlog. Open screen is under the initiative's 
 
 Image: The side panel on made-up acme data beside the dimmed screen: its three tabs, the Open screen button and the fronts
 
-The side panel, beside the dimmed screen. Drawn on 2026-12-22 by Craftar Initiatives 0.3.0's own code, on made-up acme data.
+The side panel, beside the dimmed screen. Drawn on 2026-12-22 by Craftar Initiatives 0.3.1's own code, on made-up acme data.
 
 ### Where an initiative comes from.
 
@@ -998,11 +998,11 @@ Every item, in the README → (https://github.com/llima/craftar-initiatives#read
 
 It needs Orca 1.4.314 or later. The command is `orca-ide` on Linux and `orca` elsewhere. The README's Install section → (https://github.com/llima/craftar-initiatives#install)
 
-## Documentation (as on https://craftar.dev/initiatives/docs/, from the README of Craftar Initiatives 0.3.1, which wins where they differ)
+## Documentation (as on https://craftar.dev/initiatives/docs/, from the README of Craftar Initiatives 0.3.2, which wins where they differ)
 
 Craftar Initiatives documentation
 
-Install, the initiative folder, the panel, the screen, and everything the plugin reads and writes. From the README of llima/craftar-initiatives for 0.3.1, which wins where they differ.
+Install, the initiative folder, the panel, the screen, and everything the plugin reads and writes. From the README of llima/craftar-initiatives for 0.3.2, which wins where they differ.
 
 ### What it is
 
@@ -1147,6 +1147,10 @@ MIT
 ## Changelog (as on https://craftar.dev/initiatives/changelog/, every GitHub release, newest first, with the pull request it lists)
 
 Every Craftar Initiatives release, newest first, with the pull request it brought, as its GitHub releases (https://github.com/llima/craftar-initiatives/releases) list them.
+
+### 0.3.2 (2026-12-22)
+
+- Store images: a cover and four redrawn screenshots (0.3.2) (https://github.com/llima/craftar-initiatives/pull/7)
 
 ### 0.3.1 (2026-12-22)
 
