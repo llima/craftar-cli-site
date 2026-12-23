@@ -44,7 +44,7 @@ See the work, set what comes next.
 
 An Orca plugin that shows the initiative of the worktree you are on, in a side panel and on a wide screen: its fronts, demands, plans and backlog. Move an item up the order, or add one to the backlog, from either.
 
-Image: Craftar Initiatives' wide screen on made-up acme data: six fronts as cards with their demands and plans
+Image: Craftar Initiatives' wide screen on made-up acme data: fronts as cards with their demands and plans
 
 Install: `orca-ide plugin install llima/craftar-initiatives`
 
