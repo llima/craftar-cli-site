@@ -1148,7 +1148,7 @@ MIT
 
 Every Craftar Initiatives release, newest first, with the pull request it brought, as its GitHub releases (https://github.com/llima/craftar-initiatives/releases) list them.
 
-### 0.3.2 (2026-12-22)
+### 0.3.2 (2026-12-23)
 
 - Store images: a cover and four redrawn screenshots (0.3.2) (https://github.com/llima/craftar-initiatives/pull/7)
 
