@@ -547,7 +547,7 @@ An editor tab for .cgcanvas files, opened from Orca's + menu, the command palett
 
 - Subagents get a small card under their agent, with a violet line: type, task, state and age.
 - Console lines on each card, masked and kept in memory only.
-- A coordinator you let work alone, once its run records it, has a cyan card and an `autonomous` pill: with the pointer on it, a box says what it may do, what it still asks you and until when.
+- A coordinator you let work alone, once it has written that in its initiative, has a cyan card and an `autonomous` pill: with the pointer on it, a box says what it may do, what it still asks you and until when.
 - One mark per state, the same everywhere:
 - working
 - finished
@@ -573,7 +573,7 @@ A terminal agent's drawer. Drawn on 2026-12-20 by Craftar Graph 1.0.0's own Canv
 ### Feed, Tasks and Worktrees, in the side panel.
 
 - Feed: the agents waiting for you, with their open question, and the day's digest. A waiting terminal agent's card opens its terminal.
-- Tasks: the agents by state, with their progress and task.
+- Tasks: the agents by state, with their progress and task, and the same pill on a coordinator that works alone.
 - Worktrees: every worktree of your repositories, most urgent first (work at risk, ready to remove, active, idle) and how much disk each takes. It reads git only and removes nothing.
 
 A status bar item opens the panel, and so does a keybinding.
