@@ -547,6 +547,7 @@ An editor tab for .cgcanvas files, opened from Orca's + menu, the command palett
 
 - Subagents get a small card under their agent, with a violet line: type, task, state and age.
 - Console lines on each card, masked and kept in memory only.
+- A coordinator you let work alone, once its run records it, has a cyan card and an `autonomous` pill: with the pointer on it, a box says what it may do, what it still asks you and until when.
 - One mark per state, the same everywhere:
 - working
 - finished
