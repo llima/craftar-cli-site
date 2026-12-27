@@ -81,7 +81,7 @@
 
   <section id="docs">
     <h1>Craftar Initiatives documentation</h1>
-    <p class="lede" style="margin-top:22px">Install, the initiative folder, the panel, the screen, and everything the plugin reads and writes. From the README of <a href="https://github.com/llima/craftar-initiatives" rel="noopener" style="color:var(--steel)">llima/craftar-initiatives</a> for 0.3.2, which wins where they differ.</p>
+    <p class="lede" style="margin-top:22px">Install, the initiative folder, the panel, the screen, and everything the plugin reads and writes. From the README of <a href="https://github.com/llima/craftar-initiatives" rel="noopener" style="color:var(--steel)">llima/craftar-initiatives</a> for 0.4.0, which wins where they differ.</p>
     <div class="docs">
       <nav class="doc-index" aria-label="Documentation"><ol><li><a href="#what-it-is">What it is</a></li><li><a href="#install">Install</a></li><li><a href="#capabilities">Capabilities</a></li><li><a href="#folder">Where the folder comes from</a></li><li><a href="#panel">The panel</a></li><li><a href="#screen">The screen</a></li><li><a href="#what-it-reads">What it reads</a></li><li><a href="#what-it-writes">What it writes</a></li><li><a href="#settings">Settings</a></li><li><a href="#license">License</a></li></ol></nav>
       <div class="doc-entries">
@@ -146,12 +146,12 @@ state: draft
             <thead><tr><th>File</th> <th>States</th> <th>Other keys it may have</th></tr></thead>
             <tbody>
               <tr><td><code>initiative.md</code></td> <td><code>open</code>, <code>paused</code>, <code>closing</code></td> <td><code>run</code>, <code>updated</code></td></tr>
-              <tr><td><code>fronts/&lt;id&gt;.md</code></td> <td><code>queued</code>, <code>running</code>, <code>waiting</code>, <code>done</code>, <code>parked</code></td> <td><code>agent</code>, <code>work</code></td></tr>
-              <tr><td><code>demands/&lt;id&gt;.md</code></td> <td><code>queued</code>, <code>running</code>, <code>done</code>, <code>dropped</code></td> <td><code>from</code>, <code>link</code>, <code>created</code></td></tr>
-              <tr><td><code>plans/&lt;id&gt;.md</code></td> <td><code>draft</code>, <code>running</code>, <code>done</code>, <code>dropped</code></td> <td>none</td></tr>
+              <tr><td><code>fronts/&lt;id&gt;.md</code></td> <td><code>queued</code>, <code>running</code>, <code>waiting</code>, <code>done</code>, <code>parked</code></td> <td><code>agent</code>, <code>work</code>, <code>waits-on</code>, <code>waits-since</code></td></tr>
+              <tr><td><code>demands/&lt;id&gt;.md</code></td> <td><code>queued</code>, <code>running</code>, <code>done</code>, <code>dropped</code></td> <td><code>from</code>, <code>link</code>, <code>created</code>, <code>waits-on</code>, <code>waits-since</code>, <code>delivered</code></td></tr>
+              <tr><td><code>plans/&lt;id&gt;.md</code></td> <td><code>draft</code>, <code>running</code>, <code>done</code>, <code>dropped</code></td> <td><code>waits-on</code>, <code>waits-since</code>, <code>delivered</code></td></tr>
             </tbody>
           </table></div>
-          <ul class="changes"><li><code>proof</code> is needed in a demand or a plan that is <code>done</code> or <code>dropped</code>: a link, a commit, or why it was dropped.</li><li><code>work</code> is what marks a front <code>This worktree</code>: a list of <code>"&lt;repository&gt; &lt;branch&gt;"</code>, the repository's folder relative to the one that holds <code>docs/</code>, or <code>.</code> for that one itself.</li><li><code>date</code> is the date in the folder's name.</li><li>Write a value in double quotes when it holds <code>: </code> or <code> #</code>, or starts with a sign such as <code>[</code>, <code>{</code> or <code>"</code>.</li><li><code>backlog/</code> and <code>priority.md</code> are optional, and you need not write them: New item and the move buttons do.</li></ul>
+          <ul class="changes"><li><code>proof</code> is needed in a demand or a plan that is <code>done</code> or <code>dropped</code>: a link, a commit, or why it was dropped.</li><li><code>work</code> is what marks a front <code>This worktree</code>: a list of <code>"&lt;repository&gt; &lt;branch&gt;"</code>, the repository's folder relative to the one that holds <code>docs/</code>, or <code>.</code> for that one itself.</li><li><code>waits-on</code> is on whom a front that is <code>waiting</code> waits, or a demand or a plan that is not finished: <code>user</code> (you), <code>fronts/&lt;id&gt;</code>, or a third party's name such as <code>CI</code>.</li><li><code>waits-since</code> is when that wait began, as <code>2026-12-21T17:20:00Z</code>; it needs <code>waits-on</code>.</li><li><code>delivered</code> is the pull request, or where the work stands, once it is ready and only waits to be merged. Remove it when the item is <code>done</code> and has its <code>proof</code>.</li><li><code>date</code> is the date in the folder's name.</li><li>Write a value in double quotes when it holds <code>: </code> or <code> #</code>, or starts with a sign such as <code>[</code>, <code>{</code> or <code>"</code>.</li><li><code>backlog/</code> and <code>priority.md</code> are optional, and you need not write them: New item and the move buttons do.</li></ul>
           <p>A file that cannot be parsed, or lacks a key it needs, is listed as <code>Cannot read</code>, or shown as it last was while someone is writing it.</p>
         </article>
 
@@ -160,7 +160,8 @@ state: draft
           <p>Three tabs: Fronts, Priority and Backlog.</p>
           <ul class="changes"><li><b>Fronts</b> shows each front with its state, agent, progress, demands and plans. Finished fronts (done or parked) are folded.</li><li><b>Priority</b> shows the order. The move buttons Up, Down and First change it.</li><li><b>Backlog</b> shows the items. New item opens a form to add one.</li></ul>
           <p><b>Open screen</b>, under the initiative's title, opens the wide screen.</p>
-          <p>A progress counts done and total demands; dropped demands are left out of both.</p>
+          <p>A progress counts done and total demands; dropped demands are left out of both. What is delivered and not done yet is counted apart: <code>1 of 4 done, 2 delivered</code>.</p>
+          <p>A wait says for whom and since when, as far as its file does. It is orange when it waits for you, or when a waiting front does not say for whom, and grey when it waits for another front or a third party. A running demand or plan of a front that waits is shown as waiting with it.</p>
           <p>What is open and what is typed stay in the page's memory only: a reload clears them.</p>
         </article>
 
