@@ -1259,7 +1259,7 @@ From a new message to the agent that reads it. Drawn on [RELEASE: date] by Craft
 The history holds what you sent and what you received. Older messages come back from the service when you scroll or search.
 
 - Kept for 12 months at first. An owner can choose any number of days from 30 on, or no limit.
-- Delete for both is for the messages you sent. It erases the service's copy and the plugin's copies, the other person's when their computer next connects, and not what a person or an agent copied. The service keeps who wrote to whom and when until the message would have expired.
+- Delete for both is for the messages you sent. It erases the service's copy and the plugin's copies, the other person's when their computer next connects, and not what a person or an agent copied. The service keeps who wrote to whom and when until the message would have expired, or for about 31 days after you delete it if that is later. With no limit of time, it keeps that for as long as the team exists, and for up to 30 days after it is deleted.
 
 Image: The history on made-up acme data: the search over the conversations, and one of them open with its answer
 
@@ -1273,8 +1273,8 @@ To create a team, type two names: the team's, and yours. To join one, paste the 
 
 - An invitation is a code for one person. It works once, for 48 hours.
 - The changes are listed: who joined, which computer was added or turned off, who became an owner.
-- An owner can enter as you. They can make a code for a new computer in your name, and with it read your conversations and write as you. Once it is used, the whole team sees the new computer and who made its code.
-- Save the recovery code. With every computer of the owners lost, the team comes back only with it and a code from the operator. With every computer of the team and that code lost, nobody can read the history again.
+- An owner can enter as you. They turn off your computers first, then make a code for a new one in your name, and with it read your conversations and write as you. The team's changes show who turned them off and, once the code is used, who made it.
+- Save the recovery code where nobody else reads it. With every computer of the owners lost, the team comes back only with it and a code from the operator, and whoever has both can come in as any owner. With every computer of the team and that code lost, nobody can read the history again.
 
 Image: The team on made-up acme data: its people and computers, an invitation with its code, and the latest changes
 
@@ -1288,17 +1288,17 @@ The title and the text of a message, before they leave your computer. The comput
 
 #### What the operator sees
 
-The names of the team, the people and the computers, who writes to whom, when and how much, which messages belong to one conversation, when each computer connects, and its network address. The operator is this plugin's author.
+The names of the team, the people and the computers, who is an owner, who invited, added or removed whom, how long messages are kept, who writes to whom, when and how much, which messages belong to one conversation, which one each answers, when each computer connects, and its network address. The operator is this plugin's author.
 
 #### Where, and for how long
 
-On Cloudflare, in databases created in its United States jurisdiction. The messages stay for the time the team chose, and the names for as long as the team exists. For up to 30 days, whoever controls the service's account could still recover what was erased, with the messages encrypted.
+On Cloudflare, in databases created in its United States jurisdiction. The messages stay for the time the team chose, and the names for as long as the team exists and 30 days after it is deleted. The service's code may run in any country. For up to 30 days, whoever controls the service's account could still recover what was erased, with the messages encrypted.
 
 The service runs on Cloudflare's free plan, whose limits all the teams share. Once a day's limit is used up, by any team or by a stranger, it can stop for everyone until midnight UTC. The room for data does not come back at midnight: when it is full, the service can refuse everything until the operator makes room. Nothing promises that it is up.
 
 <!-- RELEASE: the limits per team and per person and the 30 days are true once the server that has them is deployed; check the README then and drop this line -->
 
-To make room, the operator may delete a team that has one person, no message and no open invitation, and that nobody used for 30 days.
+To make room, the operator may delete a team that never had a second person or a message, has no open invitation, and to which no computer was connected for 30 days.
 
 <!-- RELEASE: read "was not tested yet" again in the README of the version released; drop this line then -->
 
@@ -1340,6 +1340,8 @@ It needs Orca 1.4.324 or later. The command is `orca-ide` on Linux and `orca` el
 Craftar Communication documentation
 
 Install, the team, the panel, what is kept and where, and what was not checked. From the README of llima/craftar-communication for [RELEASE: version], which wins where they differ.
+
+<!-- RELEASE: this text is the README of the plugin, local branches chore/readme-room (28bb944) and chore/readme-open (608439c); compare it with the README of the version released, then drop this line -->
 
 ### What it is
 
@@ -1390,21 +1392,19 @@ The plugin never writes it for you. Orca's own `orchestration check`, which the 
 
 ### What is kept, and where
 
-<!-- RELEASE: the README of the version released must say "Once it is used, the whole team sees the new computer and who made its code" first; drop this line then -->
-
-- **On the service.** It runs on Cloudflare, and its databases are created in Cloudflare's United States jurisdiction. It keeps the messages, encrypted, for the time the team chose: 12 months at first, and an owner can choose any number of days from 30 on, or no limit. The names, of people removed too, stay for as long as the team exists. It also keeps, in clear, what What the operator sees lists, but for the network addresses, which it does not store. It writes no log of names, codes or content.
+- **On the service.** It runs on Cloudflare, and its databases are created in Cloudflare's United States jurisdiction. It keeps the messages, encrypted, for the time the team chose: 12 months at first, and an owner can choose any number of days from 30 on, or no limit. The names, of people removed too, stay for as long as the team exists, and for 30 days after it is deleted. It also keeps, in clear, what What the operator sees lists, but for the network addresses, which it does not store. It writes no log of names, codes or content.
 - **On your computer.** The plugin keeps the team, the drafts and the recent messages in its own folder of Orca, encrypted, and the key that opens them among its secrets in Orca. Older messages come back from the service when you scroll or search. The search runs on your computer.
 - **Encrypted**, before they leave your computer: the title and the text of a message. The computers of the team hold the keys, and the recovery code opens the history too; the service has neither. Any of those keys opens every message of its time, and it is the service that gives a message only to who wrote it and who it is for. A computer that was removed keeps the keys it had.
-- **An owner can enter as you.** They can turn off your computers, make a code for a new one in your name, and with it read your conversations and write as you. Once it is used, the whole team sees the new computer and who made its code.
+- **An owner can enter as you.** They have to turn off any computer you have first. Then they can make a code for a new one in your name, and with it read your conversations and write as you. Changes, in Team, shows everyone in the team who turned off your computers and, once the code is used, that you have a new one and who made its code. Before that only the owners see that there is a code. Your computer says who removed it, when it next connects; the other people get no notice.
 - **Not encrypted for the service**: the names and everything else in What the operator sees.
 
 ### When the service stops
 
 <!-- RELEASE: the limits per team and per person and the 30 days are true once the server that has them is deployed; check the README then and drop this line -->
 
-The service runs on Cloudflare's free plan, whose limits all the teams share. Some are for a day: once they are used up, by any team or by a stranger, the service can stop for everyone until midnight UTC. The room for data is 5 GB for all the teams together, and it does not come back at midnight. A team stops taking messages at 800 MB, and a person at 200 MB of what they sent. When it is full, the service can refuse messages, changes and deletions, and let nobody connect, until the operator makes room. While the service is stopped, erasing messages whose time ended can be late too. To make room, the operator may delete a team that has one person, no message and no open invitation, and that nobody used for 30 days: that computer keeps its copy, says that the service does not know the team, and lets you delete it. **Nothing promises that it is up**, or that it goes on: it can stop, refuse new teams or lose recent messages.
+The service runs on Cloudflare's free plan, whose limits all the teams share. Some are for a day: once they are used up, by any team or by a stranger, the service can stop for everyone until midnight UTC. The room for data is 5 GB for all the teams together, and 1 GB for each team, and it does not come back at midnight. A team stops taking messages when it keeps 800 MB, and a person can have 200 MB of sent messages kept: deleting some makes room again. When the room for all is full, or for one team its own 1 GB, the service can refuse messages, changes and deletions, and let nobody connect, until the operator makes room. While the service is stopped, erasing messages whose time ended can be late too. To make room, the operator may delete a team that never had a second person or a message, has no open invitation, and to which no computer was connected for 30 days. A computer of that team keeps its copy, says that the service does not know the team, and offers Delete this copy. **Nothing promises that it is up**, or that it goes on: it can stop, refuse new teams or lose recent messages.
 
-The plugin does not know which limit it was. What you see:
+When a message finds no room, the plugin says so and asks you to delete old ones that you wrote: it does not know whether the limit was yours or the team's. Of the other limits it does not know which one it was. What you see:
 
 - Offline. Trying again on its own., after about a minute with no connection. You can still read what is on this computer.
 - While the connection only looks open, the panel can say nothing for some minutes, or at all: a message that stays in Leaves when connected is then the sign.
@@ -1414,25 +1414,23 @@ The plugin does not know which limit it was. What you see:
 
 ### What stays outside
 
-<!-- RELEASE: the README of the version released must say "The service keeps who wrote to whom and when until the message would have expired" first; drop this line then -->
-
 - **What an agent read stays in its conversation**, kept by the agent's own program. No deletion and no time limit here reaches it.
 - **`--file` leaves its file on the disk**, in clear. The skill tells the agent to use `--stdin`.
-- Whoever leaves a team keeps what they had received. Delete for both erases the server's copy and the plugin's copies, the other person's when their computer next connects, and not what a person or an agent copied. The service keeps who wrote to whom and when until the message would have expired. For up to 30 days, whoever controls the server's account could still recover what was erased there, encrypted.
+- Whoever leaves a team keeps what they had received. Delete for both erases the server's copy and the plugin's copies, the other person's when their computer next connects, and not what a person or an agent copied. The service keeps who wrote to whom and when until the message would have expired, and for about 31 days after you delete it if that is later. With no limit of time, it keeps that for as long as the team exists, and for up to 30 days after it is deleted. For up to 30 days, whoever controls the server's account could still recover what was erased there, encrypted.
 - A program that runs as you can reach what you can: the encryption protects the messages from the service, not from this computer.
 
 ### What the operator sees
 
-The service carries the messages encrypted. Whoever operates it sees the names of the team, the people and the computers, who writes to whom, when and how much, which messages belong to one conversation, when each computer connects, and its network address. The operator is this plugin's author, and Cloudflare runs the machines. It can also delay, hide or erase messages, and with what it holds it cannot read or forge one. Two limits of that: it could hide that somebody was removed, so that the others go on using a key which that person has; and a plugin that was altered would read the text before it is encrypted, so you trust this repository, whose author also runs the service. The service's own code is not public.
+The service carries the messages encrypted. Whoever operates it sees the names of the team, the people and the computers; who is an owner, and who invited, added or removed whom, and when; how long messages are kept; who writes to whom, when and how much, which messages belong to one conversation, which one each answers, and when it arrived; when each computer connects, and its network address. The operator is this plugin's author, and Cloudflare runs the machines. It can also delay, hide or erase messages, and with what it holds it cannot read or forge one. Two limits of that: it could hide that somebody was removed, so that the others go on using a key which that person has; and a plugin that was altered would read the text before it is encrypted, so you trust this repository, whose author also runs the service. The service's own code is not public.
 
-A team whose owners lost every computer needs two codes to come back: its recovery code, which only who saved it has, and an owner code from the operator. With every computer of the team and that code lost, nobody can read the history again, the operator included. The panel of who created the team keeps a reminder to save the recovery code, and no longer shows the code once I saved it is pressed. A code that replaces another is shown at once, until the same press.
+A team whose owners lost every computer needs two codes to come back: its recovery code, which only who saved it has, and an owner code from the operator. Whoever has both codes can come back as any owner they choose, also while the team is in use: that turns off the computers of that owner, Changes says only that this owner came back with the recovery code, and the computers that were turned off say that this owner did it. So keep that code where nobody else reads it. With every computer of the team and that code lost, nobody can read the history again, the operator included. The panel of who created the team keeps a reminder to save the recovery code, and no longer shows the code once I saved it is pressed. A code that replaces another is shown at once, until the same press.
 
 ### What was not checked
 
 <!-- RELEASE: read "was not tested yet" again in the README of the version released; drop this line then -->
 
 - **No outside audit** was made of the encryption, the plugin or the service. The algorithms are standard, and their combination is ours.
-- **No legal check** was made of the service against any data protection law, the Brazilian (LGPD) and the European (GDPR) ones included. The databases are in Cloudflare's United States jurisdiction; where Cloudflare keeps the data that can restore them, and where it runs the service's code, was not confirmed. Whether you may put your work or a client's in it is for you to find out.
+- **No legal check** was made of the service against any data protection law, the Brazilian (LGPD) and the European (GDPR) ones included. The databases are in Cloudflare's United States jurisdiction; where Cloudflare keeps the data that can restore them was not confirmed. It may run the service's code in any country, and it logs the ids of the databases outside that jurisdiction. Whether you may put your work or a client's in it is for you to find out.
 - **It was tested on Linux, with Claude Code.** It was not run on macOS or Windows.
 - **A conversation between two people, each on their own computer, was not tested yet**: the tests ran both sides on one computer, with a copy of the service on it. On the real service, creating a team, joining it and deleting it were tested, with one person at both sides, and messages were not.
 

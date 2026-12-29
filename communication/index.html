@@ -116,7 +116,7 @@
         <p>The history holds what you sent and what you received. Older messages come back from the service when you scroll or search.</p>
         <ul>
           <li><b>Kept for 12 months at first.</b> An owner can choose any number of days from 30 on, or no limit.</li>
-          <li><b>Delete for both</b> is for the messages you sent. It erases the service's copy and the plugin's copies, the other person's when their computer next connects, and not what a person or an agent copied. The service keeps who wrote to whom and when until the message would have expired.</li>
+          <li><b>Delete for both</b> is for the messages you sent. It erases the service's copy and the plugin's copies, the other person's when their computer next connects, and not what a person or an agent copied. The service keeps who wrote to whom and when until the message would have expired, or for about 31 days after you delete it if that is later. With no limit of time, it keeps that for as long as the team exists, and for up to 30 days after it is deleted.</li>
         </ul>
       </div>
       <figure><img src="/communication/3-history.png" width="2560" height="1600" alt="The history on made-up acme data: the search over the conversations, and one of them open with its answer" loading="lazy"><figcaption>The history, and one conversation open. Drawn on [RELEASE: date] by Craftar Communication [RELEASE: version]'s own code, on made-up acme data.</figcaption></figure>
@@ -132,8 +132,8 @@
         <ul>
           <li><b>An invitation</b> is a code for one person. It works once, for 48 hours.</li>
           <li><b>The changes are listed</b>: who joined, which computer was added or turned off, who became an owner.</li>
-          <li><b>An owner can enter as you.</b> They can make a code for a new computer in your name, and with it read your conversations and write as you. Once it is used, the whole team sees the new computer and who made its code.</li>
-          <li><b>Save the recovery code.</b> With every computer of the owners lost, the team comes back only with it and a code from the operator. With every computer of the team and that code lost, nobody can read the history again.</li>
+          <li><b>An owner can enter as you.</b> They turn off your computers first, then make a code for a new one in your name, and with it read your conversations and write as you. The team's changes show who turned them off and, once the code is used, who made it.</li>
+          <li><b>Save the recovery code</b> where nobody else reads it. With every computer of the owners lost, the team comes back only with it and a code from the operator, and whoever has both can come in as any owner. With every computer of the team and that code lost, nobody can read the history again.</li>
         </ul>
       </div>
       <figure><img src="/communication/4-team.png" width="2560" height="1600" alt="The team on made-up acme data: its people and computers, an invitation with its code, and the latest changes" loading="lazy"><figcaption>The team, an invitation and the latest changes. Drawn on [RELEASE: date] by Craftar Communication [RELEASE: version]'s own code, on made-up acme data.</figcaption></figure>
@@ -144,12 +144,12 @@
     <h2>What is stored, where, and who can read it.</h2>
     <div class="facts">
       <div><h3>Encrypted</h3><p>The title and the text of a message, before they leave your computer. The computers of the team hold the keys, and the recovery code opens the history too. The service has neither.</p></div>
-      <div><h3>What the operator sees</h3><p>The names of the team, the people and the computers, who writes to whom, when and how much, which messages belong to one conversation, when each computer connects, and its network address. The operator is this plugin's author.</p></div>
-      <div><h3>Where, and for how long</h3><p>On Cloudflare, in databases created in its United States jurisdiction. The messages stay for the time the team chose, and the names for as long as the team exists. For up to 30 days, whoever controls the service's account could still recover what was erased, with the messages encrypted.</p></div>
+      <div><h3>What the operator sees</h3><p>The names of the team, the people and the computers, who is an owner, who invited, added or removed whom, how long messages are kept, who writes to whom, when and how much, which messages belong to one conversation, which one each answers, when each computer connects, and its network address. The operator is this plugin's author.</p></div>
+      <div><h3>Where, and for how long</h3><p>On Cloudflare, in databases created in its United States jurisdiction. The messages stay for the time the team chose, and the names for as long as the team exists and 30 days after it is deleted. The service's code may run in any country. For up to 30 days, whoever controls the service's account could still recover what was erased, with the messages encrypted.</p></div>
     </div>
     <p class="know">The service runs on Cloudflare's free plan, whose limits all the teams share. Once a day's limit is used up, by any team or by a stranger, it can stop for everyone until midnight UTC. The room for data does not come back at midnight: when it is full, the service can refuse everything until the operator makes room. Nothing promises that it is up.</p>
     <!-- RELEASE: the limits per team and per person and the 30 days are true once the server that has them is deployed; check the README then and drop this line -->
-    <p class="know">To make room, the operator may delete a team that has one person, no message and no open invitation, and that nobody used for 30 days.</p>
+    <p class="know">To make room, the operator may delete a team that never had a second person or a message, has no open invitation, and to which no computer was connected for 30 days.</p>
     <!-- RELEASE: read "was not tested yet" again in the README of the version released; drop this line then -->
     <p class="know">No outside audit and no legal check were made: whether you may put your work or a client's in it is for you to find out. A conversation between two people, each on their own computer, was not tested yet.</p>
     <p class="more">The plugin is open source, under the MIT license. The service's own code is not public. <a href="/communication/docs/#what-is-kept">What is kept, and where →</a></p>
