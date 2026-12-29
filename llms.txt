@@ -54,6 +54,8 @@ Buttons: See Craftar Initiatives (https://craftar.dev/initiatives/), How to inst
 
 ### Craftar Communication (https://craftar.dev/communication/)
 
+<!-- RELEASE: the repository must be public (links, install command, "open source"); drop this line then -->
+
 Your agent writes, you send.
 
 An Orca plugin for messages between people whose agents work on the same project, encrypted end to end. No message leaves or reaches an agent without your click.
@@ -72,7 +74,7 @@ We run our agents in Orca (https://onorca.dev), and the suite grows from that wo
 
 - Craftar Graph is an Orca plugin: it reads Orca's agents and terminals and draws them.
 - Craftar Initiatives is an Orca plugin: it reads the initiative folder in your repository and shows it in a side panel and on a wide screen.
-- Craftar Communication is an Orca plugin: it shows your team's messages in a side panel, and nothing is sent or handed to an agent until you press.
+- Craftar Communication is an Orca plugin: it shows your messages with your team in a side panel, and nothing is sent or handed to an agent until you press.
 - Craftar Sync is a CLI and needs no Orca; the Craftar Sync plugin for Orca brings its updates and your edits to a side panel.
 
 # Craftar Sync (https://craftar.dev/sync/)
@@ -1217,11 +1219,13 @@ Every Craftar Initiatives release, newest first, with the pull request it brough
 
 ## At a glance (the hero of https://craftar.dev/communication/)
 
+<!-- RELEASE: the repository must be public (links, install command, "open source"); drop this line then -->
+
 Craftar Communication: your agent writes, you send.
 
 An Orca (https://onorca.dev) plugin for messages between people whose agents work on the same project, encrypted end to end. No message leaves or reaches an agent without your click.
 
-The service keeps the messages encrypted, in the United States. What it can see, and what it cannot → (https://craftar.dev/communication/#stored)
+The service keeps the messages encrypted, in databases in the United States. What it can see, and what it cannot → (https://craftar.dev/communication/#stored)
 
 Buttons: How to install (https://craftar.dev/communication/#install), GitHub (https://github.com/llima/craftar-communication); the install line `orca-ide plugin install llima/craftar-communication`.
 
@@ -1255,7 +1259,7 @@ From a new message to the agent that reads it. Drawn on [RELEASE: date] by Craft
 The history holds what you sent and what you received. Older messages come back from the service when you scroll or search.
 
 - Kept for 12 months at first. An owner can choose any number of days from 30 on, or no limit.
-- Delete for both is for the messages you sent. It erases the service's copy and the plugin's copies, the other person's when their computer next connects, and not what a person or an agent copied.
+- Delete for both is for the messages you sent. It erases the service's copy and the plugin's copies, the other person's when their computer next connects, and not what a person or an agent copied. The service keeps who wrote to whom and when until the message would have expired.
 
 Image: The history on made-up acme data: the search over the conversations, and one of them open with its answer
 
@@ -1268,9 +1272,9 @@ The history, and one conversation open. Drawn on [RELEASE: date] by Craftar Comm
 To create a team, type two names: the team's, and yours. To join one, paste the code that its owner gave you. Everyone in the team installs the plugin.
 
 - An invitation is a code for one person. It works once, for 48 hours.
-- Every change is listed: who joined, which computer was added or turned off, who has a new code.
-- An owner can enter as you. They can make a code for a new computer in your name, and with it read your conversations and write as you. The whole team sees that it was made.
-- Save the recovery code. With every computer of the team and that code lost, nobody can read the history again.
+- The changes are listed: who joined, which computer was added or turned off, who became an owner.
+- An owner can enter as you. They can make a code for a new computer in your name, and with it read your conversations and write as you. Once it is used, the whole team sees the new computer and who made its code.
+- Save the recovery code. With every computer of the owners lost, the team comes back only with it and a code from the operator. With every computer of the team and that code lost, nobody can read the history again.
 
 Image: The team on made-up acme data: its people and computers, an invitation with its code, and the latest changes
 
@@ -1288,13 +1292,15 @@ The names of the team, the people and the computers, who writes to whom, when an
 
 #### Where, and for how long
 
-On Cloudflare, in databases created in its United States jurisdiction, for the time the team chose. For up to 30 days, whoever controls the service's account could still recover what was erased, with the messages encrypted.
+On Cloudflare, in databases created in its United States jurisdiction. The messages stay for the time the team chose, and the names for as long as the team exists. For up to 30 days, whoever controls the service's account could still recover what was erased, with the messages encrypted.
 
 The service runs on Cloudflare's free plan, whose limits all the teams share. Once a day's limit is used up, by any team or by a stranger, it can stop for everyone until midnight UTC. The room for data does not come back at midnight: when it is full, the service can refuse everything until the operator makes room. Nothing promises that it is up.
 
 <!-- RELEASE: the limits per team and per person and the 30 days are true once the server that has them is deployed; check the README then and drop this line -->
 
 To make room, the operator may delete a team that has one person, no message and no open invitation, and that nobody used for 30 days.
+
+<!-- RELEASE: read "was not tested yet" again in the README of the version released; drop this line then -->
 
 No outside audit and no legal check were made: whether you may put your work or a client's in it is for you to find out. A conversation between two people, each on their own computer, was not tested yet.
 
@@ -1320,6 +1326,8 @@ Every item, in the README → (https://github.com/llima/craftar-communication#re
 
 ### Install.
 
+<!-- RELEASE: true once anyone can create a team (OPEN_TEAMS on); drop this line then -->
+
 - Run `orca-ide plugin install llima/craftar-communication`
 - Approve it: the command stops, lists the capabilities, and prints the command to run again with `--approve`. What that list does not show is above.
 - Press Messages, in the bar at the bottom of the window, and create a team or join one.
@@ -1341,7 +1349,7 @@ Messages between people whose agents work on the same project, encrypted end to 
 
 It is for people who use Orca (https://github.com/stablyai/orca) and let agents work there. One of you asks a question about the project; an agent writes it, or answers it, and each of you reads the text before it goes. Everyone in the team installs the plugin.
 
-<!-- RELEASE: true once anyone can create a team (OPEN_TEAMS on); drop this line then -->
+<!-- RELEASE: true once anyone can create a team (OPEN_TEAMS on); the README must say this sentence first; drop this line then -->
 
 Anyone with the plugin can create a team. The service can stop taking new teams, and the panel says so then.
 
@@ -1356,6 +1364,8 @@ orca-ide plugin install llima/craftar-communication
 Orca installs nothing until you approve it: the command stops with `approval_required`, lists the capabilities, and prints the command to run again with `--approve`. The Warning above says what that list does not show. Orca takes the newest version tag, and update moves it to a newer one. Installed while there was no tag, it is the latest commit, and stays on it until you install again. Then press Messages, in the bar at the bottom of the window.
 
 ### Set up
+
+<!-- RELEASE: true once anyone can create a team (OPEN_TEAMS on); drop this line then -->
 
 To create a team, press Create a team and type two names: the team's, and yours. To join one, press Join a team and paste the code that its owner or your own other computer gave you. A code from the service's operator, to create a team or to recover one, is pasted there too. This computer makes its own keys, and Orca keeps them as this plugin's secrets, protected by the system's key store: with no key store there is no team. An installation is in one team at a time.
 
@@ -1383,7 +1393,7 @@ The plugin never writes it for you. Orca's own `orchestration check`, which the 
 - **On the service.** It runs on Cloudflare, and its databases are created in Cloudflare's United States jurisdiction. It keeps the messages, encrypted, for the time the team chose: 12 months at first, and an owner can choose any number of days from 30 on, or no limit. The names, of people removed too, stay for as long as the team exists. It also keeps, in clear, what What the operator sees lists, but for the network addresses, which it does not store. It writes no log of names, codes or content.
 - **On your computer.** The plugin keeps the team, the drafts and the recent messages in its own folder of Orca, encrypted, and the key that opens them among its secrets in Orca. Older messages come back from the service when you scroll or search. The search runs on your computer.
 - **Encrypted**, before they leave your computer: the title and the text of a message. The computers of the team hold the keys, and the recovery code opens the history too; the service has neither. Any of those keys opens every message of its time, and it is the service that gives a message only to who wrote it and who it is for. A computer that was removed keeps the keys it had.
-- **An owner can enter as you.** They can turn off your computers, make a code for a new one in your name, and with it read your conversations and write as you. The whole team sees that it was made.
+- **An owner can enter as you.** They can turn off your computers, make a code for a new one in your name, and with it read your conversations and write as you. Once it is used, the whole team sees the new computer and who made its code.
 - **Not encrypted for the service**: the names and everything else in What the operator sees.
 
 ### When the service stops
@@ -1404,7 +1414,7 @@ The plugin does not know which limit it was. What you see:
 
 - **What an agent read stays in its conversation**, kept by the agent's own program. No deletion and no time limit here reaches it.
 - **`--file` leaves its file on the disk**, in clear. The skill tells the agent to use `--stdin`.
-- Whoever leaves a team keeps what they had received. Delete for both erases the server's copy and the plugin's copies, the other person's when their computer next connects, and not what a person or an agent copied. For up to 30 days, whoever controls the server's account could still recover what was erased there, encrypted.
+- Whoever leaves a team keeps what they had received. Delete for both erases the server's copy and the plugin's copies, the other person's when their computer next connects, and not what a person or an agent copied. The service keeps who wrote to whom and when until the message would have expired. For up to 30 days, whoever controls the server's account could still recover what was erased there, encrypted.
 - A program that runs as you can reach what you can: the encryption protects the messages from the service, not from this computer.
 
 ### What the operator sees
@@ -1414,6 +1424,8 @@ The service carries the messages encrypted. Whoever operates it sees the names o
 A team whose owners lost every computer needs two codes to come back: its recovery code, which only who saved it has, and an owner code from the operator. With every computer of the team and that code lost, nobody can read the history again, the operator included. The panel of who created the team keeps a reminder to save the recovery code, and no longer shows the code once I saved it is pressed. A code that replaces another is shown at once, until the same press.
 
 ### What was not checked
+
+<!-- RELEASE: read "was not tested yet" again in the README of the version released; drop this line then -->
 
 - **No outside audit** was made of the encryption, the plugin or the service. The algorithms are standard, and their combination is ours.
 - **No legal check** was made of the service against any data protection law, the Brazilian (LGPD) and the European (GDPR) ones included. The databases are in Cloudflare's United States jurisdiction; where Cloudflare keeps the data that can restore them, and where it runs the service's code, was not confirmed. Whether you may put your work or a client's in it is for you to find out.

@@ -70,11 +70,12 @@
     </div>
   </nav>
 
+  <!-- RELEASE: the repository must be public (links, install command, "open source"); drop this line then -->
   <section class="hero" id="top">
     <h1>Craftar Communication: <span>your agent writes, you send.</span></h1>
     <p class="lede">An <a href="https://onorca.dev" rel="noopener" style="color:var(--steel)">Orca</a> plugin for messages between people whose agents work on the same project, encrypted end to end. No message leaves or reaches an agent without your click.</p>
     <div class="cta2"><a class="btn primary" href="#install">How to install</a><a class="btn" href="https://github.com/llima/craftar-communication" rel="noopener">GitHub</a><a class="install2" href="#install"><span class="d">$</span>orca-ide plugin install llima/craftar-communication</a></div>
-    <p class="kept">The service keeps the messages encrypted, in the United States. <a href="#stored">What it can see, and what it cannot →</a></p>
+    <p class="kept">The service keeps the messages encrypted, in databases in the United States. <a href="#stored">What it can see, and what it cannot →</a></p>
   </section>
 
   <section id="send">
@@ -115,7 +116,7 @@
         <p>The history holds what you sent and what you received. Older messages come back from the service when you scroll or search.</p>
         <ul>
           <li><b>Kept for 12 months at first.</b> An owner can choose any number of days from 30 on, or no limit.</li>
-          <li><b>Delete for both</b> is for the messages you sent. It erases the service's copy and the plugin's copies, the other person's when their computer next connects, and not what a person or an agent copied.</li>
+          <li><b>Delete for both</b> is for the messages you sent. It erases the service's copy and the plugin's copies, the other person's when their computer next connects, and not what a person or an agent copied. The service keeps who wrote to whom and when until the message would have expired.</li>
         </ul>
       </div>
       <figure><img src="/communication/3-history.png" width="2560" height="1600" alt="The history on made-up acme data: the search over the conversations, and one of them open with its answer" loading="lazy"><figcaption>The history, and one conversation open. Drawn on [RELEASE: date] by Craftar Communication [RELEASE: version]'s own code, on made-up acme data.</figcaption></figure>
@@ -130,9 +131,9 @@
         <p>To create a team, type two names: the team's, and yours. To join one, paste the code that its owner gave you. Everyone in the team installs the plugin.</p>
         <ul>
           <li><b>An invitation</b> is a code for one person. It works once, for 48 hours.</li>
-          <li><b>Every change is listed</b>: who joined, which computer was added or turned off, who has a new code.</li>
-          <li><b>An owner can enter as you.</b> They can make a code for a new computer in your name, and with it read your conversations and write as you. The whole team sees that it was made.</li>
-          <li><b>Save the recovery code.</b> With every computer of the team and that code lost, nobody can read the history again.</li>
+          <li><b>The changes are listed</b>: who joined, which computer was added or turned off, who became an owner.</li>
+          <li><b>An owner can enter as you.</b> They can make a code for a new computer in your name, and with it read your conversations and write as you. Once it is used, the whole team sees the new computer and who made its code.</li>
+          <li><b>Save the recovery code.</b> With every computer of the owners lost, the team comes back only with it and a code from the operator. With every computer of the team and that code lost, nobody can read the history again.</li>
         </ul>
       </div>
       <figure><img src="/communication/4-team.png" width="2560" height="1600" alt="The team on made-up acme data: its people and computers, an invitation with its code, and the latest changes" loading="lazy"><figcaption>The team, an invitation and the latest changes. Drawn on [RELEASE: date] by Craftar Communication [RELEASE: version]'s own code, on made-up acme data.</figcaption></figure>
@@ -144,11 +145,12 @@
     <div class="facts">
       <div><h3>Encrypted</h3><p>The title and the text of a message, before they leave your computer. The computers of the team hold the keys, and the recovery code opens the history too. The service has neither.</p></div>
       <div><h3>What the operator sees</h3><p>The names of the team, the people and the computers, who writes to whom, when and how much, which messages belong to one conversation, when each computer connects, and its network address. The operator is this plugin's author.</p></div>
-      <div><h3>Where, and for how long</h3><p>On Cloudflare, in databases created in its United States jurisdiction, for the time the team chose. For up to 30 days, whoever controls the service's account could still recover what was erased, with the messages encrypted.</p></div>
+      <div><h3>Where, and for how long</h3><p>On Cloudflare, in databases created in its United States jurisdiction. The messages stay for the time the team chose, and the names for as long as the team exists. For up to 30 days, whoever controls the service's account could still recover what was erased, with the messages encrypted.</p></div>
     </div>
     <p class="know">The service runs on Cloudflare's free plan, whose limits all the teams share. Once a day's limit is used up, by any team or by a stranger, it can stop for everyone until midnight UTC. The room for data does not come back at midnight: when it is full, the service can refuse everything until the operator makes room. Nothing promises that it is up.</p>
     <!-- RELEASE: the limits per team and per person and the 30 days are true once the server that has them is deployed; check the README then and drop this line -->
     <p class="know">To make room, the operator may delete a team that has one person, no message and no open invitation, and that nobody used for 30 days.</p>
+    <!-- RELEASE: read "was not tested yet" again in the README of the version released; drop this line then -->
     <p class="know">No outside audit and no legal check were made: whether you may put your work or a client's in it is for you to find out. A conversation between two people, each on their own computer, was not tested yet.</p>
     <p class="more">The plugin is open source, under the MIT license. The service's own code is not public. <a href="/communication/docs/#what-is-kept">What is kept, and where →</a></p>
   </section>
@@ -169,6 +171,7 @@
     <ol class="steps">
       <li>Run <span class="cmdl"><span class="d">$</span>orca-ide plugin install llima/craftar-communication</span></li>
       <li>Approve it: the command stops, lists the capabilities, and prints the command to run again with <code>--approve</code>. What that list does not show is <a href="#trust" style="color:var(--steel)">above</a>.</li>
+      <!-- RELEASE: true once anyone can create a team (OPEN_TEAMS on); drop this line then -->
       <li>Press <b>Messages</b>, in the bar at the bottom of the window, and create a team or join one.</li>
       <li>Press <b>Set up</b>, so that your agents can write drafts and read what you hand over.</li>
     </ol>

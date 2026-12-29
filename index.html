@@ -53,7 +53,7 @@
   /* each capture is framed by CSS on the part that reads at this size; the file is the whole one */
   .rows .part .shot { aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--seam-2); border-top: 3px solid var(--accent); border-radius: 10px; }
   .rows .part .shot img { width: var(--z); max-width: none; margin: var(--t, 0) 0 0 var(--l, 0); border: 0; border-radius: 0; }
-  .p-s .shot { --z: 200%; --l: -100%; } .p-g .shot { --z: 231%; --l: -88%; --t: -19%; } .p-i .shot { --z: 142%; } .p-c .shot { --z: 150%; } .rows .p-c .cmd { font-size: 12.5px; }
+  .p-s .shot { --z: 200%; --l: -100%; } .p-g .shot { --z: 231%; --l: -88%; --t: -19%; } .p-i .shot { --z: 142%; } .p-c .shot { --z: 150%; } .rows .p-c .cmd { font-size: 12.5px; } .rows .p-c .btn { padding-inline: 13px; }
   .orca { border-top: 1px solid var(--seam); padding-block: 64px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 48px; align-items: start; }
   .orca h2 { font-size: clamp(22px, 2.4vw, 30px); }
   .orca p { color: var(--muted); margin: 0 0 14px; }
@@ -127,6 +127,7 @@
       </div>
       <figure class="shot"><img src="/initiatives/1-board.png" width="2560" height="1600" alt="Craftar Initiatives' wide screen on made-up acme data: fronts as cards with their demands and plans" loading="lazy"></figure>
     </article>
+    <!-- RELEASE: the repository must be public (links, install command, "open source"); drop this line then -->
     <article class="part p-c flip" id="communication">
       <div>
       <h2><a href="/communication/">Craftar Communication</a></h2>
@@ -147,7 +148,7 @@
       <ul>
         <li><b>Craftar Graph</b> is an Orca plugin: it reads Orca's agents and terminals and draws them.</li>
         <li><b>Craftar Initiatives</b> is an Orca plugin: it reads the initiative folder in your repository and shows it in a side panel and on a wide screen.</li>
-        <li><b>Craftar Communication</b> is an Orca plugin: it shows your team's messages in a side panel, and nothing is sent or handed to an agent until you press.</li>
+        <li><b>Craftar Communication</b> is an Orca plugin: it shows your messages with your team in a side panel, and nothing is sent or handed to an agent until you press.</li>
         <li><b>Craftar Sync</b> is a CLI and needs no Orca; the Craftar Sync plugin for Orca brings its updates and your edits to a side panel.</li>
       </ul>
     </div>
