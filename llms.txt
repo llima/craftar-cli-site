@@ -1390,6 +1390,8 @@ The plugin never writes it for you. Orca's own `orchestration check`, which the 
 
 ### What is kept, and where
 
+<!-- RELEASE: the README of the version released must say "Once it is used, the whole team sees the new computer and who made its code" first; drop this line then -->
+
 - **On the service.** It runs on Cloudflare, and its databases are created in Cloudflare's United States jurisdiction. It keeps the messages, encrypted, for the time the team chose: 12 months at first, and an owner can choose any number of days from 30 on, or no limit. The names, of people removed too, stay for as long as the team exists. It also keeps, in clear, what What the operator sees lists, but for the network addresses, which it does not store. It writes no log of names, codes or content.
 - **On your computer.** The plugin keeps the team, the drafts and the recent messages in its own folder of Orca, encrypted, and the key that opens them among its secrets in Orca. Older messages come back from the service when you scroll or search. The search runs on your computer.
 - **Encrypted**, before they leave your computer: the title and the text of a message. The computers of the team hold the keys, and the recovery code opens the history too; the service has neither. Any of those keys opens every message of its time, and it is the service that gives a message only to who wrote it and who it is for. A computer that was removed keeps the keys it had.
@@ -1411,6 +1413,8 @@ The plugin does not know which limit it was. What you see:
 - Another change says one of two things. Not done yet: the plugin keeps trying. The service did not answer: nothing was kept, and you press again.
 
 ### What stays outside
+
+<!-- RELEASE: the README of the version released must say "The service keeps who wrote to whom and when until the message would have expired" first; drop this line then -->
 
 - **What an agent read stays in its conversation**, kept by the agent's own program. No deletion and no time limit here reaches it.
 - **`--file` leaves its file on the disk**, in clear. The skill tells the agent to use `--stdin`.
