@@ -62,7 +62,7 @@ Image: Craftar Communication's panel on made-up acme data: conversations by proj
 
 Install: `orca-ide plugin install llima/craftar-communication`
 
-The command is `orca-ide` on Linux and `orca` elsewhere; it needs Orca 1.4.324 or later. The plugin is open source; the service it connects to is not.
+Or search for Craftar Communication in Orca's plugin store. The command is `orca-ide` on Linux and `orca` elsewhere; it needs Orca 1.4.324 or later. The plugin is open source; the service it connects to is not.
 
 Buttons: See Craftar Communication (https://craftar.dev/communication/), How to install (https://craftar.dev/communication/docs/#install), GitHub (https://github.com/llima/craftar-communication).
 
@@ -1318,7 +1318,7 @@ Every item, in the README → (https://github.com/llima/craftar-communication#re
 
 ### Install.
 
-- Run `orca-ide plugin install llima/craftar-communication`
+- Search for Craftar Communication in Orca's plugin store, or run `orca-ide plugin install llima/craftar-communication`
 - Approve it: the command stops, lists the capabilities, and prints the command to run again with `--approve`. What that list does not show is above.
 - Press Messages, in the bar at the bottom of the window, and create a team or join one.
 - Press Set up, so that your agents can write drafts and read what you hand over.
@@ -1342,6 +1342,8 @@ It is for people who use Orca (https://github.com/stablyai/orca) and let agents 
 Anyone with the plugin can create a team. The service can stop taking new teams, and the panel says so then.
 
 ### Install
+
+Craftar Communication is in Orca's community catalog. Search for Craftar Communication in Orca's plugin store, or install from the repository, as below.
 
 Requires Orca 1.4.324 or later. The CLI is `orca-ide` on Linux and `orca` elsewhere. Install from this repository:
 
