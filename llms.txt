@@ -1292,7 +1292,7 @@ On Cloudflare, in databases created in its United States jurisdiction. The messa
 
 The service runs on Cloudflare's free plan, whose limits all the teams share. Once a day's limit is used up, by any team or by a stranger, it can stop for everyone until midnight UTC. The room for data does not come back at midnight: when it is full, the service can refuse everything until the operator makes room. Nothing promises that it is up.
 
-<!-- RELEASE: the limits per team and per person and the 30 days are true once the server that has them is deployed; check the README then and drop this line -->
+<!-- RELEASE: the limits per team and per person and the 30 days are true once the server that has them is deployed; the README of a released version must say this first, and the version named on these pages and the changelog follow it; drop this line then -->
 
 To make room, the operator may delete a team that never had a second person or a message, has no open invitation, and to which no computer was connected for 30 days.
 
@@ -1394,11 +1394,11 @@ The plugin never writes it for you. Orca's own `orchestration check`, which the 
 
 ### When the service stops
 
-<!-- RELEASE: the limits per team and per person and the 30 days are true once the server that has them is deployed; check the README then and drop this line -->
+<!-- RELEASE: the limits per team and per person and the 30 days are true once the server that has them is deployed; the README of a released version must say this first, and the version named on these pages and the changelog follow it; drop this line then -->
 
 The service runs on Cloudflare's free plan, whose limits all the teams share. Some are for a day: once they are used up, by any team or by a stranger, the service can stop for everyone until midnight UTC. The room for data is 5 GB for all the teams together, and 1 GB for each team, and it does not come back at midnight. A team stops taking messages when it keeps 800 MB, and a person can have 200 MB of sent messages kept: deleting some makes room again. When the room for all is full, or for one team its own 1 GB, the service can refuse messages, changes and deletions, and let nobody connect, until the operator makes room. While the service is stopped, erasing messages whose time ended can be late too. To make room, the operator may delete a team that never had a second person or a message, has no open invitation, and to which no computer was connected for 30 days. A computer of that team keeps its copy, says that the service does not know the team, and offers Delete this copy. **Nothing promises that it is up**, or that it goes on: it can stop, refuse new teams or lose recent messages.
 
-<!-- RELEASE: the limits per team and per person and the 30 days are true once the server that has them is deployed; check the README then and drop this line -->
+<!-- RELEASE: the limits per team and per person and the 30 days are true once the server that has them is deployed; the README of a released version must say this first, and the version named on these pages and the changelog follow it; drop this line then -->
 
 When a message finds no room, the plugin says so and asks you to delete old ones that you wrote: it does not know whether the limit was yours or the team's. Of the other limits it does not know which one it was. What you see:
 
