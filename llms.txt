@@ -1329,8 +1329,6 @@ Craftar Communication documentation
 
 Install, the team, the panel, what is kept and where, and what was not checked. From the README of llima/craftar-communication for 0.1.1, which wins where they differ.
 
-<!-- RELEASE: this text is the README of 0.1.1 as in b423f26, not released yet; compare it with the README of the tag v0.1.1, and drop this line -->
-
 ### What it is
 
 Messages between people whose agents work on the same project, encrypted end to end. No message leaves or reaches an agent without your click.
@@ -1464,9 +1462,7 @@ The Unicode data tables in `src/unicode-marks.ts` and `src/unicode-confusables.t
 
 Every Craftar Communication release, newest first, with the pull requests it brought, as its GitHub releases (https://github.com/llima/craftar-communication/releases) list them.
 
-<!-- RELEASE: 0.1.1 is not released yet; put its day (UTC) where it says so, check the pull requests with the release, and drop this line -->
-
-### 0.1.1 ([RELEASE: date])
+### 0.1.1 (2026-12-30)
 
 - chore: release 0.1.1, with the README of the open service (https://github.com/llima/craftar-communication/pull/8)
 
