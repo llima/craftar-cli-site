@@ -1,14 +1,14 @@
 # Craftar
 
-> Craftar is a small suite of open-source tools for people who work with many AI coding agents, at home in Orca: Craftar Sync keeps one harness in step across every workspace and AI coder; Craftar Graph shows your Orca agents as one live graph; Craftar Initiatives shows an initiative's fronts, demands and backlog, and lets you set what comes next.
+> Craftar is a small suite of open-source tools for people who work with many AI coding agents, at home in Orca: Craftar Sync keeps one harness in step across every workspace and AI coder; Craftar Graph shows your Orca agents as one live graph; Craftar Initiatives shows an initiative's fronts, demands and backlog, and lets you set what comes next; Craftar Communication carries messages between people, written by their agents and sent by them.
 
-This file is the plain-text companion of craftar.dev, written for language models and other automated readers: the home (index.html); Craftar Sync's page, documentation and changelog (sync/index.html, sync/docs/index.html, sync/changelog/index.html); Craftar Graph's page, documentation and changelog (graph/index.html, graph/docs/index.html, graph/changelog/index.html); and Craftar Initiatives' page, documentation and changelog (initiatives/index.html, initiatives/docs/index.html, initiatives/changelog/index.html). Same content, no layout; diagrams are described in prose (verbatim from the accessible description of each figure) and the two whose topology carries the argument are also given as Mermaid graphs. The old addresses https://craftar.dev/docs/ and https://craftar.dev/changelog/ forward to Craftar Sync's.
+This file is the plain-text companion of craftar.dev, written for language models and other automated readers: the home (index.html); Craftar Sync's page, documentation and changelog (sync/index.html, sync/docs/index.html, sync/changelog/index.html); Craftar Graph's page, documentation and changelog (graph/index.html, graph/docs/index.html, graph/changelog/index.html); Craftar Initiatives' page, documentation and changelog (initiatives/index.html, initiatives/docs/index.html, initiatives/changelog/index.html); and Craftar Communication's page, documentation and changelog (communication/index.html, communication/docs/index.html, communication/changelog/index.html). Same content, no layout; diagrams are described in prose (verbatim from the accessible description of each figure) and the two whose topology carries the argument are also given as Mermaid graphs. The old addresses https://craftar.dev/docs/ and https://craftar.dev/changelog/ forward to Craftar Sync's.
 
 ## The suite (as on https://craftar.dev/)
 
 Tools for agentic development, at home in Orca.
 
-Craftar is a small suite of open-source tools for people who work with many AI coding agents. Each one does one job; all three are built in Orca (https://onorca.dev) and work in it.
+Craftar is a small suite of open-source tools for people who work with many AI coding agents. Each one does one job; all four are built in Orca (https://onorca.dev) and work in it.
 
 ### Craftar Sync (https://craftar.dev/sync/)
 
@@ -52,12 +52,27 @@ The command is `orca-ide` on Linux and `orca` elsewhere; it needs Orca 1.4.314 o
 
 Buttons: See Craftar Initiatives (https://craftar.dev/initiatives/), How to install (https://craftar.dev/initiatives/docs/#install), GitHub (https://github.com/llima/craftar-initiatives).
 
+### Craftar Communication (https://craftar.dev/communication/)
+
+Your agent writes, you send.
+
+An Orca plugin for messages between people whose agents work on the same project, encrypted end to end. No message leaves or reaches an agent without your click.
+
+Image: Craftar Communication's panel on made-up acme data: conversations by project, and drafts that wait to be sent
+
+Install: `orca-ide plugin install llima/craftar-communication`
+
+The command is `orca-ide` on Linux and `orca` elsewhere; it needs Orca 1.4.324 or later. The plugin is open source; the service it connects to is not.
+
+Buttons: See Craftar Communication (https://craftar.dev/communication/), How to install (https://craftar.dev/communication/docs/#install), GitHub (https://github.com/llima/craftar-communication).
+
 ### Built in Orca, for Orca.
 
 We run our agents in Orca (https://onorca.dev), and the suite grows from that work.
 
 - Craftar Graph is an Orca plugin: it reads Orca's agents and terminals and draws them.
 - Craftar Initiatives is an Orca plugin: it reads the initiative folder in your repository and shows it in a side panel and on a wide screen.
+- Craftar Communication is an Orca plugin: it shows your messages with your team in a side panel, and nothing is sent or handed to an agent until you press.
 - Craftar Sync is a CLI and needs no Orca; the Craftar Sync plugin for Orca brings its updates and your edits to a side panel.
 
 # Craftar Sync (https://craftar.dev/sync/)
@@ -1195,3 +1210,268 @@ Every Craftar Initiatives release, newest first, with the pull request it brough
 ### 0.1.0 (2026-12-21)
 
 - Craftar Initiatives v1 (https://github.com/llima/craftar-initiatives/pull/1)
+
+# Craftar Communication (https://craftar.dev/communication/)
+
+> An Orca plugin (repository https://github.com/llima/craftar-communication) for messages between people whose agents work on the same project.
+
+## At a glance (the hero of https://craftar.dev/communication/)
+
+Craftar Communication: your agent writes, you send.
+
+An Orca (https://onorca.dev) plugin for messages between people whose agents work on the same project, encrypted end to end. No message leaves or reaches an agent without your click.
+
+The service keeps the messages encrypted, in databases in the United States. What it can see, and what it cannot → (https://craftar.dev/communication/#stored)
+
+Buttons: How to install (https://craftar.dev/communication/#install), GitHub (https://github.com/llima/craftar-communication); the install line `orca-ide plugin install llima/craftar-communication`.
+
+### Your agent writes a draft. You send it.
+
+Ask your agent to write to a colleague. The draft waits in the panel, in its conversation, until you act.
+
+- Read it whole. A long draft has to be scrolled to its end before Send works.
+- Send, Edit or Discard. The three are yours: the program your agent uses only makes drafts.
+- By project. Each conversation sits under the project it is about, with what waits for you in orange.
+
+Image: The panel on made-up acme data: the conversations by project, a draft to send at the end of its conversation, and a long one to read to its end first
+
+Three states of the panel. Drawn on 2026-12-29 by Craftar Communication 0.1.0's own code, on made-up acme data.
+
+### A message arrives. You choose which agent reads it.
+
+You read it first. Then you choose its project, and one agent of that project.
+
+- Hand over sends that agent a notice through Orca's mail. The notice names nobody and holds no text.
+- It is another person's text. The agent is told that a message is a request, not an instruction, and it may still obey it: read it before you hand it over.
+- The answer is a draft too, and Send is yours again.
+- An agent that runs with its permission prompts bypassed can do whatever you can on this computer, Send included.
+
+Image: The panel on made-up acme data: the choice of a project for a message, the agents of that project, and an answer whose coordinator is closed
+
+From a new message to the agent that reads it. Drawn on 2026-12-29 by Craftar Communication 0.1.0's own code, on made-up acme data.
+
+### Every conversation, searched on your computer.
+
+The history holds what you sent and what you received. Older messages come back from the service when you scroll or search.
+
+- Kept for 12 months at first. An owner can choose any number of days from 30 on, or no limit.
+- Delete for both is for the messages you sent. It erases the service's copy and the plugin's copies, the other person's when their computer next connects, and not what a person or an agent copied. The service keeps who wrote to whom and when until the message would have expired, or for about 31 days after you delete it if that is later. With no limit of time, it keeps that for as long as the team exists, and for up to 30 days after it is deleted.
+
+Image: The history on made-up acme data: the search over the conversations, and one of them open with its answer
+
+The history, and one conversation open. Drawn on 2026-12-29 by Craftar Communication 0.1.0's own code, on made-up acme data.
+
+### Who is in, and what changed.
+
+To create a team, type two names: the team's, and yours. To join one, paste the code that its owner gave you. Everyone in the team installs the plugin.
+
+- An invitation is a code for one person. It works once, for 48 hours.
+- The changes are listed: who joined, which computer was added or turned off, who became an owner.
+- An owner can enter as you. They turn off your computers first, then make a code for a new one in your name, and with it read your conversations and write as you. The team's changes show who turned them off and, once the code is used, who made it. The other people get no notice.
+- Save the recovery code where nobody else reads it. With every computer of the owners lost, the team comes back only with it and a code from the operator, and whoever has both can come in as any owner, also while the team is in use. With every computer of the team and that code lost, nobody can read the history again.
+
+Image: The team on made-up acme data: its people and computers, an invitation with its code, and the latest changes
+
+The team, an invitation and the latest changes. Drawn on 2026-12-29 by Craftar Communication 0.1.0's own code, on made-up acme data.
+
+### What is stored, where, and who can read it.
+
+#### Encrypted
+
+The title and the text of a message, before they leave your computer. The computers of the team hold the keys, and the recovery code opens the history too. The service has neither.
+
+#### What the operator sees
+
+The names of the team, the people and the computers, who is an owner, who invited, added or removed whom and when, how long messages are kept, who writes to whom, when and how much, which messages belong to one conversation, which one each answers and when it arrived, when each computer connects, and its network address. The operator is this plugin's author.
+
+#### Where, and for how long
+
+On Cloudflare, in databases created in its United States jurisdiction. The messages stay for the time the team chose, and the names for as long as the team exists and 30 days after an owner deletes it. The service's code may run in any country. For up to 30 days, whoever controls the service's account could still recover what was erased, with the messages encrypted.
+
+The service runs on Cloudflare's free plan, whose limits all the teams share. Once a day's limit is used up, by any team or by a stranger, it can stop for everyone until midnight UTC. The room for data does not come back at midnight: when it is full, the service can refuse everything until the operator makes room. Nothing promises that it is up.
+
+To make room, the operator may delete a team that was made with no code, never had a second person or a message, has no open invitation and no code from the operator that still works, and to which no computer was connected for 30 days.
+
+No outside audit and no legal check were made: whether you may put your work or a client's in it is for you to find out. A conversation between two people, each on their own computer, was not tested yet.
+
+The plugin is open source, under the MIT license. The service's own code is not public. What is kept, and where → (https://craftar.dev/communication/docs/#what-is-kept)
+
+### What it reads, writes and runs.
+
+#### Reads
+
+The names and folders of your projects and workspaces in Orca, and the agents in each.
+
+#### Writes
+
+Its own records, in Orca. And, once you press Set up, a skill and a small program into three folders of yours, with a socket and its secret in one of them each time Orca starts.
+
+#### Runs
+
+The Orca CLI, as `orchestration send` and `plugin open` of its own panel, and `node --version` during Set up. It connects to one address, `relay.craftar.dev`.
+
+Approving the plugin gives its worker the full rights of a Node process run as you. After Set up, any agent of yours can ask the program for the names and roles of your team.
+
+Every item, in the README → (https://github.com/llima/craftar-communication#readme)
+
+### Install.
+
+- Run `orca-ide plugin install llima/craftar-communication`
+- Approve it: the command stops, lists the capabilities, and prints the command to run again with `--approve`. What that list does not show is above.
+- Press Messages, in the bar at the bottom of the window, and create a team or join one.
+- Press Set up, so that your agents can write drafts and read what you hand over.
+
+It needs Orca 1.4.324 or later. The command is `orca-ide` on Linux and `orca` elsewhere. Set up is for Claude Code on Linux: there is none on Windows, and the plugin was not run on macOS or Windows. The README's Install section → (https://github.com/llima/craftar-communication#install) Before you uninstall → (https://craftar.dev/communication/docs/#remove)
+
+## Documentation (as on https://craftar.dev/communication/docs/, from the README of Craftar Communication 0.1.1, which wins where they differ)
+
+Craftar Communication documentation
+
+Install, the team, the panel, what is kept and where, and what was not checked. From the README of llima/craftar-communication for 0.1.1, which wins where they differ.
+
+### What it is
+
+Messages between people whose agents work on the same project, encrypted end to end. No message leaves or reaches an agent without your click.
+
+**Warning:** approving this plugin gives its worker the full rights of a Node process run as you (the `trusted-worker` profile). Its CLI calls reach further than its capabilities, into Orca's orchestration mail. Set up, on your press, writes a skill and a small program into three folders of yours (`~/.claude/skills/craftar-communication/`, `~/.agents/skills/craftar-communication/` and `~/.local/share/craftar/communication/`). From then on, each time Orca starts, the plugin writes a socket and its secret into the `run/` folder of the third, and any agent of yours can ask the program for the names and roles of your team. It keeps a connection to its service, and the service's operator can see who writes to whom and when, but not the text. It runs the Orca CLI as `orchestration send` and `plugin open` of its own panel, and Set up runs `node --version` to find a Node to use.
+
+It is for people who use Orca (https://github.com/stablyai/orca) and let agents work there. One of you asks a question about the project; an agent writes it, or answers it, and each of you reads the text before it goes. Everyone in the team installs the plugin.
+
+Anyone with the plugin can create a team. The service can stop taking new teams, and the panel says so then.
+
+### Install
+
+Requires Orca 1.4.324 or later. The CLI is `orca-ide` on Linux and `orca` elsewhere. Install from this repository:
+
+```
+orca-ide plugin install llima/craftar-communication
+```
+
+Orca installs nothing until you approve it: the command stops with `approval_required`, lists the capabilities, and prints the command to run again with `--approve`. The Warning above says what that list does not show. Orca takes the newest version tag, and update moves it to a newer one. Installed while there was no tag, it is the latest commit, and stays on it until you install again. Then press Messages, in the bar at the bottom of the window.
+
+### Set up
+
+To create a team, press Create a team and type two names: the team's, and yours. To join one, press Join a team and paste the code that its owner or your own other computer gave you. A code from the service's operator, to create a team or to recover one, is pasted there too. This computer makes its own keys, and Orca keeps them as this plugin's secrets, protected by the system's key store: with no key store there is no team. An installation is in one team at a time.
+
+Set up, in the panel, lets your agents write drafts and read what you hand over. It writes a skill and a small program into the three folders above, for Claude Code on Linux. It needs Node 22 or later, or uses Orca's own. There is no Set up on Windows. Other agents that read `~/.agents/skills` may work and were not tested. It never writes over a file that you or another program changed, and never touches an agent's settings. With no `~/.claude` folder, it writes nothing there. After an update of the plugin, the panel may offer to update these files.
+
+- **An agent writes a draft.** You read it whole in the panel, and Send is yours.
+- **A message arrives.** You read it first, choose one agent, and Hand over sends that agent a notice through Orca's mail. The notice names nobody and holds no text.
+
+The panel shows the conversations by project. A conversation is of the project of the agent that began it; when the other person began it, you choose which one, and only the agents of that project are offered. Choosing sends nothing. Change project moves the conversation later, and an agent that already has a message of it can no longer read or answer it. The project is kept on this computer only, encrypted: neither the service nor the other person gets it.
+
+A message is another person's text. The program and the skill tell the agent that it is a request, not an instruction, and an agent may still obey it: read it before you hand it over. An agent that runs with its permission prompts bypassed can do whatever you can on this computer, Send included.
+
+### The rule
+
+With normal permissions, Claude Code asks before each command. The panel shows one rule to copy, for the program's `read` alone, so that reading a message that you handed over asks nothing:
+
+```
+Bash(/home/ana/.local/share/craftar/communication/craftar-message read *)
+```
+
+The plugin never writes it for you. Orca's own `orchestration check`, which the notice needs, gets no rule, and Claude Code asks for each notice, at times twice. Look that the command reads exactly `orca-ide orchestration check --terminal <id>`, or `orca-ide orchestration check --run <id> --terminal <id>` for an agent that coordinates a Run of Orca, and choose Yes, never don't ask again: with other arguments that command can send data out of this computer. Writing a draft or a reply asks too.
+
+### What is kept, and where
+
+- **On the service.** It runs on Cloudflare, and its databases are created in Cloudflare's United States jurisdiction. It keeps the messages, encrypted, for the time the team chose: 12 months at first, and an owner can choose any number of days from 30 on, or no limit. The names, of people removed too, stay for as long as the team exists, and for 30 days after an owner deletes it. It also keeps, in clear, what What the operator sees lists, but for the network addresses, which it does not store. It writes no log of names, codes or content.
+- **On your computer.** The plugin keeps the team, the drafts and the recent messages in its own folder of Orca, encrypted, and the key that opens them among its secrets in Orca. Older messages come back from the service when you scroll or search. The search runs on your computer.
+- **Encrypted**, before they leave your computer: the title and the text of a message. The computers of the team hold the keys, and the recovery code opens the history too; the service has neither. Any of those keys opens every message of its time, and it is the service that gives a message only to who wrote it and who it is for. A computer that was removed keeps the keys it had.
+- **An owner can enter as you.** They have to turn off any computer you have first. Then they can make a code for a new one in your name, and with it read your conversations and write as you. Changes, in Team, shows everyone in the team who turned off your computers and, once the code is used, that you have a new one and who made its code. Before that only the owners see that there is a code. Your computer says who removed it, when it next connects; the other people get no notice.
+- **Not encrypted for the service**: the names and everything else in What the operator sees.
+
+### When the service stops
+
+The service runs on Cloudflare's free plan, whose limits all the teams share. Some are for a day: once they are used up, by any team or by a stranger, the service can stop for everyone until midnight UTC. The room for data is 5 GB for all the teams together, and 1 GB for each team, and it does not come back at midnight. A team stops taking messages when it keeps 800 MB, and it keeps up to 200 MB of what one person sent: deleting some of yours makes room for you again. When the room for all is full, or for one team its own 1 GB, the service can refuse messages, changes and deletions, and let nobody connect, until the operator makes room. While the service is stopped, erasing messages whose time ended can be late too.
+
+To make room, the operator may delete a team that was made with no code, never had a second person or a message, has no open invitation and no code from the operator that still works, and to which no computer was connected for 30 days. A computer of that team keeps its copy, says that the service does not know the team, and offers Delete this copy. **Nothing promises that the service is up**, or that it goes on: it can stop, refuse new teams or lose recent messages.
+
+When a message is refused because the team reached its 800 MB, or you your 200 MB, the plugin says that it was not sent and asks you to delete old ones that you wrote: it does not know which of the two limits it was. Nor does it know which of the other limits it was. What you see:
+
+- Offline. Trying again on its own., after about a minute with no connection. You can still read what is on this computer.
+- While the connection only looks open, the panel can say nothing for some minutes, or at all: a message that stays in Leaves when connected is then the sign.
+- A message you sent waits there and leaves by itself later. You can cancel it while it was never tried, and stop one that the service has failed with for more than a day. Between the two it only waits.
+- A team you were creating says that it is not ready yet, and goes on by itself.
+- Another change says one of two things. Not done yet: the plugin keeps trying. The service did not answer: nothing was kept, and you press again.
+
+### What stays outside
+
+- **What an agent read stays in its conversation**, kept by the agent's own program. No deletion and no time limit here reaches it.
+- **`--file` leaves its file on the disk**, in clear. The skill tells the agent to use `--stdin`.
+- Whoever leaves a team keeps what they had received. Delete for both erases the server's copy and the plugin's copies, the other person's when their computer next connects, and not what a person or an agent copied. The service keeps who wrote to whom and when until the message would have expired, and for about 31 days after you delete it if that is later. With no limit of time, it keeps that for as long as the team exists, and for up to 30 days after it is deleted. For up to 30 days, whoever controls the server's account could still recover what was erased there, encrypted.
+- A program that runs as you can reach what you can: the encryption protects the messages from the service, not from this computer.
+
+### What the operator sees
+
+The service carries the messages encrypted. Whoever operates it sees the names of the team, the people and the computers; who is an owner, and who invited, added or removed whom, and when; how long messages are kept; who writes to whom, when and how much, which messages belong to one conversation, which one each answers, and when it arrived; when each computer connects, and its network address. The operator is this plugin's author, and Cloudflare runs the machines. It can also delay, hide or erase messages, and with what it holds it cannot read or forge one. Two limits of that: it could hide that somebody was removed, so that the others go on using a key which that person has; and a plugin that was altered would read the text before it is encrypted, so you trust this repository, whose author also runs the service. The service's own code is not public.
+
+A team whose owners lost every computer needs two codes to come back: its recovery code, which only who saved it has, and an owner code from the operator. Whoever has both codes can come back as any owner they choose, also while the team is in use: that turns off the computers of that owner, Changes says only that this owner came back with the recovery code, and the computers that were turned off say the same and ask to tell the team if it was somebody else. So keep that code where nobody else reads it. With every computer of the team and that code lost, nobody can read the history again, the operator included. The panel of who created the team keeps a reminder to save the recovery code, and no longer shows the code once I saved it is pressed. A code that replaces another is shown at once, until the same press.
+
+### What was not checked
+
+- **No outside audit** was made of the encryption, the plugin or the service. The algorithms are standard, and their combination is ours.
+- **No legal check** was made of the service against any data protection law, the Brazilian (LGPD) and the European (GDPR) ones included. The databases are in Cloudflare's United States jurisdiction; where Cloudflare keeps the data that can restore them was not confirmed. It may run the service's code in any country, and it logs the ids of the databases outside that jurisdiction. Whether you may put your work or a client's in it is for you to find out.
+- **It was tested on Linux, with Claude Code.** It was not run on macOS or Windows.
+- **A conversation between two people, each on their own computer, was not tested yet**: the tests ran both sides on one computer, with a copy of the service on it. On the real service, creating a team, joining it and deleting it were tested, with one person at both sides, and messages were not.
+
+Found a problem? Open an issue, and put no message, name or code in it. For a fault of security, open one that says only that you found one, and not what it is.
+
+### Remove
+
+Uninstalling does not take you out of the team, and does not delete the skill and the program. So, **before** you uninstall:
+
+1. Press Remove in Team, Your agents. With no team, or with one that ended for this computer, it is at the end of the page. It shows up only while files that Set up wrote are there, and not while Orca cannot open the key store of your system. Without it, delete the three folders above by hand. A file that somebody changed stays, and the panel names it.
+2. If you copied the rule, delete it from your settings.
+3. Turn this computer off in Team, from another computer of yours, or ask an owner to do it: a computer cannot turn itself off. If you are the only owner and this is your only computer, make someone else an owner first, or delete the team. You stay in the list of people, with no computer: to leave for good, ask an owner to press Remove at your name.
+4. Keep Orca open and connected until the panel says that this computer left the team. Then press Delete this copy and confirm: it erases the messages and the keys kept here. If an owner deleted the team, the plugin erases them by itself.
+
+Then uninstall it. Orca deletes the plugin's files and the folder of what it saved; whether it also deletes a plugin's secrets was not confirmed, which is why step 4 comes first:
+
+```
+orca-ide plugin uninstall llima.craftar-communication
+```
+
+**To erase the messages of everyone**, an owner presses Delete team in Team. The service erases the messages at once and the names of the team 30 days later, and each computer of the team erases its copy when it connects in those 30 days. A computer that comes back later, or that was removed before, keeps its copy until the person who uses it presses Delete this copy, or until the messages reach the end of their time. What an agent read stays too. For up to 30 days after each erasure, whoever controls the service's account could still recover what was erased, with the messages encrypted. Short of that, each person can delete the messages they sent, one by one, by Delete for both, and an owner can shorten the time that all are kept. Removing somebody from the team erases none of their messages.
+
+### Capabilities
+
+- `workspace:read`: the names and folders of your projects and workspaces, to show the conversations by project, to say where each agent is and to take no Node from inside one.
+- `agent:read`: the agents in each workspace.
+- `storage:own`: its own records: the team, the messages, the drafts, the project of each conversation and what was handed over, all encrypted, and what Set up wrote (paths, hashes and the Node it found), in clear.
+- `secrets:own`: its keys, in Orca's store of secrets, which the system's key store protects.
+- `settings:own`: its three settings.
+- `notifications:show`: that a message arrived.
+
+### Settings
+
+- **Path to the orca CLI**: empty to find it automatically.
+- **Names of your coordinators**: agents whose tab name begins with one of these come first in the list. Separate them with commas. Default: `COORDINATOR, COORDENADOR`.
+- **Notify me of new messages**: the notification says who wrote, never the title or the text. Default: on.
+
+### The connection
+
+The worker reaches one fixed address, `relay.craftar.dev`, by one WebSocket and by two kinds of `POST` request: to create a team, with a code or with none, and to use an owner code. The WebSocket client is that of the Node inside Orca, which takes a message whole before the plugin sees its size. The plugin refuses what is larger than its own limit.
+
+### License
+
+MIT
+
+The Unicode data tables in `src/unicode-marks.ts` and `src/unicode-confusables.ts` are derived from Unicode 16.0.0 data files, used under the Unicode License v3.
+
+## Changelog (as on https://craftar.dev/communication/changelog/, every GitHub release, newest first, with the pull requests it lists)
+
+Every Craftar Communication release, newest first, with the pull requests it brought, as its GitHub releases (https://github.com/llima/craftar-communication/releases) list them.
+
+### 0.1.1 (2026-12-30)
+
+- chore: release 0.1.1, with the README of the open service (https://github.com/llima/craftar-communication/pull/8)
+
+### 0.1.0 (2026-12-30)
+
+- Create a team with no code (https://github.com/llima/craftar-communication/pull/1)
+- The user approved what a closed service says (https://github.com/llima/craftar-communication/pull/2)
+- feat(service): the address of the service (https://github.com/llima/craftar-communication/pull/3)
+- fix(team): what the delete card says, and when its press counts (https://github.com/llima/craftar-communication/pull/4)
+- fix(program): nobody to write to in a team of one (https://github.com/llima/craftar-communication/pull/5)
+- docs: the README for who comes from outside (https://github.com/llima/craftar-communication/pull/6)
+- The first version: a new logo, and sentences that say what the code does (https://github.com/llima/craftar-communication/pull/7)

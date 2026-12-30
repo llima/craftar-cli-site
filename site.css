@@ -13,6 +13,7 @@
   --steel-soft: rgba(127,180,214,.14);
   --ok: #7BC48A;
   --warn: #E0B35A;
+  --violet: #B7A1E8;
   --display: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
   --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   --mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
@@ -58,12 +59,13 @@ nav .brand { display: inline-flex; align-items: center; gap: 8px; }
 nav .pname { font-family: var(--display); font-weight: 800; font-size: 19px; line-height: 1; letter-spacing: -.04em; text-decoration: none; color: var(--ember); }
 nav .brand.graph .pname { color: var(--steel); }
 nav .brand.initiatives .pname { color: var(--ok); }
+nav .brand.communication .pname { color: var(--violet); }
 /* the menu and the GitHub button sit together at the right */
 nav .nr { display: flex; align-items: center; gap: 28px; }
 @media (max-width: 960px) { nav .nr, nav ul { gap: 18px; } nav ul { font-size: 14px; } }
 @media (max-width: 860px) { nav .btn { padding: 8px 10px; } nav .btn .ght { display: none; } }
-/* the longest product name needs about 555px in one row */
-@media (max-width: 600px) { .initiatives nav { flex-wrap: wrap; row-gap: 12px; } }
+/* the longest product names need about 575px in one row */
+@media (max-width: 600px) { .initiatives nav, .communication nav { flex-wrap: wrap; row-gap: 12px; } }
 @media (max-width: 520px) { nav { flex-wrap: wrap; row-gap: 12px; } nav .nr { gap: 14px; } nav ul { flex-wrap: wrap; gap: 8px 14px; } }
 .btn {
   display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: var(--r);
@@ -130,9 +132,10 @@ td code { font-size: 12.5px; color: var(--muted); }
 .doc-entry .id { font-family: var(--mono); font-size: 12px; color: var(--faint); letter-spacing: .08em; margin-bottom: 8px; }
 .doc-entry h2 { font-size: 22px; }
 
-/* the plugins' product pages (/graph/, /initiatives/), <body class="plugin">, and the home's rows, <div class="plugin rows">: the hero, the feature parts, the facts, the install steps */
+/* the plugins' product pages (/graph/, /initiatives/, /communication/), <body class="plugin">, and the home's rows, <div class="plugin rows">: the hero, the feature parts, the facts, the install steps */
 .plugin { --accent: var(--steel); }
 .plugin.initiatives { --accent: var(--ok); }
+.plugin.communication { --accent: var(--violet); }
 .plugin .hero { padding-block: 64px 72px; border-top: 0; text-align: center; }
 .plugin .hero h1 { max-width: 20ch; margin-inline: auto; }
 .plugin .hero .lede { max-width: 64ch; margin: 22px auto 0; }

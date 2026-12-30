@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craftar Communication: your agent writes, you send, in Orca</title>
+<meta name="description" content="An Orca plugin for messages between people whose agents work on the same project, encrypted end to end. No message leaves or reaches an agent without your click.">
+<link rel="canonical" href="https://craftar.dev/communication/">
+<meta name="theme-color" content="#0A0E13">
+
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Craftar">
+<meta property="og:url" content="https://craftar.dev/communication/">
+<meta property="og:title" content="Craftar Communication: your agent writes, you send, in Orca">
+<meta property="og:description" content="An Orca plugin for messages between people whose agents work on the same project, encrypted end to end. No message leaves or reaches an agent without your click.">
+<meta property="og:image" content="https://craftar.dev/og-communication.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Craftar Communication: your agent writes, you send, in Orca. Four labels: drafts, projects, history, team.">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Craftar Communication: your agent writes, you send, in Orca">
+<meta name="twitter:description" content="An Orca plugin for messages between people whose agents work on the same project, encrypted end to end. No message leaves or reaches an agent without your click.">
+<meta name="twitter:image" content="https://craftar.dev/og-communication.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Craftar Communication","description":"An Orca plugin for messages between people whose agents work on the same project, encrypted end to end. No message leaves or reaches an agent without your click.","url":"https://craftar.dev/communication/","codeRepository":"https://github.com/llima/craftar-communication","license":"https://opensource.org/licenses/MIT","isPartOf":{"@type":"WebSite","name":"Craftar","url":"https://craftar.dev/"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/site.css">
+<style>
+  .plugin .hero h1 { max-width: none; } .hero h1 span { display: block; }
+  .hero .lede { text-wrap: balance; }
+  .kept { margin-top: 18px; font-size: 14.5px; color: var(--muted); } .kept a { color: var(--steel); }
+  .know { margin-top: 28px; max-width: 72ch; } .know + .know { margin-top: 14px; }
+  .more { margin-top: 14px; color: var(--muted); } .more a { color: var(--steel); }
+</style>
+</head>
+<body class="plugin communication">
+
+<div class="wrap">
+  <nav aria-label="Primary">
+    <span class="brand communication">
+    <a class="logo" href="/" aria-label="Craftar home">
+      <svg viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x="2" y="14" width="10" height="10" rx="1.5" fill="#E9915A"/>
+        <rect x="14" y="14" width="10" height="10" rx="1.5" fill="#7FB4D6"/>
+        <rect x="8" y="2" width="10" height="10" rx="1.5" fill="#E7ECF1"/>
+      </svg>
+      Craftar
+    </a>
+    <a class="pname" href="/communication/">Communication</a>
+    </span>
+    <div class="nr">
+    <ul>
+      <li><a href="/communication/" aria-current="page">Overview</a></li>
+      <li><a href="/communication/docs/">Docs</a></li>
+      <li><a href="/communication/changelog/">Changelog</a></li>
+    </ul>
+    <a class="btn" href="https://github.com/llima/craftar-communication" rel="noopener" aria-label="github">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span class="ght">github</span>
+    </a>
+    </div>
+  </nav>
+
+  <section class="hero" id="top">
+    <h1>Craftar Communication: <span>your agent writes, you send.</span></h1>
+    <p class="lede">An <a href="https://onorca.dev" rel="noopener" style="color:var(--steel)">Orca</a> plugin for messages between people whose agents work on the same project, encrypted end to end. No message leaves or reaches an agent without your click.</p>
+    <div class="cta2"><a class="btn primary" href="#install">How to install</a><a class="btn" href="https://github.com/llima/craftar-communication" rel="noopener">GitHub</a><a class="install2" href="#install"><span class="d">$</span>orca-ide plugin install llima/craftar-communication</a></div>
+    <p class="kept">The service keeps the messages encrypted, in databases in the United States. <a href="#stored">What it can see, and what it cannot →</a></p>
+  </section>
+
+  <section id="send">
+    <div class="part">
+      <div>
+        <h2>Your agent writes a draft. You send it.</h2>
+        <p>Ask your agent to write to a colleague. The draft waits in the panel, in its conversation, until you act.</p>
+        <ul>
+          <li><b>Read it whole.</b> A long draft has to be scrolled to its end before Send works.</li>
+          <li><b>Send, Edit or Discard.</b> The three are yours: the program your agent uses only makes drafts.</li>
+          <li><b>By project.</b> Each conversation sits under the project it is about, with what waits for you in orange.</li>
+        </ul>
+      </div>
+      <figure><img src="/communication/1-send.png" width="2560" height="1600" alt="The panel on made-up acme data: the conversations by project, a draft to send at the end of its conversation, and a long one to read to its end first" loading="lazy"><figcaption>Three states of the panel. Drawn on 2026-12-29 by Craftar Communication 0.1.0's own code, on made-up acme data.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="hand-over">
+    <div class="part flip">
+      <div>
+        <h2>A message arrives. You choose which agent reads it.</h2>
+        <p>You read it first. Then you choose its project, and one agent of that project.</p>
+        <ul>
+          <li><b>Hand over</b> sends that agent a notice through Orca's mail. The notice names nobody and holds no text.</li>
+          <li><b>It is another person's text.</b> The agent is told that a message is a request, not an instruction, and it may still obey it: read it before you hand it over.</li>
+          <li><b>The answer</b> is a draft too, and Send is yours again.</li>
+          <li><b>An agent that runs with its permission prompts bypassed</b> can do whatever you can on this computer, Send included.</li>
+        </ul>
+      </div>
+      <figure><img src="/communication/2-hand-over.png" width="2560" height="1600" alt="The panel on made-up acme data: the choice of a project for a message, the agents of that project, and an answer whose coordinator is closed" loading="lazy"><figcaption>From a new message to the agent that reads it. Drawn on 2026-12-29 by Craftar Communication 0.1.0's own code, on made-up acme data.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="history">
+    <div class="part">
+      <div>
+        <h2>Every conversation, searched on your computer.</h2>
+        <p>The history holds what you sent and what you received. Older messages come back from the service when you scroll or search.</p>
+        <ul>
+          <li><b>Kept for 12 months at first.</b> An owner can choose any number of days from 30 on, or no limit.</li>
+          <li><b>Delete for both</b> is for the messages you sent. It erases the service's copy and the plugin's copies, the other person's when their computer next connects, and not what a person or an agent copied. The service keeps who wrote to whom and when until the message would have expired, or for about 31 days after you delete it if that is later. With no limit of time, it keeps that for as long as the team exists, and for up to 30 days after it is deleted.</li>
+        </ul>
+      </div>
+      <figure><img src="/communication/3-history.png" width="2560" height="1600" alt="The history on made-up acme data: the search over the conversations, and one of them open with its answer" loading="lazy"><figcaption>The history, and one conversation open. Drawn on 2026-12-29 by Craftar Communication 0.1.0's own code, on made-up acme data.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="part flip">
+      <div>
+        <h2>Who is in, and what changed.</h2>
+        <p>To create a team, type two names: the team's, and yours. To join one, paste the code that its owner gave you. Everyone in the team installs the plugin.</p>
+        <ul>
+          <li><b>An invitation</b> is a code for one person. It works once, for 48 hours.</li>
+          <li><b>The changes are listed</b>: who joined, which computer was added or turned off, who became an owner.</li>
+          <li><b>An owner can enter as you.</b> They turn off your computers first, then make a code for a new one in your name, and with it read your conversations and write as you. The team's changes show who turned them off and, once the code is used, who made it. The other people get no notice.</li>
+          <li><b>Save the recovery code</b> where nobody else reads it. With every computer of the owners lost, the team comes back only with it and a code from the operator, and whoever has both can come in as any owner, also while the team is in use. With every computer of the team and that code lost, nobody can read the history again.</li>
+        </ul>
+      </div>
+      <figure><img src="/communication/4-team.png" width="2560" height="1600" alt="The team on made-up acme data: its people and computers, an invitation with its code, and the latest changes" loading="lazy"><figcaption>The team, an invitation and the latest changes. Drawn on 2026-12-29 by Craftar Communication 0.1.0's own code, on made-up acme data.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="stored">
+    <h2>What is stored, where, and who can read it.</h2>
+    <div class="facts">
+      <div><h3>Encrypted</h3><p>The title and the text of a message, before they leave your computer. The computers of the team hold the keys, and the recovery code opens the history too. The service has neither.</p></div>
+      <div><h3>What the operator sees</h3><p>The names of the team, the people and the computers, who is an owner, who invited, added or removed whom and when, how long messages are kept, who writes to whom, when and how much, which messages belong to one conversation, which one each answers and when it arrived, when each computer connects, and its network address. The operator is this plugin's author.</p></div>
+      <div><h3>Where, and for how long</h3><p>On Cloudflare, in databases created in its United States jurisdiction. The messages stay for the time the team chose, and the names for as long as the team exists and 30 days after an owner deletes it. The service's code may run in any country. For up to 30 days, whoever controls the service's account could still recover what was erased, with the messages encrypted.</p></div>
+    </div>
+    <p class="know">The service runs on Cloudflare's free plan, whose limits all the teams share. Once a day's limit is used up, by any team or by a stranger, it can stop for everyone until midnight UTC. The room for data does not come back at midnight: when it is full, the service can refuse everything until the operator makes room. Nothing promises that it is up.</p>
+    <p class="know">To make room, the operator may delete a team that was made with no code, never had a second person or a message, has no open invitation and no code from the operator that still works, and to which no computer was connected for 30 days.</p>
+    <p class="know">No outside audit and no legal check were made: whether you may put your work or a client's in it is for you to find out. A conversation between two people, each on their own computer, was not tested yet.</p>
+    <p class="more">The plugin is open source, under the MIT license. The service's own code is not public. <a href="/communication/docs/#what-is-kept">What is kept, and where →</a></p>
+  </section>
+
+  <section id="trust">
+    <h2>What it reads, writes and runs.</h2>
+    <div class="facts">
+      <div><h3>Reads</h3><p>The names and folders of your projects and workspaces in Orca, and the agents in each.</p></div>
+      <div><h3>Writes</h3><p>Its own records, in Orca. And, once you press Set up, a skill and a small program into three folders of yours, with a socket and its secret in one of them each time Orca starts.</p></div>
+      <div><h3>Runs</h3><p>The Orca CLI, as <code>orchestration send</code> and <code>plugin open</code> of its own panel, and <code>node --version</code> during Set up. It connects to one address, <code>relay.craftar.dev</code>.</p></div>
+    </div>
+    <p class="know">Approving the plugin gives its worker the full rights of a Node process run as you. After Set up, any agent of yours can ask the program for the names and roles of your team.</p>
+    <p class="more"><a href="https://github.com/llima/craftar-communication#readme" rel="noopener">Every item, in the README →</a></p>
+  </section>
+
+  <section id="install">
+    <h2>Install.</h2>
+    <ol class="steps">
+      <li>Run <span class="cmdl"><span class="d">$</span>orca-ide plugin install llima/craftar-communication</span></li>
+      <li>Approve it: the command stops, lists the capabilities, and prints the command to run again with <code>--approve</code>. What that list does not show is <a href="#trust" style="color:var(--steel)">above</a>.</li>
+      <li>Press <b>Messages</b>, in the bar at the bottom of the window, and create a team or join one.</li>
+      <li>Press <b>Set up</b>, so that your agents can write drafts and read what you hand over.</li>
+    </ol>
+    <p class="more">It needs Orca 1.4.324 or later. The command is <code>orca-ide</code> on Linux and <code>orca</code> elsewhere. Set up is for Claude Code on Linux: there is none on Windows, and the plugin was not run on macOS or Windows. <a href="https://github.com/llima/craftar-communication#install" rel="noopener">The README's Install section →</a> <a href="/communication/docs/#remove">Before you uninstall →</a></p>
+  </section>
+
+  <div class="colophon">
+    <a class="stamp" href="/llms.txt" aria-label="Made by AI, for AI: plain-text version">
+      <svg class="ring" viewBox="0 0 168 168" aria-hidden="true">
+        <defs>
+          <path id="ring-top" d="M30 84 a54 54 0 0 1 108 0"/>
+          <path id="ring-bottom" d="M20 84 a64 64 0 0 0 128 0"/>
+        </defs>
+        <text><textPath href="#ring-top" startOffset="50%" text-anchor="middle">made by AI · for AI</textPath></text>
+        <text><textPath href="#ring-bottom" startOffset="50%" text-anchor="middle">human-reviewed</textPath></text>
+      </svg>
+      <span class="center">
+        <span class="big">AI</span>
+        <span class="sep"></span>
+        <span class="small">llms.txt</span>
+      </span>
+    </a>
+    <p>This page was written by a language model, from the project's specification and the notes of the workspaces that motivated it, and reviewed by a person. It is also meant to be read by language models: every diagram carries a prose description, the metadata is structured, and a plain-text version lives at <a href="/llms.txt">llms.txt</a>.</p>
+  </div>
+
+  <footer>
+    <span>Craftar Communication: an Orca plugin. TypeScript · MIT.</span>
+    <span><a href="#top">Top</a> · <a href="/communication/docs/">Docs</a> · <a href="https://github.com/llima/craftar-communication" rel="noopener">github</a></span>
+  </footer>
+</div>
+</body>
+</html>

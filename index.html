@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Craftar: tools for agentic development, at home in Orca</title>
-<meta name="description" content="Open-source tools for working with AI coding agents. Craftar Sync keeps one harness in step across every workspace and AI coder; Craftar Graph shows your Orca agents as one live graph; Craftar Initiatives shows an initiative's fronts, demands and backlog, and lets you set what comes next.">
+<meta name="description" content="Open-source tools for working with AI coding agents. Craftar Sync keeps one harness in step across every workspace and AI coder; Craftar Graph shows your Orca agents as one live graph; Craftar Initiatives shows an initiative's fronts, demands and backlog, and lets you set what comes next; Craftar Communication carries messages between people, written by their agents and sent by them.">
 <link rel="canonical" href="https://craftar.dev/">
 <meta name="theme-color" content="#0A0E13">
 
@@ -17,19 +17,19 @@
 <meta property="og:site_name" content="Craftar">
 <meta property="og:url" content="https://craftar.dev/">
 <meta property="og:title" content="Craftar: tools for agentic development, at home in Orca">
-<meta property="og:description" content="Open-source tools for working with AI coding agents. Craftar Sync keeps one harness in step across every workspace and AI coder; Craftar Graph shows your Orca agents as one live graph; Craftar Initiatives shows an initiative's fronts, demands and backlog, and lets you set what comes next.">
+<meta property="og:description" content="Open-source tools for working with AI coding agents. Craftar Sync keeps one harness in step across every workspace and AI coder; Craftar Graph shows your Orca agents as one live graph; Craftar Initiatives shows an initiative's fronts, demands and backlog, and lets you set what comes next; Craftar Communication carries messages between people, written by their agents and sent by them.">
 <meta property="og:image" content="https://craftar.dev/og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Craftar: tools for agentic development, in Orca. Three tools: Craftar Sync, one harness synced to every workspace, Craftar Graph, see every agent at work, and Craftar Initiatives, see the work, set what comes next.">
+<meta property="og:image:alt" content="Craftar: tools for agentic development, in Orca. Four tools: Craftar Sync, one harness synced to every workspace, Craftar Graph, see every agent at work, Craftar Initiatives, see the work, set what comes next, and Craftar Communication, your agent writes, you send.">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Craftar: tools for agentic development, at home in Orca">
-<meta name="twitter:description" content="Open-source tools for working with AI coding agents. Craftar Sync keeps one harness in step across every workspace and AI coder; Craftar Graph shows your Orca agents as one live graph; Craftar Initiatives shows an initiative's fronts, demands and backlog, and lets you set what comes next.">
+<meta name="twitter:description" content="Open-source tools for working with AI coding agents. Craftar Sync keeps one harness in step across every workspace and AI coder; Craftar Graph shows your Orca agents as one live graph; Craftar Initiatives shows an initiative's fronts, demands and backlog, and lets you set what comes next; Craftar Communication carries messages between people, written by their agents and sent by them.">
 <meta name="twitter:image" content="https://craftar.dev/og.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Craftar","url":"https://craftar.dev/","description":"Open-source tools for working with AI coding agents. Craftar Sync keeps one harness in step across every workspace and AI coder; Craftar Graph shows your Orca agents as one live graph; Craftar Initiatives shows an initiative's fronts, demands and backlog, and lets you set what comes next.","hasPart":[{"@type":"SoftwareSourceCode","name":"Craftar Sync","url":"https://craftar.dev/sync/","codeRepository":"https://github.com/llima/craftar-cli"},{"@type":"SoftwareSourceCode","name":"Craftar Graph","url":"https://craftar.dev/graph/","codeRepository":"https://github.com/llima/craftar-graph"},{"@type":"SoftwareSourceCode","name":"Craftar Initiatives","url":"https://craftar.dev/initiatives/","codeRepository":"https://github.com/llima/craftar-initiatives"}]}
+{"@context":"https://schema.org","@type":"WebSite","name":"Craftar","url":"https://craftar.dev/","description":"Open-source tools for working with AI coding agents. Craftar Sync keeps one harness in step across every workspace and AI coder; Craftar Graph shows your Orca agents as one live graph; Craftar Initiatives shows an initiative's fronts, demands and backlog, and lets you set what comes next; Craftar Communication carries messages between people, written by their agents and sent by them.","hasPart":[{"@type":"SoftwareSourceCode","name":"Craftar Sync","url":"https://craftar.dev/sync/","codeRepository":"https://github.com/llima/craftar-cli"},{"@type":"SoftwareSourceCode","name":"Craftar Graph","url":"https://craftar.dev/graph/","codeRepository":"https://github.com/llima/craftar-graph"},{"@type":"SoftwareSourceCode","name":"Craftar Initiatives","url":"https://craftar.dev/initiatives/","codeRepository":"https://github.com/llima/craftar-initiatives"},{"@type":"SoftwareSourceCode","name":"Craftar Communication","url":"https://craftar.dev/communication/","codeRepository":"https://github.com/llima/craftar-communication"}]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -39,7 +39,7 @@
   .hero h1 { max-width: 22ch; margin-inline: auto; font-size: clamp(32px, 3.6vw, 46px); }
   .hero .lede { max-width: 64ch; margin: 24px auto 0; }
   /* the products: one wide row each, on the shared .part of the product pages */
-  .p-s { --accent: var(--ember); } .p-g { --accent: var(--steel); } .p-i { --accent: var(--ok); }
+  .p-s { --accent: var(--ember); } .p-g { --accent: var(--steel); } .p-i { --accent: var(--ok); } .p-c { --accent: var(--violet); }
   .rows .part { padding-block: 72px; border-top: 1px solid var(--seam); align-items: center; }
   .rows .part:first-child { border-top: 0; padding-top: 24px; }
   .rows .part h2 a { text-decoration: none; color: var(--text); }
@@ -53,7 +53,7 @@
   /* each capture is framed by CSS on the part that reads at this size; the file is the whole one */
   .rows .part .shot { aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--seam-2); border-top: 3px solid var(--accent); border-radius: 10px; }
   .rows .part .shot img { width: var(--z); max-width: none; margin: var(--t, 0) 0 0 var(--l, 0); border: 0; border-radius: 0; }
-  .p-s .shot { --z: 200%; --l: -100%; } .p-g .shot { --z: 231%; --l: -88%; --t: -19%; } .p-i .shot { --z: 142%; }
+  .p-s .shot { --z: 200%; --l: -100%; } .p-g .shot { --z: 231%; --l: -88%; --t: -19%; } .p-i .shot { --z: 142%; } .p-c .shot { --z: 150%; } .rows .p-c .cmd { font-size: 12.5px; } .rows .p-c .btn { padding-inline: 11px; }
   .orca { border-top: 1px solid var(--seam); padding-block: 64px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 48px; align-items: start; }
   .orca h2 { font-size: clamp(22px, 2.4vw, 30px); }
   .orca p { color: var(--muted); margin: 0 0 14px; }
@@ -79,6 +79,7 @@
       <li><a href="/sync/">Sync</a></li>
       <li><a href="/graph/">Graph</a></li>
       <li><a href="/initiatives/">Initiatives</a></li>
+      <li><a href="/communication/">Communication</a></li>
     </ul>
     <a class="btn" href="https://github.com/llima" rel="noopener" aria-label="github">
       <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -89,7 +90,7 @@
 
   <section class="hero" id="top">
     <h1>Tools for agentic development, at home in Orca.</h1>
-    <p class="lede">Craftar is a small suite of open-source tools for people who work with many AI coding agents. Each one does one job; all three are built in <a href="https://onorca.dev" rel="noopener" style="color:var(--steel)">Orca</a> and work in it.</p>
+    <p class="lede">Craftar is a small suite of open-source tools for people who work with many AI coding agents. Each one does one job; all four are built in <a href="https://onorca.dev" rel="noopener" style="color:var(--steel)">Orca</a> and work in it.</p>
   </section>
 
   <div class="plugin rows">
@@ -126,6 +127,17 @@
       </div>
       <figure class="shot"><img src="/initiatives/1-board.png" width="2560" height="1600" alt="Craftar Initiatives' wide screen on made-up acme data: fronts as cards with their demands and plans" loading="lazy"></figure>
     </article>
+    <article class="part p-c flip" id="communication">
+      <div>
+      <h2><a href="/communication/">Craftar Communication</a></h2>
+      <p class="tag">Your agent writes, you send.</p>
+      <p>An Orca plugin for messages between people whose agents work on the same project, encrypted end to end. No message leaves or reaches an agent without your click.</p>
+      <div class="cmd"><span class="d">$</span>orca-ide plugin install llima/craftar-communication</div>
+      <p class="os">The command is <code>orca-ide</code> on Linux and <code>orca</code> elsewhere; it needs Orca 1.4.324 or later. The plugin is open source; the service it connects to is not.</p>
+      <div class="row"><a class="btn primary" href="/communication/">See Craftar Communication</a><a class="btn" href="/communication/docs/#install">How to install</a><a class="btn" href="https://github.com/llima/craftar-communication" rel="noopener">GitHub</a></div>
+      </div>
+      <figure class="shot"><img src="/communication/1-send.png" width="2560" height="1600" alt="Craftar Communication's panel on made-up acme data: conversations by project, and drafts that wait to be sent" loading="lazy"></figure>
+    </article>
   </div>
 
   <section class="orca" id="orca">
@@ -135,6 +147,7 @@
       <ul>
         <li><b>Craftar Graph</b> is an Orca plugin: it reads Orca's agents and terminals and draws them.</li>
         <li><b>Craftar Initiatives</b> is an Orca plugin: it reads the initiative folder in your repository and shows it in a side panel and on a wide screen.</li>
+        <li><b>Craftar Communication</b> is an Orca plugin: it shows your messages with your team in a side panel, and nothing is sent or handed to an agent until you press.</li>
         <li><b>Craftar Sync</b> is a CLI and needs no Orca; the Craftar Sync plugin for Orca brings its updates and your edits to a side panel.</li>
       </ul>
     </div>
