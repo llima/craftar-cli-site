@@ -54,8 +54,6 @@ Buttons: See Craftar Initiatives (https://craftar.dev/initiatives/), How to inst
 
 ### Craftar Communication (https://craftar.dev/communication/)
 
-<!-- RELEASE: the repository must be public (links, install command, "open source"); drop this line then -->
-
 Your agent writes, you send.
 
 An Orca plugin for messages between people whose agents work on the same project, encrypted end to end. No message leaves or reaches an agent without your click.
@@ -1219,8 +1217,6 @@ Every Craftar Initiatives release, newest first, with the pull request it brough
 
 ## At a glance (the hero of https://craftar.dev/communication/)
 
-<!-- RELEASE: the repository must be public (links, install command, "open source"); drop this line then -->
-
 Craftar Communication: your agent writes, you send.
 
 An Orca (https://onorca.dev) plugin for messages between people whose agents work on the same project, encrypted end to end. No message leaves or reaches an agent without your click.
@@ -1239,7 +1235,7 @@ Ask your agent to write to a colleague. The draft waits in the panel, in its con
 
 Image: The panel on made-up acme data: the conversations by project, a draft to send at the end of its conversation, and a long one to read to its end first
 
-Three states of the panel. Drawn on [RELEASE: date] by Craftar Communication [RELEASE: version]'s own code, on made-up acme data.
+Three states of the panel. Drawn on 2026-12-29 by Craftar Communication 0.1.0's own code, on made-up acme data.
 
 ### A message arrives. You choose which agent reads it.
 
@@ -1252,7 +1248,7 @@ You read it first. Then you choose its project, and one agent of that project.
 
 Image: The panel on made-up acme data: the choice of a project for a message, the agents of that project, and an answer whose coordinator is closed
 
-From a new message to the agent that reads it. Drawn on [RELEASE: date] by Craftar Communication [RELEASE: version]'s own code, on made-up acme data.
+From a new message to the agent that reads it. Drawn on 2026-12-29 by Craftar Communication 0.1.0's own code, on made-up acme data.
 
 ### Every conversation, searched on your computer.
 
@@ -1263,7 +1259,7 @@ The history holds what you sent and what you received. Older messages come back 
 
 Image: The history on made-up acme data: the search over the conversations, and one of them open with its answer
 
-The history, and one conversation open. Drawn on [RELEASE: date] by Craftar Communication [RELEASE: version]'s own code, on made-up acme data.
+The history, and one conversation open. Drawn on 2026-12-29 by Craftar Communication 0.1.0's own code, on made-up acme data.
 
 ### Who is in, and what changed.
 
@@ -1278,7 +1274,7 @@ To create a team, type two names: the team's, and yours. To join one, paste the 
 
 Image: The team on made-up acme data: its people and computers, an invitation with its code, and the latest changes
 
-The team, an invitation and the latest changes. Drawn on [RELEASE: date] by Craftar Communication [RELEASE: version]'s own code, on made-up acme data.
+The team, an invitation and the latest changes. Drawn on 2026-12-29 by Craftar Communication 0.1.0's own code, on made-up acme data.
 
 ### What is stored, where, and who can read it.
 
@@ -1299,8 +1295,6 @@ The service runs on Cloudflare's free plan, whose limits all the teams share. On
 <!-- RELEASE: the limits per team and per person and the 30 days are true once the server that has them is deployed; check the README then and drop this line -->
 
 To make room, the operator may delete a team that never had a second person or a message, has no open invitation, and to which no computer was connected for 30 days.
-
-<!-- RELEASE: read "was not tested yet" again in the README of the version released; drop this line then -->
 
 No outside audit and no legal check were made: whether you may put your work or a client's in it is for you to find out. A conversation between two people, each on their own computer, was not tested yet.
 
@@ -1335,13 +1329,13 @@ Every item, in the README → (https://github.com/llima/craftar-communication#re
 
 It needs Orca 1.4.324 or later. The command is `orca-ide` on Linux and `orca` elsewhere. Set up is for Claude Code on Linux: there is none on Windows, and the plugin was not run on macOS or Windows. The README's Install section → (https://github.com/llima/craftar-communication#install) Before you uninstall → (https://craftar.dev/communication/docs/#remove)
 
-## Documentation (as on https://craftar.dev/communication/docs/, from the README of Craftar Communication [RELEASE: version], which wins where they differ)
+## Documentation (as on https://craftar.dev/communication/docs/, from the README of Craftar Communication 0.1.0, which wins where they differ)
 
 Craftar Communication documentation
 
-Install, the team, the panel, what is kept and where, and what was not checked. From the README of llima/craftar-communication for [RELEASE: version], which wins where they differ.
+Install, the team, the panel, what is kept and where, and what was not checked. From the README of llima/craftar-communication for 0.1.0, which wins where they differ.
 
-<!-- RELEASE: this text is the README of the plugin, local branches chore/readme-room (28bb944) and chore/readme-open (608439c); compare it with the README of the version released, then drop this line -->
+<!-- RELEASE: this text is the README of v0.1.0 but for three paragraphs, each under its own mark: who can create a team, the room for data, and a message that finds no room; compare it with the README of the version current then, and drop this line -->
 
 ### What it is
 
@@ -1404,6 +1398,8 @@ The plugin never writes it for you. Orca's own `orchestration check`, which the 
 
 The service runs on Cloudflare's free plan, whose limits all the teams share. Some are for a day: once they are used up, by any team or by a stranger, the service can stop for everyone until midnight UTC. The room for data is 5 GB for all the teams together, and 1 GB for each team, and it does not come back at midnight. A team stops taking messages when it keeps 800 MB, and a person can have 200 MB of sent messages kept: deleting some makes room again. When the room for all is full, or for one team its own 1 GB, the service can refuse messages, changes and deletions, and let nobody connect, until the operator makes room. While the service is stopped, erasing messages whose time ended can be late too. To make room, the operator may delete a team that never had a second person or a message, has no open invitation, and to which no computer was connected for 30 days. A computer of that team keeps its copy, says that the service does not know the team, and offers Delete this copy. **Nothing promises that it is up**, or that it goes on: it can stop, refuse new teams or lose recent messages.
 
+<!-- RELEASE: the limits per team and per person and the 30 days are true once the server that has them is deployed; check the README then and drop this line -->
+
 When a message finds no room, the plugin says so and asks you to delete old ones that you wrote: it does not know whether the limit was yours or the team's. Of the other limits it does not know which one it was. What you see:
 
 - Offline. Trying again on its own., after about a minute with no connection. You can still read what is on this computer.
@@ -1423,11 +1419,9 @@ When a message finds no room, the plugin says so and asks you to delete old ones
 
 The service carries the messages encrypted. Whoever operates it sees the names of the team, the people and the computers; who is an owner, and who invited, added or removed whom, and when; how long messages are kept; who writes to whom, when and how much, which messages belong to one conversation, which one each answers, and when it arrived; when each computer connects, and its network address. The operator is this plugin's author, and Cloudflare runs the machines. It can also delay, hide or erase messages, and with what it holds it cannot read or forge one. Two limits of that: it could hide that somebody was removed, so that the others go on using a key which that person has; and a plugin that was altered would read the text before it is encrypted, so you trust this repository, whose author also runs the service. The service's own code is not public.
 
-A team whose owners lost every computer needs two codes to come back: its recovery code, which only who saved it has, and an owner code from the operator. Whoever has both codes can come back as any owner they choose, also while the team is in use: that turns off the computers of that owner, Changes says only that this owner came back with the recovery code, and the computers that were turned off say that this owner did it. So keep that code where nobody else reads it. With every computer of the team and that code lost, nobody can read the history again, the operator included. The panel of who created the team keeps a reminder to save the recovery code, and no longer shows the code once I saved it is pressed. A code that replaces another is shown at once, until the same press.
+A team whose owners lost every computer needs two codes to come back: its recovery code, which only who saved it has, and an owner code from the operator. Whoever has both codes can come back as any owner they choose, also while the team is in use: that turns off the computers of that owner, Changes says only that this owner came back with the recovery code, and the computers that were turned off say the same and ask to tell the team if it was somebody else. So keep that code where nobody else reads it. With every computer of the team and that code lost, nobody can read the history again, the operator included. The panel of who created the team keeps a reminder to save the recovery code, and no longer shows the code once I saved it is pressed. A code that replaces another is shown at once, until the same press.
 
 ### What was not checked
-
-<!-- RELEASE: read "was not tested yet" again in the README of the version released; drop this line then -->
 
 - **No outside audit** was made of the encryption, the plugin or the service. The algorithms are standard, and their combination is ours.
 - **No legal check** was made of the service against any data protection law, the Brazilian (LGPD) and the European (GDPR) ones included. The databases are in Cloudflare's United States jurisdiction; where Cloudflare keeps the data that can restore them was not confirmed. It may run the service's code in any country, and it logs the ids of the databases outside that jurisdiction. Whether you may put your work or a client's in it is for you to find out.
@@ -1451,7 +1445,7 @@ Then uninstall it. Orca deletes the plugin's files and the folder of what it sav
 orca-ide plugin uninstall llima.craftar-communication
 ```
 
-**To erase the messages of everyone**, an owner presses Delete team in Team. The service erases the messages at once and the names of the team 30 days later, and each computer of the team erases its copy when it connects in those 30 days. A computer that comes back later, or that was removed before, keeps its copy until the person who uses it presses Delete this copy. What an agent read stays too. For up to 30 days after each erasure, whoever controls the service's account could still recover what was erased, with the messages encrypted. Short of that, each person can delete the messages they sent, one by one, by Delete for both, and an owner can shorten the time that all are kept. Removing somebody from the team erases none of their messages.
+**To erase the messages of everyone**, an owner presses Delete team in Team. The service erases the messages at once and the names of the team 30 days later, and each computer of the team erases its copy when it connects in those 30 days. A computer that comes back later, or that was removed before, keeps its copy until the person who uses it presses Delete this copy, or until the messages reach the end of their time. What an agent read stays too. For up to 30 days after each erasure, whoever controls the service's account could still recover what was erased, with the messages encrypted. Short of that, each person can delete the messages they sent, one by one, by Delete for both, and an owner can shorten the time that all are kept. Removing somebody from the team erases none of their messages.
 
 ### Capabilities
 
@@ -1482,6 +1476,12 @@ The Unicode data tables in `src/unicode-marks.ts` and `src/unicode-confusables.t
 
 Every Craftar Communication release, newest first, with the pull requests it brought, as its GitHub releases (https://github.com/llima/craftar-communication/releases) list them.
 
-### [RELEASE: version] ([RELEASE: date])
+### 0.1.0 (2026-12-30)
 
-- [RELEASE: the pull requests of the release]
+- Create a team with no code (https://github.com/llima/craftar-communication/pull/1)
+- The user approved what a closed service says (https://github.com/llima/craftar-communication/pull/2)
+- feat(service): the address of the service (https://github.com/llima/craftar-communication/pull/3)
+- fix(team): what the delete card says, and when its press counts (https://github.com/llima/craftar-communication/pull/4)
+- fix(program): nobody to write to in a team of one (https://github.com/llima/craftar-communication/pull/5)
+- docs: the README for who comes from outside (https://github.com/llima/craftar-communication/pull/6)
+- The first version: a new logo, and sentences that say what the code does (https://github.com/llima/craftar-communication/pull/7)
