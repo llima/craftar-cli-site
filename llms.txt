@@ -48,7 +48,7 @@ Image: Craftar Initiatives' wide screen on made-up acme data: fronts as cards wi
 
 Install: `orca-ide plugin install llima/craftar-initiatives`
 
-The command is `orca-ide` on Linux and `orca` elsewhere; it needs Orca 1.4.314 or later.
+Or search for Craftar Initiatives in Orca's plugin store. The command is `orca-ide` on Linux and `orca` elsewhere; it needs Orca 1.4.314 or later.
 
 Buttons: See Craftar Initiatives (https://craftar.dev/initiatives/), How to install (https://craftar.dev/initiatives/docs/#install), GitHub (https://github.com/llima/craftar-initiatives).
 
@@ -1018,7 +1018,7 @@ Every item, in the README → (https://github.com/llima/craftar-initiatives#read
 
 ### Install.
 
-- Run `orca-ide plugin install llima/craftar-initiatives`
+- Search for Craftar Initiatives in Orca's plugin store, or run `orca-ide plugin install llima/craftar-initiatives`
 - Approve it: Orca lists the two capabilities it asks for. What that list does not show is above.
 - Open the panel with the command Craftar Initiatives: open the panel. Open screen there opens the wide screen.
 
@@ -1037,6 +1037,8 @@ See the initiative of the worktree you are on, in a side panel and on a wide scr
 **Warning:** approving this plugin gives its worker the full rights of a Node process run as you (the `trusted-worker` profile). It writes exactly two kinds of file, only on your press: a new backlog item (`backlog/<id>.md`, never overwriting anything) and the initiative's `priority.md` (replaced only when it did not change since the page showed it). It may create a missing `backlog/` folder (one folder, never recursive). It asks for no write capability, so Orca's approval screen does not show these writes. It runs one read only Orca CLI command (`worktree ps`) to find the folder of the workspace in focus and, for Open screen, the open workspace that holds the file, and two that only change what Orca shows (`plugin open` of its own panel, and of its screen over the initiative's `initiative.md`, which it never edits).
 
 ### Install
+
+Craftar Initiatives is in Orca's community catalog. Search for Craftar Initiatives in Orca's plugin store, or install from the repository, as below.
 
 Requires Orca 1.4.314 or later. The CLI is `orca-ide` on Linux and `orca` elsewhere. Install from this repository:
 
