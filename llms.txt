@@ -1466,7 +1466,7 @@ Every Craftar Communication release, newest first, with the pull requests it bro
 
 <!-- RELEASE: 0.1.1 is not released yet; put its day (UTC) where it says so, check the pull requests with the release, and drop this line -->
 
-### 0.1.1 (not released yet)
+### 0.1.1 ([RELEASE: date])
 
 - chore: release 0.1.1, with the README of the open service (https://github.com/llima/craftar-communication/pull/8)
 
